@@ -1,0 +1,254 @@
+{
+  "$schema": "../schema/plan.schema.json",
+  "schemaVersion": "1.0",
+  "planId": "pl_7Hq2mX9vKd",
+  "createdAt": "2026-12-13T18:30:00-05:00",
+  "title": "8-Week Dumbbell Reset",
+  "summary": "Three full-body dumbbell sessions a week plus daily walks. Built for **steady fat loss** while keeping (and building) muscle. Each session is about 40 minutes.",
+  "theme": { "accent": "#FF5A36", "mode": "system" },
+  "profile": {
+    "displayName": "Sam",
+    "units": "imperial",
+    "experience": "beginner",
+    "age": 34,
+    "heightCm": 178,
+    "weightKg": 92,
+    "trainingLocation": ["home"],
+    "equipment": ["adjustable dumbbells up to 25 kg", "flat bench"],
+    "daysPerWeek": 3,
+    "sessionMinutes": 40,
+    "limitations": ["Lower back gets stiff after long days of sitting"],
+    "preferences": ["Mornings before work", "Likes podcasts on walks"]
+  },
+  "goals": {
+    "primary": "lose-fat",
+    "secondary": ["get-stronger"],
+    "why": "Keep up with my kids and feel good in my clothes again.",
+    "targets": [
+      { "label": "Bodyweight", "unit": "kg", "start": 92, "target": 86, "byDate": "2027-02-14" },
+      { "label": "Push-ups in a row", "unit": "reps", "start": 8, "target": 20 }
+    ]
+  },
+  "schedule": {
+    "startDate": "2026-12-14",
+    "lengthWeeks": 8,
+    "week": [
+      { "day": "mon", "workoutId": "full-body-a" },
+      { "day": "tue", "workoutId": null, "restDayActivity": "30 min brisk walk" },
+      { "day": "wed", "workoutId": "full-body-b" },
+      { "day": "thu", "workoutId": null, "restDayActivity": "30 min brisk walk" },
+      { "day": "fri", "workoutId": "full-body-a" },
+      { "day": "sat", "workoutId": null, "restDayActivity": "Long walk or bike ride, 45 to 60 min" },
+      { "day": "sun", "workoutId": null }
+    ],
+    "progression": [
+      { "weeks": "1-2", "instruction": "Learn the moves. Pick weights that leave **3 reps in the tank**." },
+      { "weeks": "3-6", "instruction": "When you hit the top of the rep range on every set, go up one dumbbell step next session." },
+      { "weeks": "7", "instruction": "Push it: leave only 1 to 2 reps in the tank." },
+      { "weeks": "8", "instruction": "Deload: same weights, drop one set from every exercise." }
+    ]
+  },
+  "workouts": [
+    {
+      "id": "full-body-a",
+      "name": "Full Body A",
+      "focus": "Squat, push, hinge",
+      "estMinutes": 40,
+      "intensity": "moderate",
+      "blocks": [
+        {
+          "title": "Warm-up",
+          "format": "circuit",
+          "rounds": 2,
+          "items": [
+            { "exerciseId": "cat-cow", "reps": 8 },
+            { "exerciseId": "glute-bridge", "reps": 12 }
+          ]
+        },
+        {
+          "title": "Main",
+          "format": "superset",
+          "rounds": 3,
+          "restBetweenRoundsSec": 90,
+          "items": [
+            { "exerciseId": "goblet-squat", "sets": 3, "reps": { "min": 8, "max": 12 }, "load": { "type": "rir", "value": 3 }, "tempo": "3010" },
+            { "exerciseId": "push-up", "sets": 3, "reps": { "min": 6, "max": 12 }, "load": { "type": "bodyweight" }, "note": "Hands on the bench if the floor is too hard." }
+          ]
+        },
+        {
+          "title": "Strength",
+          "format": "straight",
+          "items": [
+            { "exerciseId": "dumbbell-rdl", "sets": 3, "reps": { "min": 10, "max": 12 }, "load": { "type": "rir", "value": 3 }, "restSec": 90 }
+          ]
+        },
+        {
+          "title": "Core finisher",
+          "format": "straight",
+          "items": [ { "exerciseId": "plank", "sets": 3, "durationSec": { "min": 20, "max": 40 }, "restSec": 45 } ]
+        }
+      ]
+    },
+    {
+      "id": "full-body-b",
+      "name": "Full Body B",
+      "focus": "Lunge, pull, press",
+      "estMinutes": 40,
+      "intensity": "moderate",
+      "blocks": [
+        {
+          "title": "Warm-up",
+          "format": "circuit",
+          "rounds": 2,
+          "items": [
+            { "exerciseId": "cat-cow", "reps": 8 },
+            { "exerciseId": "glute-bridge", "reps": 12 }
+          ]
+        },
+        {
+          "title": "Main",
+          "format": "superset",
+          "rounds": 3,
+          "restBetweenRoundsSec": 90,
+          "items": [
+            { "exerciseId": "split-squat", "sets": 3, "reps": { "min": 8, "max": 10 }, "perSide": true, "load": { "type": "rir", "value": 3 } },
+            { "exerciseId": "one-arm-row", "sets": 3, "reps": { "min": 10, "max": 12 }, "perSide": true, "load": { "type": "rir", "value": 3 } }
+          ]
+        },
+        {
+          "title": "Press",
+          "format": "straight",
+          "items": [
+            { "exerciseId": "shoulder-press", "sets": 3, "reps": { "min": 8, "max": 12 }, "load": { "type": "rir", "value": 3 }, "restSec": 75 }
+          ]
+        }
+      ],
+      "notes": "Seated shoulder press is fine if standing bothers your lower back."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "goblet-squat", "name": "Goblet Squat", "libraryId": "Goblet_Squat", "category": "strength",
+      "primaryMuscles": ["quads", "glutes"], "equipment": ["dumbbell"],
+      "cues": ["Hold the bell at your chest", "Sit between your heels", "Knees track over toes", "Drive up through the whole foot"],
+      "steps": ["Hold one dumbbell vertically against your chest.", "Stand with feet just wider than hips, toes slightly out.", "Sit down and back until your elbows brush your knees.", "Stand up tall and squeeze your glutes at the top."],
+      "commonMistakes": ["Heels lifting", "Chest collapsing forward"],
+      "swaps": [ { "exerciseId": "split-squat", "reason": "variety" } ],
+      "media": [
+        { "kind": "library", "key": "Goblet_Squat/0.jpg", "alt": "Bottom of a goblet squat" },
+        { "kind": "library", "key": "Goblet_Squat/1.jpg", "alt": "Top of a goblet squat" }
+      ]
+    },
+    {
+      "id": "push-up", "name": "Push-up", "libraryId": "Pushups", "category": "strength",
+      "primaryMuscles": ["chest", "triceps"], "equipment": [],
+      "cues": ["Body in one straight line", "Elbows about 45 degrees", "Chest to fist height from floor"],
+      "steps": ["Hands under shoulders, legs straight behind you.", "Lower as one unit until your chest is close to the floor.", "Push the floor away to the top."],
+      "media": [ { "kind": "library", "key": "Pushups/0.jpg", "alt": "Push-up start position" } ]
+    },
+    {
+      "id": "dumbbell-rdl", "name": "Dumbbell Romanian Deadlift", "libraryId": "Romanian_Deadlift", "category": "strength",
+      "primaryMuscles": ["hamstrings", "glutes"], "equipment": ["dumbbells"],
+      "cues": ["Soft knees", "Push your hips back to the wall", "Bells slide down your thighs", "Flat back the whole time"],
+      "commonMistakes": ["Rounding the lower back", "Turning it into a squat"],
+      "media": [
+        { "kind": "library", "key": "Romanian_Deadlift/0.jpg", "alt": "Romanian deadlift start" },
+        { "kind": "external", "type": "video", "url": "https://www.youtube.com/results?search_query=dumbbell+romanian+deadlift+form", "title": "Watch form videos" }
+      ]
+    },
+    {
+      "id": "plank", "name": "Plank", "libraryId": "Plank", "category": "core",
+      "primaryMuscles": ["abdominals"], "equipment": [],
+      "cues": ["Squeeze glutes", "Ribs down", "Breathe slowly"],
+      "media": [ { "kind": "library", "key": "Plank/0.jpg", "alt": "Forearm plank" } ]
+    },
+    {
+      "id": "split-squat", "name": "Dumbbell Split Squat", "libraryId": "Split_Squat_with_Dumbbells", "category": "strength",
+      "primaryMuscles": ["quads", "glutes"], "equipment": ["dumbbells"],
+      "cues": ["Long stance", "Back knee straight down", "Front foot flat"],
+      "swaps": [ { "exerciseId": "goblet-squat", "reason": "easier" } ],
+      "media": [ { "kind": "library", "key": "Split_Squat_with_Dumbbells/0.jpg", "alt": "Split squat bottom position" } ]
+    },
+    {
+      "id": "one-arm-row", "name": "One-Arm Dumbbell Row", "libraryId": "One-Arm_Dumbbell_Row", "category": "strength",
+      "primaryMuscles": ["lats", "middle back"], "equipment": ["dumbbell", "bench"],
+      "cues": ["Hand and knee on the bench", "Pull elbow to your hip", "Pause at the top"],
+      "media": [ { "kind": "library", "key": "One-Arm_Dumbbell_Row/0.jpg", "alt": "One-arm dumbbell row" } ]
+    },
+    {
+      "id": "shoulder-press", "name": "Dumbbell Shoulder Press", "libraryId": "Dumbbell_Shoulder_Press", "category": "strength",
+      "primaryMuscles": ["shoulders", "triceps"], "equipment": ["dumbbells"],
+      "cues": ["Brace like a plank", "Press up and slightly back", "Biceps by ears at the top"],
+      "media": [ { "kind": "library", "key": "Dumbbell_Shoulder_Press/0.jpg", "alt": "Dumbbell shoulder press" } ]
+    },
+    {
+      "id": "cat-cow", "name": "Cat-Cow", "libraryId": "Cat_Stretch", "category": "mobility",
+      "cues": ["Move slowly", "Round, then arch", "Breathe with each move"],
+      "media": [ { "kind": "library", "key": "Cat_Stretch/0.jpg", "alt": "Cat stretch on hands and knees" } ]
+    },
+    {
+      "id": "glute-bridge", "name": "Glute Bridge", "libraryId": "Single_Leg_Glute_Bridge", "category": "strength",
+      "primaryMuscles": ["glutes"], "equipment": [],
+      "cues": ["Feet flat, close to hips", "Squeeze glutes to lift", "Hold one second at the top"],
+      "media": [ { "kind": "library", "key": "Single_Leg_Glute_Bridge/0.jpg", "alt": "Glute bridge" } ]
+    }
+  ],
+  "nutrition": {
+    "approach": "A modest deficit of about 500 kcal a day, **protein at every meal**, and no foods off limits. Aim for 80% whole foods.",
+    "dailyTargets": { "kcal": 2200, "proteinG": 170, "carbsG": 210, "fatG": 75, "fiberG": 30, "waterL": 3 },
+    "restDayTargets": { "kcal": 2000, "carbsG": 170 },
+    "guidelines": ["Fill half your plate with vegetables", "Eat protein first", "Weigh yourself 3 mornings a week and track the weekly average"],
+    "sampleDays": [
+      {
+        "label": "Training day",
+        "meals": [
+          { "slot": "breakfast", "recipeId": "overnight-oats", "description": "Protein overnight oats", "approx": { "kcal": 480, "proteinG": 40 } },
+          { "slot": "lunch", "description": "Chicken, rice and roasted veg bowl", "approx": { "kcal": 650, "proteinG": 50 } },
+          { "slot": "snack", "description": "Greek yogurt and berries", "approx": { "kcal": 200, "proteinG": 20 } },
+          { "slot": "dinner", "recipeId": "turkey-chili", "description": "Turkey chili with a side salad", "approx": { "kcal": 620, "proteinG": 48 } }
+        ]
+      }
+    ],
+    "groceryList": [
+      { "section": "Protein", "items": ["Chicken breast", "Lean ground turkey", "Greek yogurt", "Eggs", "Protein powder"] },
+      { "section": "Carbs", "items": ["Rolled oats", "Rice", "Kidney beans"] },
+      { "section": "Produce", "items": ["Berries", "Bell peppers", "Onions", "Salad greens"] }
+    ],
+    "supplements": [ { "name": "Creatine monohydrate", "dose": "3-5 g", "timing": "Any time, daily", "note": "Optional." } ]
+  },
+  "recipes": [
+    {
+      "id": "overnight-oats", "title": "Protein Overnight Oats", "servings": 1, "prepMin": 5, "cookMin": 0,
+      "tags": ["high-protein", "meal-prep", "vegetarian"],
+      "perServing": { "kcal": 480, "proteinG": 40, "carbsG": 55, "fatG": 10, "fiberG": 8 },
+      "ingredients": [
+        { "item": "Rolled oats", "quantity": 50, "unit": "g" },
+        { "item": "Protein powder", "quantity": 30, "unit": "g" },
+        { "item": "Greek yogurt", "quantity": 100, "unit": "g" },
+        { "item": "Milk", "quantity": 150, "unit": "ml" },
+        { "item": "Berries", "quantity": 80, "unit": "g" }
+      ],
+      "steps": ["Stir everything except the berries in a jar.", "Refrigerate overnight.", "Top with berries in the morning."]
+    },
+    {
+      "id": "turkey-chili", "title": "One-Pot Turkey Chili", "servings": 4, "prepMin": 10, "cookMin": 30,
+      "tags": ["high-protein", "meal-prep"],
+      "perServing": { "kcal": 420, "proteinG": 40, "carbsG": 35, "fatG": 12, "fiberG": 10 },
+      "ingredients": [
+        { "item": "Lean ground turkey", "quantity": 500, "unit": "g" },
+        { "item": "Kidney beans, drained", "quantity": 400, "unit": "g" },
+        { "item": "Crushed tomatoes", "quantity": 800, "unit": "g" },
+        { "item": "Onion", "quantity": 1, "unit": "piece" },
+        { "item": "Bell pepper", "quantity": 1, "unit": "piece" },
+        { "item": "Chili powder", "quantity": 2, "unit": "tbsp" }
+      ],
+      "steps": ["Brown the turkey with the chopped onion and pepper.", "Add spices, tomatoes and beans.", "Simmer 25 minutes, stirring now and then."]
+    }
+  ],
+  "tips": [
+    { "title": "Bad day? Do the minimum", "body": "Do just the **Main** block. Ten minutes still counts." }
+  ],
+  "sources": [
+    { "title": "free-exercise-db (public domain exercise library)", "url": "https://github.com/yuhonas/free-exercise-db", "accessed": "2026-12-13" }
+  ]
+}

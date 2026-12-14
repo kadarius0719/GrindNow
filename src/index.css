@@ -1,0 +1,92 @@
+@import "tailwindcss";
+@import "@fontsource/barlow/400.css";
+@import "@fontsource/barlow/500.css";
+@import "@fontsource/barlow/600.css";
+@import "@fontsource/barlow-condensed/600.css";
+@import "@fontsource/barlow-condensed/700.css";
+
+@custom-variant dark (&:where([data-mode="dark"], [data-mode="dark"] *));
+
+/*
+ * Palette: a gym floor, not a dashboard.
+ * chalk (paper), ink (navy rubber), steel (secondary), and the four
+ * bumper-plate colours, which encode workouts across the week.
+ * `--accent` comes from the plan's theme and defaults to plate blue.
+ */
+@theme {
+  --font-sans: "Barlow", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Barlow Condensed", "Barlow", ui-sans-serif, sans-serif;
+
+  --color-chalk: #f2f4f1;
+  --color-paper: #ffffff;
+  --color-ink: #141c2b;
+  --color-steel: #5d6878;
+  --color-line: #d9dee3;
+
+  --color-plate-red: #d7312a;
+  --color-plate-blue: #1f5bd8;
+  --color-plate-yellow: #f2b91c;
+  --color-plate-green: #2e9d5b;
+
+  --color-accent: var(--accent, #1f5bd8);
+  --color-accent-ink: var(--accent-ink, #ffffff);
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --bg: var(--color-chalk);
+    --surface: var(--color-paper);
+    --fg: var(--color-ink);
+    --muted: var(--color-steel);
+    --rule: var(--color-line);
+  }
+  [data-mode="dark"] {
+    color-scheme: dark;
+    --bg: #121926;
+    --surface: #1b2435;
+    --fg: #eef1f4;
+    --muted: #9aa5b5;
+    --rule: #2a3550;
+  }
+  html {
+    background: var(--bg);
+    color: var(--fg);
+    -webkit-tap-highlight-color: transparent;
+    text-size-adjust: 100%;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.5;
+    min-height: 100dvh;
+    font-feature-settings: "tnum" 1;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  button { cursor: pointer; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+}
+
+@utility bg-app { background-color: var(--bg); }
+@utility bg-surface { background-color: var(--surface); }
+@utility text-fg { color: var(--fg); }
+@utility bg-fg { background-color: var(--fg); }
+@utility text-muted { color: var(--muted); }
+@utility border-rule { border-color: var(--rule); }
+@utility pb-safe { padding-bottom: max(env(safe-area-inset-bottom), 0.75rem); }
+@utility pt-safe { padding-top: max(env(safe-area-inset-top), 0.75rem); }
+
+/* Big condensed numerals: the voice of the app. */
+@utility numerals {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 0.9;
+  font-variant-numeric: tabular-nums;
+}
