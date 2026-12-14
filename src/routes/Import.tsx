@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { useNavigate } from "react-router";
+import { useLocation, useNavigate } from "react-router";
 import { ClipboardPaste, FileUp, Check } from "lucide-react";
 import { decodePlanFragment, parsePastedPlan } from "../plan/transport.ts";
 import { parsePlan, type Plan } from "../plan/schema.ts";
@@ -15,6 +15,7 @@ export function ImportScreen() {
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState<Plan | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
+  const { search } = useLocation();
 
   const accept = async (r: Result | null) => {
     if (!r) return;
@@ -26,14 +27,15 @@ export function ImportScreen() {
     nav("/", { replace: true });
   };
 
-  // Plan link: #/import?p=…  (the fragment never leaves the phone)
+  // Plan link: #/import?p=…  (the fragment never leaves the phone).
+  // Keyed on `search` so a link opened in an already-open app still loads.
   useEffect(() => {
-    if (!/[?&]p=/.test(window.location.hash)) return;
+    if (!/[?&]p=/.test(search)) return;
     decodePlanFragment(window.location.hash)
       .catch(() => ({ ok: false as const, errors: "This plan link is incomplete. Ask the coach for the link again, or paste the plan instead." }))
       .then((r) => accept(r));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [search]);
 
   const pasteFromClipboard = async () => {
     try {
