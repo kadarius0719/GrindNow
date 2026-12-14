@@ -16,7 +16,7 @@ export function WeekScreen() {
           {plan.schedule.lengthWeeks} week plan{wk && wk > 0 ? `, you're in week ${wk}` : ""}. The same pattern repeats each week.
         </p>
       </div>
-      <ol className="mt-6 space-y-2">
+      <ol className="mt-6 grid gap-2 md:grid-cols-2">
         {plan.schedule.week.map((d) => {
           const w = d.workoutId ? workout(d.workoutId) : undefined;
           const body = (

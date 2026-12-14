@@ -3,14 +3,14 @@ import { Link, useNavigate } from "react-router";
 import { ChevronLeft } from "lucide-react";
 
 export function Screen({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <main className={`mx-auto w-full max-w-xl px-5 pt-safe pb-28 ${className}`}>{children}</main>;
+  return <main className={`mx-auto w-full max-w-xl px-5 pt-safe pb-28 md:max-w-3xl md:px-10 md:pt-10 md:pb-16 lg:max-w-4xl ${className}`}>{children}</main>;
 }
 
 export function BackBar({ title, to }: { title?: string; to?: string }) {
   const nav = useNavigate();
   return (
-    <div className="sticky top-0 z-10 -mx-5 mb-2 flex items-center gap-1 bg-app/95 px-2 py-2 backdrop-blur">
-      <button onClick={() => (to ? nav(to) : nav(-1))} className="flex items-center gap-0.5 rounded-lg px-2 py-2 text-[15px] font-medium text-muted">
+    <div className="sticky top-0 z-10 -mx-5 mb-2 flex items-center gap-1 bg-app-glass px-2 py-2 backdrop-blur-md md:static md:mx-0 md:mb-4 md:bg-transparent md:px-0 md:backdrop-blur-none">
+      <button onClick={() => (to ? nav(to) : nav(-1))} className="flex items-center gap-0.5 rounded-lg px-2 py-2 text-[15px] font-medium text-muted md:-ml-2">
         <ChevronLeft size={20} aria-hidden /> Back
       </button>
       {title && <span className="truncate font-medium">{title}</span>}
@@ -56,7 +56,7 @@ export function Plate({ color, size = 14, rest = false }: { color: string; size?
         width: size,
         height: size,
         background: "var(--surface)",
-        border: rest ? `2px dashed var(--rule)` : `${Math.max(3, Math.round(size / 3.2))}px solid ${color}`,
+        border: rest ? `2px dashed color-mix(in srgb, var(--muted) 55%, transparent)` : `${Math.max(3, Math.round(size / 3.2))}px solid ${color}`,
       }}
     />
   );

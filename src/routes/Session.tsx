@@ -79,7 +79,7 @@ function Session({ workoutId }: { workoutId: string }) {
   return (
     <div className="fixed inset-0 z-30 flex flex-col bg-app pt-safe">
       {/* Top bar: exit, progress plate-bar, count */}
-      <header className="mx-auto flex w-full max-w-xl items-center gap-3 px-4 py-2">
+      <header className="mx-auto flex w-full max-w-xl items-center gap-3 px-4 py-2 md:max-w-2xl md:pt-6">
         <button aria-label="Leave workout" onClick={() => nav(-1)} className="rounded-full p-2 text-muted"><X size={24} /></button>
         <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-[var(--rule)]" role="progressbar" aria-valuemin={0} aria-valuemax={steps.length} aria-valuenow={doneCount} aria-label="Sets done">
           <div className="h-full rounded-full transition-[width] duration-500" style={{ width: `${(doneCount / steps.length) * 100}%`, background: color }} />
@@ -87,7 +87,7 @@ function Session({ workoutId }: { workoutId: string }) {
         <span className="numerals w-14 text-right text-[20px]">{doneCount}/{steps.length}</span>
       </header>
 
-      <main className="mx-auto flex w-full max-w-xl flex-1 flex-col overflow-y-auto px-5 pb-safe">
+      <main className="mx-auto flex w-full max-w-xl flex-1 flex-col overflow-y-auto px-5 pb-safe md:max-w-2xl md:pb-8">
         {finished ? (
           <Finished name={w.name} sets={doneCount} onReview={() => setI(0)} />
         ) : restLeft !== null ? (

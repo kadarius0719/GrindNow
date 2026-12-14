@@ -40,13 +40,7 @@ export function TodayScreen() {
             {w.focus}. About {w.estMinutes} minutes.
           </p>
 
-          <ol className="mt-6 space-y-0 border-y border-rule">
-            {w.blocks.flatMap((b) => b.items).filter((it, i, all) => all.findIndex((x) => x.exerciseId === it.exerciseId) === i).map((it) => (
-              <ExerciseRow key={it.exerciseId} id={it.exerciseId} />
-            ))}
-          </ol>
-
-          <div className="mt-6">
+          <div className="mt-6 md:max-w-md">
             {done >= total && total > 0 ? (
               <div className="flex items-center gap-3 rounded-2xl bg-surface p-4">
                 <CheckCircle2 className="text-plate-green" size={28} aria-hidden />
@@ -58,8 +52,14 @@ export function TodayScreen() {
                 <Play aria-hidden fill="currentColor" size={20} /> {done > 0 ? `Keep going, ${done} of ${total} sets done` : "Start workout"}
               </PrimaryButton>
             )}
-            <Link to={`/workout/${w.id}`} className="mt-3 block py-2 text-center font-medium text-muted">See the whole workout</Link>
+            <Link to={`/workout/${w.id}`} className="mt-2 block py-2 text-center font-medium text-muted md:text-left">See the whole workout</Link>
           </div>
+          <ol className="mt-4 border-t border-rule md:grid md:grid-cols-2 md:gap-x-10">
+            {w.blocks.flatMap((b) => b.items).filter((it, i, all) => all.findIndex((x) => x.exerciseId === it.exerciseId) === i).map((it) => (
+              <ExerciseRow key={it.exerciseId} id={it.exerciseId} />
+            ))}
+          </ol>
+
         </section>
       ) : (
         <section className="mt-2">
@@ -94,7 +94,7 @@ function ExerciseRow({ id }: { id: string }) {
   const e = exercise(id);
   if (!e) return null;
   return (
-    <li className="border-b border-rule last:border-b-0">
+    <li className="border-b border-rule">
       <Link to={`/exercise/${id}`} className="flex items-center justify-between py-3 text-[18px] font-medium">
         {e.name}
         <span className="text-muted" aria-hidden>›</span>

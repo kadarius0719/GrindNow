@@ -21,10 +21,10 @@ function WithPlan() {
   if (!ready) return null;
   if (!plan) return <Navigate to="/import" replace />;
   return (
-    <>
+    <div className="md:pl-56">
       <Outlet />
       <TabBar />
-    </>
+    </div>
   );
 }
 

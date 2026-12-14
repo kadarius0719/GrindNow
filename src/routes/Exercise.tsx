@@ -21,10 +21,13 @@ export function ExerciseScreen() {
         </p>
       )}
 
-      <MotionDemo media={e.media} className="mt-5 aspect-[3/2]" />
+      <div className="md:mt-6 md:grid md:grid-cols-2 md:items-start md:gap-10">
+      <div>
+      <MotionDemo media={e.media} className="mt-5 aspect-[3/2] md:mt-0" />
       <VideoButton media={e.media} className="mt-3" />
+      </div>
 
-      <ul className="mt-6 space-y-3">
+      <ul className="mt-6 space-y-3 md:mt-0">
         {e.cues.map((c) => (
           <li key={c} className="flex gap-3 font-display text-[26px] font-semibold leading-tight">
             <span aria-hidden className="mt-3 h-1 w-4 shrink-0 rounded-full bg-accent" />
@@ -32,6 +35,7 @@ export function ExerciseScreen() {
           </li>
         ))}
       </ul>
+      </div>
 
       {e.steps.length > 0 && (
         <Section title="How to do it">

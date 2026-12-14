@@ -77,6 +77,9 @@
 @utility bg-surface { background-color: var(--surface); }
 @utility text-fg { color: var(--fg); }
 @utility bg-fg { background-color: var(--fg); }
+/* Frosted bars: mostly opaque so content behind never reads as a smudge. */
+@utility bg-surface-glass { background-color: color-mix(in srgb, var(--surface) 92%, transparent); }
+@utility bg-app-glass { background-color: color-mix(in srgb, var(--bg) 92%, transparent); }
 @utility text-muted { color: var(--muted); }
 @utility border-rule { border-color: var(--rule); }
 @utility pb-safe { padding-bottom: max(env(safe-area-inset-bottom), 0.75rem); }
