@@ -1,7 +1,7 @@
 import { Link, useParams } from "react-router";
 import { useLoadedPlan } from "../lib/plan-context.tsx";
 import { Screen, BackBar, Section } from "../components/ui.tsx";
-import { Gallery, ExternalLinks } from "../components/MediaView.tsx";
+import { Gallery, ExternalLinks, MotionDemo, VideoButton, firstVideo } from "../components/MediaView.tsx";
 import { NotFound } from "./NotFound.tsx";
 
 const SWAP_LABEL = { easier: "Easier", harder: "Harder", "no-equipment": "No equipment", injury: "If it hurts", variety: "For variety" } as const;
@@ -21,7 +21,8 @@ export function ExerciseScreen() {
         </p>
       )}
 
-      <div className="mt-5"><Gallery media={e.media} /></div>
+      <MotionDemo media={e.media} className="mt-5 aspect-[3/2]" />
+      <VideoButton media={e.media} className="mt-3" />
 
       <ul className="mt-6 space-y-3">
         {e.cues.map((c) => (
@@ -70,7 +71,13 @@ export function ExerciseScreen() {
         </Section>
       )}
 
-      <ExternalLinks media={e.media} />
+      {e.media.some((m) => m.kind === "embedded") && (
+        <Section title="Visual guides">
+          <Gallery media={e.media.filter((m) => m.kind === "embedded")} />
+        </Section>
+      )}
+
+      <ExternalLinks media={e.media.filter((m) => m !== firstVideo(e.media))} />
     </Screen>
   );
 }

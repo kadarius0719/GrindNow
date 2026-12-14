@@ -5,12 +5,12 @@ import { distance, durationRange, load, range, seconds } from "../lib/format.ts"
 type Item = Workout["blocks"][number]["items"][number];
 
 /** "3 × 8–12 each side" */
-export function doseText(it: Item, units: Units, opts: { withSets?: boolean } = {}) {
+export function doseText(it: Item, units: Units, opts: { withSets?: boolean; withSide?: boolean } = {}) {
   const sets = range(it.sets);
   const what = it.reps !== undefined ? `${range(it.reps)}${it.durationSec ? ` × ${durationRange(it.durationSec)}` : ""}`
     : it.durationSec !== undefined ? durationRange(it.durationSec)
     : it.distanceM !== undefined ? distance(it.distanceM, units) : "";
-  const side = it.perSide ? " each side" : "";
+  const side = it.perSide && opts.withSide !== false ? " each side" : "";
   return opts.withSets !== false && sets !== "1" ? `${sets} × ${what}${side}` : `${what}${side}`;
 }
 

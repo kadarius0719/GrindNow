@@ -11,9 +11,9 @@ import { useLoadedPlan } from "../lib/plan-context.tsx";
 import { buildSteps, type Step } from "../lib/steps.ts";
 import { clock, isoDate, seconds, load } from "../lib/format.ts";
 import { store, type SetLog } from "../lib/store.ts";
-import { imageSrc } from "../lib/media.ts";
 import { doseText, FORMAT_LABEL } from "../components/Prescription.tsx";
 import { NotFound } from "./NotFound.tsx";
+import { MotionDemo, VideoButton } from "../components/MediaView.tsx";
 
 export function SessionScreen() {
   const { id = "" } = useParams();
@@ -135,8 +135,6 @@ function SetView({ step, color }: { step: Extract<Step, { kind: "set" }>; color:
   const { plan, exercise } = useLoadedPlan();
   const units = plan.profile.units;
   const e = exercise(step.item.exerciseId);
-  const photo = e?.media.find((m) => m.kind !== "external");
-  const src = photo ? imageSrc(photo) : null;
   const l = load(step.item.load, units);
   return (
     <>
@@ -147,16 +145,17 @@ function SetView({ step, color }: { step: Extract<Step, { kind: "set" }>; color:
 
       {/* The memorable bit: the set, huge. */}
       <div className="mt-5 flex items-end gap-4">
-        <span className="numerals text-[112px]" style={{ color }}>{doseText(step.item, units, { withSets: false })}</span>
+        <span className="numerals text-[112px]" style={{ color }}>{doseText(step.item, units, { withSets: false, withSide: false })}</span>
       </div>
       <p className="mt-1 text-[18px] font-semibold">
-        {step.block.format === "straight" ? `Set ${step.set} of ${step.sets}` : FORMAT_LABEL[step.block.format].split(":")[0]}
-        {l ? `. ${l}` : ""}
-        {step.item.tempo ? `. Tempo ${step.item.tempo}` : ""}
+        {[step.block.format === "straight" ? `Set ${step.set} of ${step.sets}` : null, step.item.perSide ? "Each side" : null, l, step.item.tempo ? `Tempo ${step.item.tempo}` : null]
+          .filter(Boolean)
+          .join(". ")}
       </p>
       {step.item.note && <p className="mt-2 text-[16px] text-muted">{step.item.note}</p>}
 
-      {src && <img src={src} alt={photo && "alt" in photo ? photo.alt : ""} className="mt-5 aspect-[2/1] w-full rounded-2xl bg-white object-cover" />}
+      {e && <MotionDemo media={e.media} className="mt-5 aspect-[2/1]" />}
+      {e && <VideoButton media={e.media} className="mt-3" />}
 
       {e && (
         <ul className="mt-5 space-y-1.5">
@@ -241,3 +240,4 @@ function Finished({ name, sets, onReview }: { name: string; sets: number; onRevi
     </section>
   );
 }
+

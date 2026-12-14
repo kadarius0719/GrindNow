@@ -1,11 +1,12 @@
 import { Link, useParams } from "react-router";
-import { Play } from "lucide-react";
+import { Play, PlayCircle } from "lucide-react";
 import { useLoadedPlan } from "../lib/plan-context.tsx";
 import { Screen, BackBar, PrimaryButton, Plate } from "../components/ui.tsx";
 import { Md } from "../components/Md.tsx";
 import { doseText, detailBits, FORMAT_LABEL } from "../components/Prescription.tsx";
 import { seconds } from "../lib/format.ts";
 import { NotFound } from "./NotFound.tsx";
+import { firstVideo } from "../components/MediaView.tsx";
 
 export function WorkoutScreen() {
   const { id = "" } = useParams();
@@ -43,7 +44,10 @@ export function WorkoutScreen() {
                 <li key={ii} className="border-b border-rule">
                   <Link to={`/exercise/${it.exerciseId}`} className="flex items-center gap-4 py-4">
                     <div className="min-w-0 flex-1">
-                      <p className="text-[18px] font-semibold">{e?.name ?? it.exerciseId}</p>
+                      <p className="flex items-center gap-1.5 text-[18px] font-semibold">
+                        {e?.name ?? it.exerciseId}
+                        {e && firstVideo(e.media) && <PlayCircle size={16} className="text-muted" aria-label="Has a video tutorial" />}
+                      </p>
                       <p className="text-[15px] text-muted">{detailBits(it, units).join(", ")}</p>
                       {it.note && <p className="mt-1 text-[15px]">{it.note}</p>}
                     </div>

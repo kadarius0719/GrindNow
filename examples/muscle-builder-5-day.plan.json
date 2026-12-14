@@ -1,0 +1,2061 @@
+{
+  "$schema": "../schema/plan.schema.json",
+  "schemaVersion": "1.0",
+  "planId": "pl_PPLx5_9fQ2kW",
+  "createdAt": "2026-12-14T10:00:00-08:00",
+  "title": "5-Day Muscle Builder",
+  "summary": "Push, pull, legs, then an upper and a lower day. **6 to 8 exercises a session**, built around one heavy lift and finished with supersets so it fits in about an hour.",
+  "theme": {
+    "accent": "#6D3CE0",
+    "mode": "system"
+  },
+  "profile": {
+    "displayName": "Jordan",
+    "units": "imperial",
+    "experience": "intermediate",
+    "age": 29,
+    "heightCm": 180,
+    "weightKg": 79,
+    "trainingLocation": [
+      "gym"
+    ],
+    "equipment": [
+      "full gym"
+    ],
+    "daysPerWeek": 5,
+    "sessionMinutes": 75,
+    "limitations": [],
+    "preferences": [
+      "Likes supersets to save time",
+      "Wants bigger shoulders and back"
+    ]
+  },
+  "goals": {
+    "primary": "build-muscle",
+    "secondary": [
+      "get-stronger"
+    ],
+    "why": "Finally fill out my shirts and stop spinning my wheels in the gym.",
+    "targets": [
+      {
+        "label": "Bodyweight",
+        "unit": "kg",
+        "start": 79,
+        "target": 83,
+        "byDate": "2027-04-01"
+      },
+      {
+        "label": "Strict pull-ups",
+        "unit": "reps",
+        "start": 7,
+        "target": 12
+      }
+    ]
+  },
+  "schedule": {
+    "startDate": "2026-12-14",
+    "lengthWeeks": 12,
+    "week": [
+      {
+        "day": "mon",
+        "workoutId": "push"
+      },
+      {
+        "day": "tue",
+        "workoutId": "pull"
+      },
+      {
+        "day": "wed",
+        "workoutId": "legs"
+      },
+      {
+        "day": "thu",
+        "workoutId": null,
+        "restDayActivity": "20 to 30 min walk"
+      },
+      {
+        "day": "fri",
+        "workoutId": "upper"
+      },
+      {
+        "day": "sat",
+        "workoutId": "lower"
+      },
+      {
+        "day": "sun",
+        "workoutId": null
+      }
+    ],
+    "progression": [
+      {
+        "weeks": "1-3",
+        "instruction": "Stay at **2 reps in reserve**. Write down every weight."
+      },
+      {
+        "weeks": "4-5",
+        "instruction": "When you hit the top of a rep range on all sets, add 5 lb to upper lifts or 10 lb to lower lifts."
+      },
+      {
+        "weeks": "6",
+        "instruction": "Deload: same weights, half the sets."
+      },
+      {
+        "weeks": "7-11",
+        "instruction": "Same rules. Last set of each isolation move can go to **1 rep in reserve**."
+      },
+      {
+        "weeks": "12",
+        "instruction": "Deload, then come back to your coach to build the next block."
+      }
+    ]
+  },
+  "workouts": [
+    {
+      "id": "push",
+      "name": "Push",
+      "focus": "Chest, shoulders, triceps",
+      "estMinutes": 70,
+      "intensity": "hard",
+      "blocks": [
+        {
+          "title": "Warm-up",
+          "format": "circuit",
+          "rounds": 2,
+          "items": [
+            {
+              "exerciseId": "band-pull-apart",
+              "reps": 15
+            },
+            {
+              "exerciseId": "push-up",
+              "reps": 10
+            }
+          ]
+        },
+        {
+          "title": "Main lift",
+          "format": "straight",
+          "rounds": 1,
+          "items": [
+            {
+              "exerciseId": "bench-press",
+              "sets": 4,
+              "reps": {
+                "min": 6,
+                "max": 8
+              },
+              "load": {
+                "type": "rir",
+                "value": 2
+              },
+              "restSec": 150,
+              "tempo": "3110"
+            }
+          ]
+        },
+        {
+          "title": "Press",
+          "format": "straight",
+          "rounds": 1,
+          "items": [
+            {
+              "exerciseId": "db-incline-press",
+              "sets": 3,
+              "reps": {
+                "min": 8,
+                "max": 10
+              },
+              "load": {
+                "type": "rir",
+                "value": 2
+              },
+              "restSec": 120
+            },
+            {
+              "exerciseId": "seated-db-press",
+              "sets": 3,
+              "reps": {
+                "min": 8,
+                "max": 12
+              },
+              "load": {
+                "type": "rir",
+                "value": 2
+              },
+              "restSec": 90
+            }
+          ]
+        },
+        {
+          "title": "Shoulders and chest",
+          "format": "superset",
+          "rounds": 3,
+          "items": [
+            {
+              "exerciseId": "lateral-raise",
+              "reps": {
+                "min": 12,
+                "max": 15
+              },
+              "load": {
+                "type": "rir",
+                "value": 1
+              }
+            },
+            {
+              "exerciseId": "cable-fly",
+              "reps": {
+                "min": 12,
+                "max": 15
+              },
+              "load": {
+                "type": "rir",
+                "value": 2
+              }
+            }
+          ],
+          "restBetweenRoundsSec": 75
+        },
+        {
+          "title": "Triceps",
+          "format": "superset",
+          "rounds": 3,
+          "items": [
+            {
+              "exerciseId": "tri-pushdown",
+              "reps": {
+                "min": 10,
+                "max": 12
+              },
+              "load": {
+                "type": "rir",
+                "value": 1
+              }
+            },
+            {
+              "exerciseId": "overhead-tri-ext",
+              "reps": {
+                "min": 10,
+                "max": 12
+              },
+              "load": {
+                "type": "rir",
+                "value": 1
+              }
+            }
+          ],
+          "restBetweenRoundsSec": 60
+        }
+      ],
+      "notes": "Eight exercises today. If you're short on time, drop the flys and the overhead extension."
+    },
+    {
+      "id": "pull",
+      "name": "Pull",
+      "focus": "Back, rear delts, biceps",
+      "estMinutes": 70,
+      "intensity": "hard",
+      "blocks": [
+        {
+          "title": "Warm-up",
+          "format": "circuit",
+          "rounds": 2,
+          "items": [
+            {
+              "exerciseId": "band-pull-apart",
+              "reps": 15
+            },
+            {
+              "exerciseId": "face-pull",
+              "reps": 15,
+              "load": {
+                "type": "text",
+                "value": "light"
+              }
+            }
+          ]
+        },
+        {
+          "title": "Main lift",
+          "format": "straight",
+          "rounds": 1,
+          "items": [
+            {
+              "exerciseId": "pull-up",
+              "sets": 4,
+              "reps": {
+                "min": 6,
+                "max": 10
+              },
+              "load": {
+                "type": "bodyweight"
+              },
+              "restSec": 120,
+              "note": "Add weight once you can do 4 × 10."
+            }
+          ]
+        },
+        {
+          "title": "Rows",
+          "format": "straight",
+          "rounds": 1,
+          "items": [
+            {
+              "exerciseId": "barbell-row",
+              "sets": 3,
+              "reps": {
+                "min": 8,
+                "max": 10
+              },
+              "load": {
+                "type": "rir",
+                "value": 2
+              },
+              "restSec": 120
+            },
+            {
+              "exerciseId": "seated-cable-row",
+              "sets": 3,
+              "reps": {
+                "min": 10,
+                "max": 12
+              },
+              "load": {
+                "type": "rir",
+                "value": 2
+              },
+              "restSec": 90
+            }
+          ]
+        },
+        {
+          "title": "Back width",
+          "format": "superset",
+          "rounds": 3,
+          "items": [
+            {
+              "exerciseId": "lat-pulldown",
+              "reps": {
+                "min": 10,
+                "max": 12
+              },
+              "load": {
+                "type": "rir",
+                "value": 2
+              }
+            },
+            {
+              "exerciseId": "face-pull",
+              "reps": {
+                "min": 15,
+                "max": 20
+              },
+              "load": {
+                "type": "rir",
+                "value": 2
+              }
+            }
+          ],
+          "restBetweenRoundsSec": 75
+        },
+        {
+          "title": "Arms",
+          "format": "superset",
+          "rounds": 3,
+          "items": [
+            {
+              "exerciseId": "db-curl",
+              "reps": {
+                "min": 10,
+                "max": 12
+              },
+              "load": {
+                "type": "rir",
+                "value": 1
+              }
+            },
+            {
+              "exerciseId": "hammer-curl",
+              "reps": {
+                "min": 10,
+                "max": 12
+              },
+              "load": {
+                "type": "rir",
+                "value": 1
+              }
+            }
+          ],
+          "restBetweenRoundsSec": 60
+        }
+      ]
+    },
+    {
+      "id": "legs",
+      "name": "Legs",
+      "focus": "Quads, glutes, hamstrings",
+      "estMinutes": 75,
+      "intensity": "hard",
+      "blocks": [
+        {
+          "title": "Warm-up",
+          "format": "circuit",
+          "rounds": 2,
+          "items": [
+            {
+              "exerciseId": "hip-flexor-stretch",
+              "durationSec": 30,
+              "perSide": true
+            },
+            {
+              "exerciseId": "leg-press",
+              "reps": 15,
+              "load": {
+                "type": "text",
+                "value": "light"
+              }
+            }
+          ]
+        },
+        {
+          "title": "Main lift",
+          "format": "straight",
+          "rounds": 1,
+          "items": [
+            {
+              "exerciseId": "back-squat",
+              "sets": 4,
+              "reps": {
+                "min": 6,
+                "max": 8
+              },
+              "load": {
+                "type": "rir",
+                "value": 2
+              },
+              "restSec": 180,
+              "tempo": "3110"
+            }
+          ]
+        },
+        {
+          "title": "Hinge",
+          "format": "straight",
+          "rounds": 1,
+          "items": [
+            {
+              "exerciseId": "rdl",
+              "sets": 3,
+              "reps": {
+                "min": 8,
+                "max": 10
+              },
+              "load": {
+                "type": "rir",
+                "value": 2
+              },
+              "restSec": 150
+            }
+          ]
+        },
+        {
+          "title": "Single leg",
+          "format": "straight",
+          "rounds": 1,
+          "items": [
+            {
+              "exerciseId": "bulgarian-split-squat",
+              "sets": 3,
+              "reps": {
+                "min": 8,
+                "max": 10
+              },
+              "load": {
+                "type": "rir",
+                "value": 2
+              },
+              "restSec": 90,
+              "perSide": true
+            }
+          ]
+        },
+        {
+          "title": "Machines",
+          "format": "superset",
+          "rounds": 3,
+          "items": [
+            {
+              "exerciseId": "leg-curl",
+              "reps": {
+                "min": 10,
+                "max": 12
+              },
+              "load": {
+                "type": "rir",
+                "value": 1
+              }
+            },
+            {
+              "exerciseId": "leg-extension",
+              "reps": {
+                "min": 12,
+                "max": 15
+              },
+              "load": {
+                "type": "rir",
+                "value": 1
+              }
+            }
+          ],
+          "restBetweenRoundsSec": 75
+        },
+        {
+          "title": "Finish",
+          "format": "superset",
+          "rounds": 3,
+          "items": [
+            {
+              "exerciseId": "calf-raise",
+              "reps": {
+                "min": 12,
+                "max": 15
+              },
+              "load": {
+                "type": "rir",
+                "value": 1
+              },
+              "tempo": "2120"
+            },
+            {
+              "exerciseId": "hanging-leg-raise",
+              "reps": {
+                "min": 10,
+                "max": 15
+              },
+              "load": {
+                "type": "bodyweight"
+              }
+            }
+          ],
+          "restBetweenRoundsSec": 60
+        }
+      ]
+    },
+    {
+      "id": "upper",
+      "name": "Upper",
+      "focus": "Strength-focused upper body",
+      "estMinutes": 60,
+      "intensity": "moderate",
+      "blocks": [
+        {
+          "title": "Warm-up",
+          "format": "circuit",
+          "rounds": 2,
+          "items": [
+            {
+              "exerciseId": "band-pull-apart",
+              "reps": 15
+            },
+            {
+              "exerciseId": "push-up",
+              "reps": 10
+            }
+          ]
+        },
+        {
+          "title": "Pair 1",
+          "format": "superset",
+          "rounds": 4,
+          "items": [
+            {
+              "exerciseId": "db-incline-press",
+              "reps": {
+                "min": 6,
+                "max": 8
+              },
+              "load": {
+                "type": "rir",
+                "value": 2
+              }
+            },
+            {
+              "exerciseId": "barbell-row",
+              "reps": {
+                "min": 6,
+                "max": 8
+              },
+              "load": {
+                "type": "rir",
+                "value": 2
+              }
+            }
+          ],
+          "restBetweenRoundsSec": 120
+        },
+        {
+          "title": "Pair 2",
+          "format": "superset",
+          "rounds": 3,
+          "items": [
+            {
+              "exerciseId": "seated-db-press",
+              "reps": {
+                "min": 8,
+                "max": 10
+              },
+              "load": {
+                "type": "rir",
+                "value": 2
+              }
+            },
+            {
+              "exerciseId": "lat-pulldown",
+              "reps": {
+                "min": 8,
+                "max": 10
+              },
+              "load": {
+                "type": "rir",
+                "value": 2
+              }
+            }
+          ],
+          "restBetweenRoundsSec": 90
+        },
+        {
+          "title": "Pump",
+          "format": "circuit",
+          "rounds": 3,
+          "items": [
+            {
+              "exerciseId": "lateral-raise",
+              "reps": 15,
+              "load": {
+                "type": "rir",
+                "value": 1
+              }
+            },
+            {
+              "exerciseId": "db-curl",
+              "reps": 12,
+              "load": {
+                "type": "rir",
+                "value": 1
+              }
+            },
+            {
+              "exerciseId": "tri-pushdown",
+              "reps": 12,
+              "load": {
+                "type": "rir",
+                "value": 1
+              }
+            }
+          ],
+          "restBetweenRoundsSec": 60
+        }
+      ]
+    },
+    {
+      "id": "lower",
+      "name": "Lower",
+      "focus": "Glutes and hamstrings",
+      "estMinutes": 60,
+      "intensity": "moderate",
+      "blocks": [
+        {
+          "title": "Warm-up",
+          "format": "circuit",
+          "rounds": 2,
+          "items": [
+            {
+              "exerciseId": "hip-flexor-stretch",
+              "durationSec": 30,
+              "perSide": true
+            },
+            {
+              "exerciseId": "leg-press",
+              "reps": 15,
+              "load": {
+                "type": "text",
+                "value": "light"
+              }
+            }
+          ]
+        },
+        {
+          "title": "Main lift",
+          "format": "straight",
+          "rounds": 1,
+          "items": [
+            {
+              "exerciseId": "hip-thrust",
+              "sets": 4,
+              "reps": {
+                "min": 8,
+                "max": 10
+              },
+              "load": {
+                "type": "rir",
+                "value": 2
+              },
+              "restSec": 120
+            }
+          ]
+        },
+        {
+          "title": "Hinge",
+          "format": "straight",
+          "rounds": 1,
+          "items": [
+            {
+              "exerciseId": "rdl",
+              "sets": 3,
+              "reps": {
+                "min": 10,
+                "max": 12
+              },
+              "load": {
+                "type": "rir",
+                "value": 2
+              },
+              "restSec": 120
+            }
+          ]
+        },
+        {
+          "title": "Legs",
+          "format": "superset",
+          "rounds": 3,
+          "items": [
+            {
+              "exerciseId": "leg-press",
+              "reps": {
+                "min": 12,
+                "max": 15
+              },
+              "load": {
+                "type": "rir",
+                "value": 2
+              }
+            },
+            {
+              "exerciseId": "leg-curl",
+              "reps": {
+                "min": 12,
+                "max": 15
+              },
+              "load": {
+                "type": "rir",
+                "value": 1
+              }
+            }
+          ],
+          "restBetweenRoundsSec": 90
+        },
+        {
+          "title": "Core and calves",
+          "format": "superset",
+          "rounds": 3,
+          "items": [
+            {
+              "exerciseId": "cable-crunch",
+              "reps": {
+                "min": 12,
+                "max": 15
+              }
+            },
+            {
+              "exerciseId": "calf-raise",
+              "reps": {
+                "min": 15,
+                "max": 20
+              },
+              "load": {
+                "type": "rir",
+                "value": 1
+              }
+            }
+          ],
+          "restBetweenRoundsSec": 60
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "bench-press",
+      "name": "Barbell Bench Press",
+      "category": "strength",
+      "primaryMuscles": [
+        "chest",
+        "triceps",
+        "shoulders"
+      ],
+      "equipment": [
+        "barbell",
+        "bench",
+        "rack"
+      ],
+      "cues": [
+        "Eyes under the bar",
+        "Squeeze the bar, shoulder blades pinned",
+        "Touch low chest",
+        "Drive feet into the floor"
+      ],
+      "libraryId": "Barbell_Bench_Press_-_Medium_Grip",
+      "steps": [
+        "Lie with eyes under the bar, feet flat.",
+        "Grip just wider than shoulders and pull shoulder blades back and down.",
+        "Unrack, lower the bar to your lower chest with elbows about 45 degrees.",
+        "Press up and slightly back over your shoulders."
+      ],
+      "commonMistakes": [
+        "Flaring elbows to 90 degrees",
+        "Bouncing the bar off the chest",
+        "Hips lifting off the bench"
+      ],
+      "swaps": [
+        {
+          "exerciseId": "db-incline-press",
+          "reason": "variety"
+        },
+        {
+          "exerciseId": "push-up",
+          "reason": "no-equipment"
+        }
+      ],
+      "media": [
+        {
+          "kind": "library",
+          "key": "Barbell_Bench_Press_-_Medium_Grip/0.jpg",
+          "alt": "Barbell Bench Press, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Barbell_Bench_Press_-_Medium_Grip/1.jpg",
+          "alt": "Barbell Bench Press, end position"
+        },
+        {
+          "kind": "embedded",
+          "dataUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgMjYwIiBmb250LWZhbWlseT0iSGVsdmV0aWNhLEFyaWFsLHNhbnMtc2VyaWYiPgo8cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjI2MCIgZmlsbD0iI2ZmZmZmZiIvPgo8dGV4dCB4PSIzMDAiIHk9IjQwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjI0IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMTQxQzJCIj5SZXBzIGluIHJlc2VydmUgKFJJUik8L3RleHQ+CjxnIGZvbnQtc2l6ZT0iMTgiPgo8cmVjdCB4PSIzMCIgeT0iNjQiIHdpZHRoPSI1NDAiIGhlaWdodD0iNDAiIHJ4PSI4IiBmaWxsPSIjMkU5RDVCIi8+PHRleHQgeD0iNDYiIHk9IjkxIiBmaWxsPSIjZmZmIiBmb250LXdlaWdodD0iNzAwIj4zIFJJUjwvdGV4dD48dGV4dCB4PSIxNDAiIHk9IjkxIiBmaWxsPSIjZmZmIj5Db3VsZCBkbyAzIG1vcmUuIEZvcm0gc3RheXMgcGVyZmVjdC48L3RleHQ+CjxyZWN0IHg9IjMwIiB5PSIxMTIiIHdpZHRoPSI1NDAiIGhlaWdodD0iNDAiIHJ4PSI4IiBmaWxsPSIjRjJCOTFDIi8+PHRleHQgeD0iNDYiIHk9IjEzOSIgZmlsbD0iIzE0MUMyQiIgZm9udC13ZWlnaHQ9IjcwMCI+MiBSSVI8L3RleHQ+PHRleHQgeD0iMTQwIiB5PSIxMzkiIGZpbGw9IiMxNDFDMkIiPkJhciBzbG93cyBkb3duLiAyIGxlZnQgaW4geW91LjwvdGV4dD4KPHJlY3QgeD0iMzAiIHk9IjE2MCIgd2lkdGg9IjU0MCIgaGVpZ2h0PSI0MCIgcng9IjgiIGZpbGw9IiNENzMxMkEiLz48dGV4dCB4PSI0NiIgeT0iMTg3IiBmaWxsPSIjZmZmIiBmb250LXdlaWdodD0iNzAwIj4xIFJJUjwvdGV4dD48dGV4dCB4PSIxNDAiIHk9IjE4NyIgZmlsbD0iI2ZmZiI+SGFyZCBncmluZC4gRXhhY3RseSAxIG1vcmUgcG9zc2libGUuPC90ZXh0Pgo8cmVjdCB4PSIzMCIgeT0iMjA4IiB3aWR0aD0iNTQwIiBoZWlnaHQ9IjQwIiByeD0iOCIgZmlsbD0iIzE0MUMyQiIvPjx0ZXh0IHg9IjQ2IiB5PSIyMzUiIGZpbGw9IiNmZmYiIGZvbnQtd2VpZ2h0PSI3MDAiPjAgUklSPC90ZXh0Pjx0ZXh0IHg9IjE0MCIgeT0iMjM1IiBmaWxsPSIjZmZmIj5GYWlsdXJlLiBOb3QgbmVlZGVkIGluIHRoaXMgcGxhbi48L3RleHQ+CjwvZz48L3N2Zz4=",
+          "alt": "Reps in reserve scale from 3 (could do 3 more) down to 0 (failure)",
+          "credit": "Diagram made for this plan"
+        },
+        {
+          "kind": "external",
+          "type": "article",
+          "url": "https://stronglifts.com/bench-press/",
+          "title": "StrongLifts: bench press form guide"
+        },
+        {
+          "kind": "embedded",
+          "dataUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgMzAwIiBmb250LWZhbWlseT0iSGVsdmV0aWNhLEFyaWFsLHNhbnMtc2VyaWYiPgo8cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMwMCIgZmlsbD0iI2ZmZmZmZiIvPgo8dGV4dCB4PSIzMDAiIHk9IjQ0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjI2IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMTQxQzJCIj5SZWFkaW5nIGEgdGVtcG86IDMtMS0xLTA8L3RleHQ+CjxnIGZvbnQtc2l6ZT0iMjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPgo8cmVjdCB4PSIzMCIgeT0iODAiIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIiByeD0iMTYiIGZpbGw9IiMxRjVCRDgiLz48dGV4dCB4PSI5MCIgeT0iMTUwIiBmaWxsPSIjZmZmIiBmb250LXNpemU9IjU0IiBmb250LXdlaWdodD0iNzAwIj4zPC90ZXh0Pgo8cmVjdCB4PSIxNzAiIHk9IjgwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgcng9IjE2IiBmaWxsPSIjRjJCOTFDIi8+PHRleHQgeD0iMjMwIiB5PSIxNTAiIGZpbGw9IiMxNDFDMkIiIGZvbnQtc2l6ZT0iNTQiIGZvbnQtd2VpZ2h0PSI3MDAiPjE8L3RleHQ+CjxyZWN0IHg9IjMxMCIgeT0iODAiIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIiByeD0iMTYiIGZpbGw9IiNENzMxMkEiLz48dGV4dCB4PSIzNzAiIHk9IjE1MCIgZmlsbD0iI2ZmZiIgZm9udC1zaXplPSI1NCIgZm9udC13ZWlnaHQ9IjcwMCI+MTwvdGV4dD4KPHJlY3QgeD0iNDUwIiB5PSI4MCIgd2lkdGg9IjEyMCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNiIgZmlsbD0iIzJFOUQ1QiIvPjx0ZXh0IHg9IjUxMCIgeT0iMTUwIiBmaWxsPSIjZmZmIiBmb250LXNpemU9IjU0IiBmb250LXdlaWdodD0iNzAwIj4wPC90ZXh0Pgo8dGV4dCB4PSI5MCIgeT0iMjMyIiBmaWxsPSIjMTQxQzJCIj5Mb3dlcjwvdGV4dD48dGV4dCB4PSI5MCIgeT0iMjU2IiBmaWxsPSIjNUQ2ODc4IiBmb250LXNpemU9IjE2Ij4zIHNlY29uZHM8L3RleHQ+Cjx0ZXh0IHg9IjIzMCIgeT0iMjMyIiBmaWxsPSIjMTQxQzJCIj5QYXVzZTwvdGV4dD48dGV4dCB4PSIyMzAiIHk9IjI1NiIgZmlsbD0iIzVENjg3OCIgZm9udC1zaXplPSIxNiI+YXQgdGhlIGJvdHRvbTwvdGV4dD4KPHRleHQgeD0iMzcwIiB5PSIyMzIiIGZpbGw9IiMxNDFDMkIiPkxpZnQ8L3RleHQ+PHRleHQgeD0iMzcwIiB5PSIyNTYiIGZpbGw9IiM1RDY4NzgiIGZvbnQtc2l6ZT0iMTYiPjEgc2Vjb25kPC90ZXh0Pgo8dGV4dCB4PSI1MTAiIHk9IjIzMiIgZmlsbD0iIzE0MUMyQiI+VG9wPC90ZXh0Pjx0ZXh0IHg9IjUxMCIgeT0iMjU2IiBmaWxsPSIjNUQ2ODc4IiBmb250LXNpemU9IjE2Ij5ubyByZXN0PC90ZXh0Pgo8L2c+PC9zdmc+",
+          "alt": "Tempo 3-1-1-0: lower for 3 seconds, pause 1, lift in 1, no pause at the top",
+          "credit": "Diagram made for this plan"
+        },
+        {
+          "kind": "external",
+          "type": "video",
+          "url": "https://www.youtube.com/results?search_query=barbell+bench+press+form+tutorial",
+          "title": "Form videos on YouTube"
+        }
+      ]
+    },
+    {
+      "id": "db-incline-press",
+      "name": "Incline Dumbbell Press",
+      "category": "strength",
+      "primaryMuscles": [
+        "upper chest",
+        "shoulders"
+      ],
+      "equipment": [
+        "dumbbells",
+        "incline bench"
+      ],
+      "cues": [
+        "Bench at 30 degrees",
+        "Bells over the upper chest",
+        "Lower until a deep stretch"
+      ],
+      "libraryId": "Incline_Dumbbell_Press",
+      "commonMistakes": [
+        "Bench too steep, turning it into a shoulder press"
+      ],
+      "media": [
+        {
+          "kind": "library",
+          "key": "Incline_Dumbbell_Press/0.jpg",
+          "alt": "Incline Dumbbell Press, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Incline_Dumbbell_Press/1.jpg",
+          "alt": "Incline Dumbbell Press, end position"
+        },
+        {
+          "kind": "external",
+          "type": "video",
+          "url": "https://www.youtube.com/results?search_query=incline+dumbbell+press+form+tutorial",
+          "title": "Form videos on YouTube"
+        }
+      ]
+    },
+    {
+      "id": "seated-db-press",
+      "name": "Seated Dumbbell Shoulder Press",
+      "category": "strength",
+      "primaryMuscles": [
+        "shoulders",
+        "triceps"
+      ],
+      "equipment": [
+        "dumbbells",
+        "bench"
+      ],
+      "cues": [
+        "Back flat on the pad",
+        "Press up and slightly in",
+        "Stop just short of lockout"
+      ],
+      "libraryId": "Seated_Dumbbell_Press",
+      "media": [
+        {
+          "kind": "library",
+          "key": "Seated_Dumbbell_Press/0.jpg",
+          "alt": "Seated Dumbbell Shoulder Press, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Seated_Dumbbell_Press/1.jpg",
+          "alt": "Seated Dumbbell Shoulder Press, end position"
+        },
+        {
+          "kind": "external",
+          "type": "video",
+          "url": "https://www.youtube.com/results?search_query=seated+dumbbell+shoulder+press+form+tutorial",
+          "title": "Form videos on YouTube"
+        }
+      ]
+    },
+    {
+      "id": "lateral-raise",
+      "name": "Side Lateral Raise",
+      "category": "strength",
+      "primaryMuscles": [
+        "side delts"
+      ],
+      "equipment": [
+        "dumbbells"
+      ],
+      "cues": [
+        "Lead with the elbows",
+        "Raise to shoulder height",
+        "Lower for 2 seconds"
+      ],
+      "libraryId": "Side_Lateral_Raise",
+      "commonMistakes": [
+        "Swinging the weight up",
+        "Shrugging"
+      ],
+      "media": [
+        {
+          "kind": "library",
+          "key": "Side_Lateral_Raise/0.jpg",
+          "alt": "Side Lateral Raise, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Side_Lateral_Raise/1.jpg",
+          "alt": "Side Lateral Raise, end position"
+        },
+        {
+          "kind": "external",
+          "type": "video",
+          "url": "https://www.youtube.com/results?search_query=dumbbell+lateral+raise+form+tutorial",
+          "title": "Form videos on YouTube"
+        }
+      ]
+    },
+    {
+      "id": "cable-fly",
+      "name": "Dumbbell Fly",
+      "category": "strength",
+      "primaryMuscles": [
+        "chest"
+      ],
+      "equipment": [
+        "dumbbells",
+        "bench"
+      ],
+      "cues": [
+        "Soft bend in the elbows",
+        "Open wide like a hug",
+        "Squeeze the chest to close"
+      ],
+      "libraryId": "Dumbbell_Flyes",
+      "media": [
+        {
+          "kind": "library",
+          "key": "Dumbbell_Flyes/0.jpg",
+          "alt": "Dumbbell Fly, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Dumbbell_Flyes/1.jpg",
+          "alt": "Dumbbell Fly, end position"
+        },
+        {
+          "kind": "external",
+          "type": "video",
+          "url": "https://www.youtube.com/results?search_query=dumbbell+chest+fly+form+tutorial",
+          "title": "Form videos on YouTube"
+        }
+      ]
+    },
+    {
+      "id": "tri-pushdown",
+      "name": "Triceps Pushdown",
+      "category": "strength",
+      "primaryMuscles": [
+        "triceps"
+      ],
+      "equipment": [
+        "cable"
+      ],
+      "cues": [
+        "Elbows pinned to your sides",
+        "Spread the rope at the bottom",
+        "Control the way up"
+      ],
+      "libraryId": "Triceps_Pushdown",
+      "media": [
+        {
+          "kind": "library",
+          "key": "Triceps_Pushdown/0.jpg",
+          "alt": "Triceps Pushdown, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Triceps_Pushdown/1.jpg",
+          "alt": "Triceps Pushdown, end position"
+        },
+        {
+          "kind": "external",
+          "type": "video",
+          "url": "https://www.youtube.com/results?search_query=triceps+pushdown+form+tutorial",
+          "title": "Form videos on YouTube"
+        }
+      ]
+    },
+    {
+      "id": "overhead-tri-ext",
+      "name": "Overhead Rope Triceps Extension",
+      "category": "strength",
+      "primaryMuscles": [
+        "triceps"
+      ],
+      "equipment": [
+        "cable",
+        "rope"
+      ],
+      "cues": [
+        "Elbows point forward",
+        "Stretch fully behind the head",
+        "Lock out without moving the elbows"
+      ],
+      "libraryId": "Cable_Rope_Overhead_Triceps_Extension",
+      "media": [
+        {
+          "kind": "library",
+          "key": "Cable_Rope_Overhead_Triceps_Extension/0.jpg",
+          "alt": "Overhead Rope Triceps Extension, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Cable_Rope_Overhead_Triceps_Extension/1.jpg",
+          "alt": "Overhead Rope Triceps Extension, end position"
+        },
+        {
+          "kind": "external",
+          "type": "video",
+          "url": "https://www.youtube.com/results?search_query=overhead+cable+triceps+extension+form+tutorial",
+          "title": "Form videos on YouTube"
+        }
+      ]
+    },
+    {
+      "id": "pull-up",
+      "name": "Pull-up",
+      "category": "strength",
+      "primaryMuscles": [
+        "lats",
+        "biceps"
+      ],
+      "equipment": [
+        "pull-up bar"
+      ],
+      "cues": [
+        "Start from a dead hang",
+        "Drive elbows to your back pockets",
+        "Chin over the bar"
+      ],
+      "libraryId": "Pullups",
+      "steps": [
+        "Grip just outside shoulder width, palms away.",
+        "Hang with arms straight and ribs down.",
+        "Pull until your chin passes the bar.",
+        "Lower all the way under control."
+      ],
+      "commonMistakes": [
+        "Half reps",
+        "Kipping or swinging"
+      ],
+      "swaps": [
+        {
+          "exerciseId": "lat-pulldown",
+          "reason": "easier"
+        }
+      ],
+      "media": [
+        {
+          "kind": "library",
+          "key": "Pullups/0.jpg",
+          "alt": "Pull-up, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Pullups/1.jpg",
+          "alt": "Pull-up, end position"
+        },
+        {
+          "kind": "external",
+          "type": "article",
+          "url": "https://www.nasm.org/exercise-library/pull-up",
+          "title": "NASM: pull-up"
+        },
+        {
+          "kind": "external",
+          "type": "video",
+          "url": "https://www.youtube.com/results?search_query=strict+pull+up+form+tutorial",
+          "title": "Form videos on YouTube"
+        }
+      ]
+    },
+    {
+      "id": "lat-pulldown",
+      "name": "Wide-Grip Lat Pulldown",
+      "category": "strength",
+      "primaryMuscles": [
+        "lats"
+      ],
+      "equipment": [
+        "cable machine"
+      ],
+      "cues": [
+        "Chest up to the bar",
+        "Pull elbows down and back",
+        "Full stretch at the top"
+      ],
+      "libraryId": "Wide-Grip_Lat_Pulldown",
+      "media": [
+        {
+          "kind": "library",
+          "key": "Wide-Grip_Lat_Pulldown/0.jpg",
+          "alt": "Wide-Grip Lat Pulldown, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Wide-Grip_Lat_Pulldown/1.jpg",
+          "alt": "Wide-Grip Lat Pulldown, end position"
+        },
+        {
+          "kind": "external",
+          "type": "video",
+          "url": "https://www.youtube.com/results?search_query=lat+pulldown+form+tutorial",
+          "title": "Form videos on YouTube"
+        }
+      ]
+    },
+    {
+      "id": "barbell-row",
+      "name": "Bent-Over Barbell Row",
+      "category": "strength",
+      "primaryMuscles": [
+        "upper back",
+        "lats"
+      ],
+      "equipment": [
+        "barbell"
+      ],
+      "cues": [
+        "Hinge to about 45 degrees",
+        "Pull to the belly button",
+        "Pause with the bar touching"
+      ],
+      "libraryId": "Bent_Over_Barbell_Row",
+      "commonMistakes": [
+        "Standing up as you pull",
+        "Rounding the lower back"
+      ],
+      "swaps": [
+        {
+          "exerciseId": "seated-cable-row",
+          "reason": "easier"
+        }
+      ],
+      "media": [
+        {
+          "kind": "library",
+          "key": "Bent_Over_Barbell_Row/0.jpg",
+          "alt": "Bent-Over Barbell Row, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Bent_Over_Barbell_Row/1.jpg",
+          "alt": "Bent-Over Barbell Row, end position"
+        },
+        {
+          "kind": "external",
+          "type": "video",
+          "url": "https://www.youtube.com/results?search_query=bent+over+barbell+row+form+tutorial",
+          "title": "Form videos on YouTube"
+        }
+      ]
+    },
+    {
+      "id": "seated-cable-row",
+      "name": "Seated Cable Row",
+      "category": "strength",
+      "primaryMuscles": [
+        "mid back"
+      ],
+      "equipment": [
+        "cable machine"
+      ],
+      "cues": [
+        "Tall chest",
+        "Squeeze shoulder blades together",
+        "Let the arms stretch forward"
+      ],
+      "libraryId": "Seated_Cable_Rows",
+      "media": [
+        {
+          "kind": "library",
+          "key": "Seated_Cable_Rows/0.jpg",
+          "alt": "Seated Cable Row, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Seated_Cable_Rows/1.jpg",
+          "alt": "Seated Cable Row, end position"
+        },
+        {
+          "kind": "external",
+          "type": "video",
+          "url": "https://www.youtube.com/results?search_query=seated+cable+row+form+tutorial",
+          "title": "Form videos on YouTube"
+        }
+      ]
+    },
+    {
+      "id": "face-pull",
+      "name": "Face Pull",
+      "category": "strength",
+      "primaryMuscles": [
+        "rear delts",
+        "upper back"
+      ],
+      "equipment": [
+        "cable",
+        "rope"
+      ],
+      "cues": [
+        "Rope at eye height",
+        "Pull toward your forehead",
+        "Thumbs point back at the end"
+      ],
+      "libraryId": "Face_Pull",
+      "media": [
+        {
+          "kind": "library",
+          "key": "Face_Pull/0.jpg",
+          "alt": "Face Pull, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Face_Pull/1.jpg",
+          "alt": "Face Pull, end position"
+        },
+        {
+          "kind": "external",
+          "type": "article",
+          "url": "https://nasm.org/exercise-library/face-pull",
+          "title": "NASM: face pull"
+        }
+      ]
+    },
+    {
+      "id": "db-curl",
+      "name": "Dumbbell Biceps Curl",
+      "category": "strength",
+      "primaryMuscles": [
+        "biceps"
+      ],
+      "equipment": [
+        "dumbbells"
+      ],
+      "cues": [
+        "Elbows still",
+        "Turn the pinky up at the top",
+        "Lower slowly"
+      ],
+      "libraryId": "Dumbbell_Bicep_Curl",
+      "media": [
+        {
+          "kind": "library",
+          "key": "Dumbbell_Bicep_Curl/0.jpg",
+          "alt": "Dumbbell Biceps Curl, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Dumbbell_Bicep_Curl/1.jpg",
+          "alt": "Dumbbell Biceps Curl, end position"
+        },
+        {
+          "kind": "external",
+          "type": "video",
+          "url": "https://www.youtube.com/results?search_query=dumbbell+bicep+curl+form+tutorial",
+          "title": "Form videos on YouTube"
+        }
+      ]
+    },
+    {
+      "id": "hammer-curl",
+      "name": "Hammer Curl",
+      "category": "strength",
+      "primaryMuscles": [
+        "biceps",
+        "forearms"
+      ],
+      "equipment": [
+        "dumbbells"
+      ],
+      "cues": [
+        "Thumbs up the whole time",
+        "No swinging"
+      ],
+      "libraryId": "Hammer_Curls",
+      "media": [
+        {
+          "kind": "library",
+          "key": "Hammer_Curls/0.jpg",
+          "alt": "Hammer Curl, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Hammer_Curls/1.jpg",
+          "alt": "Hammer Curl, end position"
+        }
+      ]
+    },
+    {
+      "id": "back-squat",
+      "name": "Barbell Back Squat",
+      "category": "strength",
+      "primaryMuscles": [
+        "quads",
+        "glutes"
+      ],
+      "equipment": [
+        "barbell",
+        "rack"
+      ],
+      "cues": [
+        "Big breath, brace",
+        "Knees out over toes",
+        "Hips below knees if you can keep a flat back",
+        "Drive up chest first"
+      ],
+      "libraryId": "Barbell_Squat",
+      "steps": [
+        "Bar on the upper back, hands just outside shoulders.",
+        "Step back, feet shoulder width, toes slightly out.",
+        "Brace and sit down between your heels.",
+        "Stand up by driving the floor away."
+      ],
+      "commonMistakes": [
+        "Knees caving in",
+        "Heels lifting",
+        "Losing the brace at the bottom"
+      ],
+      "swaps": [
+        {
+          "exerciseId": "leg-press",
+          "reason": "easier"
+        }
+      ],
+      "media": [
+        {
+          "kind": "library",
+          "key": "Barbell_Squat/0.jpg",
+          "alt": "Barbell Back Squat, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Barbell_Squat/1.jpg",
+          "alt": "Barbell Back Squat, end position"
+        },
+        {
+          "kind": "embedded",
+          "dataUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgMzAwIiBmb250LWZhbWlseT0iSGVsdmV0aWNhLEFyaWFsLHNhbnMtc2VyaWYiPgo8cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMwMCIgZmlsbD0iI2ZmZmZmZiIvPgo8dGV4dCB4PSIzMDAiIHk9IjQ0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjI2IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMTQxQzJCIj5SZWFkaW5nIGEgdGVtcG86IDMtMS0xLTA8L3RleHQ+CjxnIGZvbnQtc2l6ZT0iMjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPgo8cmVjdCB4PSIzMCIgeT0iODAiIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIiByeD0iMTYiIGZpbGw9IiMxRjVCRDgiLz48dGV4dCB4PSI5MCIgeT0iMTUwIiBmaWxsPSIjZmZmIiBmb250LXNpemU9IjU0IiBmb250LXdlaWdodD0iNzAwIj4zPC90ZXh0Pgo8cmVjdCB4PSIxNzAiIHk9IjgwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgcng9IjE2IiBmaWxsPSIjRjJCOTFDIi8+PHRleHQgeD0iMjMwIiB5PSIxNTAiIGZpbGw9IiMxNDFDMkIiIGZvbnQtc2l6ZT0iNTQiIGZvbnQtd2VpZ2h0PSI3MDAiPjE8L3RleHQ+CjxyZWN0IHg9IjMxMCIgeT0iODAiIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIiByeD0iMTYiIGZpbGw9IiNENzMxMkEiLz48dGV4dCB4PSIzNzAiIHk9IjE1MCIgZmlsbD0iI2ZmZiIgZm9udC1zaXplPSI1NCIgZm9udC13ZWlnaHQ9IjcwMCI+MTwvdGV4dD4KPHJlY3QgeD0iNDUwIiB5PSI4MCIgd2lkdGg9IjEyMCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNiIgZmlsbD0iIzJFOUQ1QiIvPjx0ZXh0IHg9IjUxMCIgeT0iMTUwIiBmaWxsPSIjZmZmIiBmb250LXNpemU9IjU0IiBmb250LXdlaWdodD0iNzAwIj4wPC90ZXh0Pgo8dGV4dCB4PSI5MCIgeT0iMjMyIiBmaWxsPSIjMTQxQzJCIj5Mb3dlcjwvdGV4dD48dGV4dCB4PSI5MCIgeT0iMjU2IiBmaWxsPSIjNUQ2ODc4IiBmb250LXNpemU9IjE2Ij4zIHNlY29uZHM8L3RleHQ+Cjx0ZXh0IHg9IjIzMCIgeT0iMjMyIiBmaWxsPSIjMTQxQzJCIj5QYXVzZTwvdGV4dD48dGV4dCB4PSIyMzAiIHk9IjI1NiIgZmlsbD0iIzVENjg3OCIgZm9udC1zaXplPSIxNiI+YXQgdGhlIGJvdHRvbTwvdGV4dD4KPHRleHQgeD0iMzcwIiB5PSIyMzIiIGZpbGw9IiMxNDFDMkIiPkxpZnQ8L3RleHQ+PHRleHQgeD0iMzcwIiB5PSIyNTYiIGZpbGw9IiM1RDY4NzgiIGZvbnQtc2l6ZT0iMTYiPjEgc2Vjb25kPC90ZXh0Pgo8dGV4dCB4PSI1MTAiIHk9IjIzMiIgZmlsbD0iIzE0MUMyQiI+VG9wPC90ZXh0Pjx0ZXh0IHg9IjUxMCIgeT0iMjU2IiBmaWxsPSIjNUQ2ODc4IiBmb250LXNpemU9IjE2Ij5ubyByZXN0PC90ZXh0Pgo8L2c+PC9zdmc+",
+          "alt": "Tempo 3-1-1-0: lower for 3 seconds, pause 1, lift in 1, no pause at the top",
+          "credit": "Diagram made for this plan"
+        },
+        {
+          "kind": "external",
+          "type": "video",
+          "url": "https://www.youtube.com/results?search_query=barbell+back+squat+form+tutorial",
+          "title": "Form videos on YouTube"
+        }
+      ]
+    },
+    {
+      "id": "rdl",
+      "name": "Barbell Romanian Deadlift",
+      "category": "strength",
+      "primaryMuscles": [
+        "hamstrings",
+        "glutes"
+      ],
+      "equipment": [
+        "barbell"
+      ],
+      "cues": [
+        "Soft knees",
+        "Hips back, bar slides down thighs",
+        "Stop when hamstrings are tight",
+        "Flat back"
+      ],
+      "libraryId": "Romanian_Deadlift",
+      "commonMistakes": [
+        "Rounding the back",
+        "Bending the knees too much"
+      ],
+      "media": [
+        {
+          "kind": "library",
+          "key": "Romanian_Deadlift/0.jpg",
+          "alt": "Barbell Romanian Deadlift, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Romanian_Deadlift/1.jpg",
+          "alt": "Barbell Romanian Deadlift, end position"
+        },
+        {
+          "kind": "external",
+          "type": "article",
+          "url": "https://nasm.org/exercise-library/romanian-deadlift-barbell",
+          "title": "NASM: Romanian deadlift"
+        },
+        {
+          "kind": "external",
+          "type": "video",
+          "url": "https://www.youtube.com/results?search_query=romanian+deadlift+form+tutorial",
+          "title": "Form videos on YouTube"
+        }
+      ]
+    },
+    {
+      "id": "leg-press",
+      "name": "Leg Press",
+      "category": "strength",
+      "primaryMuscles": [
+        "quads",
+        "glutes"
+      ],
+      "equipment": [
+        "leg press machine"
+      ],
+      "cues": [
+        "Feet mid-platform",
+        "Lower until hips start to tuck",
+        "Do not lock the knees"
+      ],
+      "libraryId": "Leg_Press",
+      "media": [
+        {
+          "kind": "library",
+          "key": "Leg_Press/0.jpg",
+          "alt": "Leg Press, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Leg_Press/1.jpg",
+          "alt": "Leg Press, end position"
+        },
+        {
+          "kind": "external",
+          "type": "video",
+          "url": "https://www.youtube.com/results?search_query=leg+press+form+tutorial",
+          "title": "Form videos on YouTube"
+        }
+      ]
+    },
+    {
+      "id": "bulgarian-split-squat",
+      "name": "Rear-Foot-Elevated Split Squat",
+      "category": "strength",
+      "primaryMuscles": [
+        "quads",
+        "glutes"
+      ],
+      "equipment": [
+        "dumbbells",
+        "bench"
+      ],
+      "cues": [
+        "Back foot on the bench",
+        "Front shin roughly vertical",
+        "Drop the back knee straight down"
+      ],
+      "libraryId": "Split_Squats",
+      "media": [
+        {
+          "kind": "library",
+          "key": "Split_Squats/0.jpg",
+          "alt": "Rear-Foot-Elevated Split Squat, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Split_Squats/1.jpg",
+          "alt": "Rear-Foot-Elevated Split Squat, end position"
+        },
+        {
+          "kind": "external",
+          "type": "video",
+          "url": "https://www.youtube.com/results?search_query=bulgarian+split+squat+form+tutorial",
+          "title": "Form videos on YouTube"
+        }
+      ]
+    },
+    {
+      "id": "leg-curl",
+      "name": "Lying Leg Curl",
+      "category": "strength",
+      "primaryMuscles": [
+        "hamstrings"
+      ],
+      "equipment": [
+        "leg curl machine"
+      ],
+      "cues": [
+        "Hips pressed down",
+        "Curl hard, lower slow"
+      ],
+      "libraryId": "Lying_Leg_Curls",
+      "media": [
+        {
+          "kind": "library",
+          "key": "Lying_Leg_Curls/0.jpg",
+          "alt": "Lying Leg Curl, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Lying_Leg_Curls/1.jpg",
+          "alt": "Lying Leg Curl, end position"
+        }
+      ]
+    },
+    {
+      "id": "leg-extension",
+      "name": "Leg Extension",
+      "category": "strength",
+      "primaryMuscles": [
+        "quads"
+      ],
+      "equipment": [
+        "leg extension machine"
+      ],
+      "cues": [
+        "Pause at the top",
+        "Lower for 3 seconds"
+      ],
+      "libraryId": "Leg_Extensions",
+      "media": [
+        {
+          "kind": "library",
+          "key": "Leg_Extensions/0.jpg",
+          "alt": "Leg Extension, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Leg_Extensions/1.jpg",
+          "alt": "Leg Extension, end position"
+        }
+      ]
+    },
+    {
+      "id": "calf-raise",
+      "name": "Standing Calf Raise",
+      "category": "strength",
+      "primaryMuscles": [
+        "calves"
+      ],
+      "equipment": [
+        "calf machine"
+      ],
+      "cues": [
+        "Full stretch at the bottom",
+        "Pause at the top"
+      ],
+      "libraryId": "Standing_Calf_Raises",
+      "media": [
+        {
+          "kind": "library",
+          "key": "Standing_Calf_Raises/0.jpg",
+          "alt": "Standing Calf Raise, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Standing_Calf_Raises/1.jpg",
+          "alt": "Standing Calf Raise, end position"
+        }
+      ]
+    },
+    {
+      "id": "hip-thrust",
+      "name": "Barbell Hip Thrust",
+      "category": "strength",
+      "primaryMuscles": [
+        "glutes"
+      ],
+      "equipment": [
+        "barbell",
+        "bench"
+      ],
+      "cues": [
+        "Upper back on the bench",
+        "Chin tucked",
+        "Shins vertical at the top",
+        "Squeeze for 1 second"
+      ],
+      "libraryId": "Barbell_Hip_Thrust",
+      "media": [
+        {
+          "kind": "library",
+          "key": "Barbell_Hip_Thrust/0.jpg",
+          "alt": "Barbell Hip Thrust, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Barbell_Hip_Thrust/1.jpg",
+          "alt": "Barbell Hip Thrust, end position"
+        },
+        {
+          "kind": "external",
+          "type": "video",
+          "url": "https://www.youtube.com/results?search_query=barbell+hip+thrust+form+tutorial",
+          "title": "Form videos on YouTube"
+        }
+      ]
+    },
+    {
+      "id": "hanging-leg-raise",
+      "name": "Hanging Leg Raise",
+      "category": "core",
+      "primaryMuscles": [
+        "abs"
+      ],
+      "equipment": [
+        "pull-up bar"
+      ],
+      "cues": [
+        "No swinging",
+        "Curl the pelvis up"
+      ],
+      "libraryId": "Hanging_Leg_Raise",
+      "swaps": [
+        {
+          "exerciseId": "cable-crunch",
+          "reason": "easier"
+        }
+      ],
+      "media": [
+        {
+          "kind": "library",
+          "key": "Hanging_Leg_Raise/0.jpg",
+          "alt": "Hanging Leg Raise, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Hanging_Leg_Raise/1.jpg",
+          "alt": "Hanging Leg Raise, end position"
+        }
+      ]
+    },
+    {
+      "id": "cable-crunch",
+      "name": "Cable Crunch",
+      "category": "core",
+      "primaryMuscles": [
+        "abs"
+      ],
+      "equipment": [
+        "cable",
+        "rope"
+      ],
+      "cues": [
+        "Hips stay still",
+        "Curl ribs to hips"
+      ],
+      "libraryId": "Cable_Crunch",
+      "media": [
+        {
+          "kind": "library",
+          "key": "Cable_Crunch/0.jpg",
+          "alt": "Cable Crunch, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Cable_Crunch/1.jpg",
+          "alt": "Cable Crunch, end position"
+        }
+      ]
+    },
+    {
+      "id": "push-up",
+      "name": "Push-up",
+      "category": "strength",
+      "primaryMuscles": [
+        "chest",
+        "triceps"
+      ],
+      "equipment": [],
+      "cues": [
+        "Body in one line",
+        "Chest to the floor"
+      ],
+      "libraryId": "Pushups",
+      "media": [
+        {
+          "kind": "library",
+          "key": "Pushups/0.jpg",
+          "alt": "Push-up, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Pushups/1.jpg",
+          "alt": "Push-up, end position"
+        }
+      ]
+    },
+    {
+      "id": "band-pull-apart",
+      "name": "Band Pull-Apart",
+      "category": "mobility",
+      "primaryMuscles": [
+        "rear delts"
+      ],
+      "equipment": [
+        "resistance band"
+      ],
+      "cues": [
+        "Arms straight",
+        "Pull the band to your chest"
+      ],
+      "libraryId": "Band_Pull_Apart",
+      "media": [
+        {
+          "kind": "library",
+          "key": "Band_Pull_Apart/0.jpg",
+          "alt": "Band Pull-Apart, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Band_Pull_Apart/1.jpg",
+          "alt": "Band Pull-Apart, end position"
+        }
+      ]
+    },
+    {
+      "id": "hip-flexor-stretch",
+      "name": "Kneeling Hip Flexor Stretch",
+      "category": "stretch",
+      "primaryMuscles": [
+        "hip flexors"
+      ],
+      "equipment": [],
+      "cues": [
+        "Squeeze the glute of the back leg",
+        "Tall chest"
+      ],
+      "libraryId": "Kneeling_Hip_Flexor",
+      "media": [
+        {
+          "kind": "library",
+          "key": "Kneeling_Hip_Flexor/0.jpg",
+          "alt": "Kneeling Hip Flexor Stretch, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Kneeling_Hip_Flexor/1.jpg",
+          "alt": "Kneeling Hip Flexor Stretch, end position"
+        }
+      ]
+    }
+  ],
+  "nutrition": {
+    "approach": "A **small surplus** of about 250 calories a day to gain roughly half a pound a week. Protein high, carbs around training.",
+    "dailyTargets": {
+      "kcal": 2900,
+      "proteinG": 175,
+      "carbsG": 360,
+      "fatG": 85,
+      "fiberG": 35,
+      "waterL": 3.5
+    },
+    "restDayTargets": {
+      "kcal": 2600,
+      "carbsG": 290
+    },
+    "guidelines": [
+      "4 meals with 35 to 45 g protein each",
+      "Biggest carb meal within 2 hours after training",
+      "If the scale hasn't moved in 2 weeks, add 150 calories"
+    ],
+    "sampleDays": [
+      {
+        "label": "Training day",
+        "meals": [
+          {
+            "slot": "breakfast",
+            "recipeId": "egg-wrap",
+            "description": "Egg and turkey breakfast wraps",
+            "approx": {
+              "kcal": 620,
+              "proteinG": 45
+            }
+          },
+          {
+            "slot": "lunch",
+            "description": "Chicken burrito bowl with rice, beans and salsa",
+            "approx": {
+              "kcal": 780,
+              "proteinG": 50
+            }
+          },
+          {
+            "slot": "pre-workout",
+            "description": "Banana and a Greek yogurt",
+            "approx": {
+              "kcal": 250,
+              "proteinG": 18
+            }
+          },
+          {
+            "slot": "post-workout",
+            "recipeId": "beef-rice-bowl",
+            "description": "Beef and rice power bowl",
+            "approx": {
+              "kcal": 850,
+              "proteinG": 48
+            }
+          },
+          {
+            "slot": "snack",
+            "description": "Cottage cheese with honey and walnuts",
+            "approx": {
+              "kcal": 400,
+              "proteinG": 28
+            }
+          }
+        ]
+      }
+    ],
+    "groceryList": [
+      {
+        "section": "Protein",
+        "items": [
+          "Eggs",
+          "Turkey slices",
+          "Chicken thighs",
+          "Lean ground beef",
+          "Greek yogurt",
+          "Cottage cheese"
+        ]
+      },
+      {
+        "section": "Carbs",
+        "items": [
+          "Tortillas",
+          "Jasmine rice",
+          "Black beans",
+          "Bananas",
+          "Honey"
+        ]
+      },
+      {
+        "section": "Produce",
+        "items": [
+          "Spinach",
+          "Peppers",
+          "Onions",
+          "Salsa",
+          "Avocados"
+        ]
+      }
+    ],
+    "supplements": [
+      {
+        "name": "Creatine monohydrate",
+        "dose": "5 g",
+        "timing": "Daily, any time"
+      },
+      {
+        "name": "Whey protein",
+        "dose": "1 scoop",
+        "timing": "When a meal falls short",
+        "note": "Food first."
+      }
+    ]
+  },
+  "recipes": [
+    {
+      "id": "egg-wrap",
+      "title": "Egg and Turkey Breakfast Wraps",
+      "servings": 2,
+      "prepMin": 5,
+      "cookMin": 8,
+      "tags": [
+        "high-protein",
+        "quick"
+      ],
+      "perServing": {
+        "kcal": 620,
+        "proteinG": 45,
+        "carbsG": 48,
+        "fatG": 26,
+        "fiberG": 6
+      },
+      "ingredients": [
+        {
+          "item": "Eggs",
+          "quantity": 6,
+          "unit": "piece"
+        },
+        {
+          "item": "Turkey slices",
+          "quantity": 120,
+          "unit": "g"
+        },
+        {
+          "item": "Large tortillas",
+          "quantity": 2,
+          "unit": "piece"
+        },
+        {
+          "item": "Spinach",
+          "quantity": 40,
+          "unit": "g"
+        },
+        {
+          "item": "Shredded cheese",
+          "quantity": 40,
+          "unit": "g"
+        }
+      ],
+      "steps": [
+        "Scramble the eggs with the spinach over medium heat.",
+        "Warm the tortillas.",
+        "Fill with eggs, turkey and cheese, then roll tight."
+      ]
+    },
+    {
+      "id": "beef-rice-bowl",
+      "title": "Beef and Rice Power Bowl",
+      "servings": 4,
+      "prepMin": 10,
+      "cookMin": 20,
+      "tags": [
+        "high-protein",
+        "meal-prep"
+      ],
+      "perServing": {
+        "kcal": 850,
+        "proteinG": 48,
+        "carbsG": 95,
+        "fatG": 28,
+        "fiberG": 8
+      },
+      "ingredients": [
+        {
+          "item": "Lean ground beef",
+          "quantity": 700,
+          "unit": "g"
+        },
+        {
+          "item": "Jasmine rice, dry",
+          "quantity": 350,
+          "unit": "g"
+        },
+        {
+          "item": "Black beans, drained",
+          "quantity": 400,
+          "unit": "g"
+        },
+        {
+          "item": "Peppers and onions",
+          "quantity": 400,
+          "unit": "g"
+        },
+        {
+          "item": "Taco seasoning",
+          "quantity": 2,
+          "unit": "tbsp"
+        },
+        {
+          "item": "Avocado",
+          "quantity": 1,
+          "unit": "piece"
+        }
+      ],
+      "steps": [
+        "Cook the rice.",
+        "Brown the beef, then add peppers, onions and seasoning.",
+        "Stir in the beans to warm through.",
+        "Split into 4 bowls and top with sliced avocado."
+      ]
+    }
+  ],
+  "tips": [
+    {
+      "title": "How hard is 2 reps in reserve?",
+      "body": "Stop the set when you could do **exactly 2 more** clean reps. See the chart on the Bench Press page."
+    },
+    {
+      "title": "Running late?",
+      "body": "Do the warm-up, the main lift and the first superset. That's 80% of the benefit."
+    }
+  ],
+  "sources": [
+    {
+      "title": "StrongLifts: bench press form guide",
+      "url": "https://stronglifts.com/bench-press/",
+      "accessed": "2026-12-14"
+    },
+    {
+      "title": "NASM exercise library",
+      "url": "https://www.nasm.org/exercise-library/pull-up",
+      "accessed": "2026-12-14"
+    },
+    {
+      "title": "free-exercise-db (public domain exercise library)",
+      "url": "https://github.com/yuhonas/free-exercise-db",
+      "accessed": "2026-12-14"
+    }
+  ]
+}
