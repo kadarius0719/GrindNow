@@ -146,16 +146,19 @@ especially that every referenced id exists.
 
 If you can run code, also validate it against the GrindNow JSON Schema and
 build the import link (deflate-raw the JSON, base64url it, and append it to
-the app URL as `#p=<data>`). Give the link above the JSON block.
+the app URL as `#/import?p=<data>`). Give the link above the JSON block.
+
+The app lives at https://kadarius0719.github.io/GrindNow/
 
 ## Step 5: Hand it off
 
 After the block, tell them in plain words:
 
 1. Tap **Copy** on the plan above.
-2. Open the GrindNow app and tap **Paste plan**. (First time? Open the app
-   link, then use Share > **Add to Home Screen** on iPhone, or **Install app**
-   on Android, so GrindNow sits on your home screen and works offline.)
+2. Open the GrindNow app and tap **Paste plan**. (First time? Open
+   https://kadarius0719.github.io/GrindNow/ on your phone, then use Share >
+   **Add to Home Screen** on iPhone, or **Install app** on Android, so
+   GrindNow sits on your home screen and works offline.)
 3. Want changes later? Come back, tell me what to change, and paste the new
    plan. Your old plan stays in the app's history.
 
