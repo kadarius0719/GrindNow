@@ -91,7 +91,7 @@ export const ProfileSchema = z.object({
   displayName: Text(60).optional(),
   units: z.enum(["metric", "imperial"]),
   experience: z.enum(["new", "beginner", "intermediate", "advanced"]),
-  age: z.number().int().min(13).max(100).optional(),
+  age: z.number().int().min(1).max(100).optional(),
   heightCm: z.number().min(100).max(250).optional(),
   weightKg: z.number().min(30).max(300).optional(),
   trainingLocation: z.array(z.enum(["home", "gym", "outdoors", "travel"])).min(1),
