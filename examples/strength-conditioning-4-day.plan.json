@@ -1,0 +1,1582 @@
+{
+  "$schema": "../schema/plan.schema.json",
+  "schemaVersion": "1.0",
+  "planId": "pl_STRCON_4x_Kd81",
+  "createdAt": "2026-12-14T10:05:00-08:00",
+  "title": "Strength and Conditioning, 4 Days",
+  "summary": "One heavy lift a day at a **% of your max**, back-off work, then accessories and a hard conditioning finisher: EMOMs, AMRAPs and bike intervals.",
+  "theme": {
+    "accent": "#D7312A",
+    "mode": "dark"
+  },
+  "profile": {
+    "displayName": "Ana",
+    "units": "metric",
+    "experience": "advanced",
+    "age": 36,
+    "heightCm": 168,
+    "weightKg": 68,
+    "trainingLocation": [
+      "gym"
+    ],
+    "equipment": [
+      "full gym",
+      "kettlebells",
+      "air bike",
+      "rower"
+    ],
+    "daysPerWeek": 4,
+    "sessionMinutes": 80,
+    "limitations": [
+      "Old left shoulder strain: no behind-the-neck work"
+    ],
+    "preferences": [
+      "Likes conditioning at the end"
+    ]
+  },
+  "goals": {
+    "primary": "get-stronger",
+    "secondary": [
+      "endurance"
+    ],
+    "why": "Hit a bodyweight bench and a 2x bodyweight deadlift before my 37th birthday.",
+    "targets": [
+      {
+        "label": "Bench press 1RM",
+        "unit": "kg",
+        "start": 60,
+        "target": 68,
+        "byDate": "2027-04-20"
+      },
+      {
+        "label": "Deadlift 1RM",
+        "unit": "kg",
+        "start": 125,
+        "target": 136,
+        "byDate": "2027-04-20"
+      },
+      {
+        "label": "2 km row",
+        "unit": "min",
+        "start": 8.4,
+        "target": 8.0
+      }
+    ]
+  },
+  "schedule": {
+    "startDate": "2026-12-14",
+    "lengthWeeks": 8,
+    "week": [
+      {
+        "day": "mon",
+        "workoutId": "squat-day"
+      },
+      {
+        "day": "tue",
+        "workoutId": "bench-day"
+      },
+      {
+        "day": "wed",
+        "workoutId": null,
+        "restDayActivity": "Easy 30 min row or walk"
+      },
+      {
+        "day": "thu",
+        "workoutId": "deadlift-day"
+      },
+      {
+        "day": "fri",
+        "workoutId": "press-day"
+      },
+      {
+        "day": "sat",
+        "workoutId": null,
+        "restDayActivity": "Hike or play a sport"
+      },
+      {
+        "day": "sun",
+        "workoutId": null
+      }
+    ],
+    "progression": [
+      {
+        "weeks": "1",
+        "instruction": "Main lifts: **5 × 3 at 85%**."
+      },
+      {
+        "weeks": "2",
+        "instruction": "Main lifts: **4 × 3 at 87.5%**."
+      },
+      {
+        "weeks": "3",
+        "instruction": "Main lifts: **3 × 2 at 90%**, then one set of 1 at about 93% if it moves fast."
+      },
+      {
+        "weeks": "4",
+        "instruction": "Deload: 3 × 5 at 65%. Halve the conditioning."
+      },
+      {
+        "weeks": "5-7",
+        "instruction": "Repeat weeks 1 to 3 with your max raised by 2.5 kg (upper) or 5 kg (lower)."
+      },
+      {
+        "weeks": "8",
+        "instruction": "Test day: work up to a new heavy single on each lift, then come back to your coach."
+      }
+    ]
+  },
+  "workouts": [
+    {
+      "id": "squat-day",
+      "name": "Squat Day",
+      "focus": "Heavy squat, legs, EMOM finisher",
+      "estMinutes": 80,
+      "intensity": "hard",
+      "blocks": [
+        {
+          "title": "Warm-up",
+          "format": "circuit",
+          "rounds": 2,
+          "items": [
+            {
+              "exerciseId": "hip-circles",
+              "reps": 10,
+              "perSide": true
+            },
+            {
+              "exerciseId": "hip-flexor",
+              "durationSec": 30,
+              "perSide": true
+            },
+            {
+              "exerciseId": "box-jump",
+              "reps": 3
+            }
+          ]
+        },
+        {
+          "title": "Squat",
+          "format": "straight",
+          "rounds": 1,
+          "items": [
+            {
+              "exerciseId": "squat",
+              "sets": 5,
+              "reps": 3,
+              "load": {
+                "type": "percent-1rm",
+                "value": 85
+              },
+              "restSec": 210,
+              "note": "Week 1 percentage. See This week for your number."
+            }
+          ]
+        },
+        {
+          "title": "Back-off",
+          "format": "straight",
+          "rounds": 1,
+          "items": [
+            {
+              "exerciseId": "front-squat",
+              "sets": 3,
+              "reps": 5,
+              "load": {
+                "type": "percent-1rm",
+                "value": 65
+              },
+              "restSec": 150
+            }
+          ]
+        },
+        {
+          "title": "Accessories",
+          "format": "superset",
+          "rounds": 3,
+          "items": [
+            {
+              "exerciseId": "ghr",
+              "reps": {
+                "min": 6,
+                "max": 8
+              },
+              "load": {
+                "type": "bodyweight"
+              }
+            },
+            {
+              "exerciseId": "ab-wheel",
+              "reps": {
+                "min": 8,
+                "max": 10
+              }
+            }
+          ],
+          "restBetweenRoundsSec": 90
+        },
+        {
+          "title": "Conditioning",
+          "format": "emom",
+          "rounds": 1,
+          "items": [
+            {
+              "exerciseId": "kb-swing",
+              "reps": 15,
+              "load": {
+                "type": "kg",
+                "value": 24
+              }
+            },
+            {
+              "exerciseId": "burpee",
+              "reps": 8
+            }
+          ],
+          "timeCapSec": 600
+        }
+      ],
+      "notes": "Alternate the EMOM: swings on odd minutes, burpees on even minutes, for 10 minutes."
+    },
+    {
+      "id": "bench-day",
+      "name": "Bench Day",
+      "focus": "Heavy bench, upper back, AMRAP",
+      "estMinutes": 75,
+      "intensity": "hard",
+      "blocks": [
+        {
+          "title": "Warm-up",
+          "format": "circuit",
+          "rounds": 2,
+          "items": [
+            {
+              "exerciseId": "band-pull-apart",
+              "reps": 20
+            },
+            {
+              "exerciseId": "face-pull",
+              "reps": 15,
+              "load": {
+                "type": "text",
+                "value": "light"
+              }
+            }
+          ]
+        },
+        {
+          "title": "Bench",
+          "format": "straight",
+          "rounds": 1,
+          "items": [
+            {
+              "exerciseId": "bench",
+              "sets": 5,
+              "reps": 3,
+              "load": {
+                "type": "percent-1rm",
+                "value": 85
+              },
+              "restSec": 180
+            }
+          ]
+        },
+        {
+          "title": "Back-off",
+          "format": "straight",
+          "rounds": 1,
+          "items": [
+            {
+              "exerciseId": "close-grip-bench",
+              "sets": 3,
+              "reps": 6,
+              "load": {
+                "type": "percent-1rm",
+                "value": 70
+              },
+              "restSec": 120
+            }
+          ]
+        },
+        {
+          "title": "Pull",
+          "format": "superset",
+          "rounds": 4,
+          "items": [
+            {
+              "exerciseId": "pendlay-row",
+              "reps": {
+                "min": 6,
+                "max": 8
+              },
+              "load": {
+                "type": "rpe",
+                "value": 8
+              }
+            },
+            {
+              "exerciseId": "dip",
+              "reps": {
+                "min": 8,
+                "max": 12
+              },
+              "load": {
+                "type": "bodyweight"
+              }
+            }
+          ],
+          "restBetweenRoundsSec": 90
+        },
+        {
+          "title": "Finisher",
+          "format": "amrap",
+          "rounds": 1,
+          "items": [
+            {
+              "exerciseId": "rower",
+              "distanceM": 250
+            },
+            {
+              "exerciseId": "weighted-pullup",
+              "reps": 5,
+              "load": {
+                "type": "bodyweight"
+              }
+            },
+            {
+              "exerciseId": "pallof",
+              "reps": 10,
+              "perSide": true
+            }
+          ],
+          "timeCapSec": 720
+        }
+      ]
+    },
+    {
+      "id": "deadlift-day",
+      "name": "Deadlift Day",
+      "focus": "Heavy pull, posterior chain, carries",
+      "estMinutes": 75,
+      "intensity": "hard",
+      "blocks": [
+        {
+          "title": "Warm-up",
+          "format": "circuit",
+          "rounds": 2,
+          "items": [
+            {
+              "exerciseId": "hip-circles",
+              "reps": 10,
+              "perSide": true
+            },
+            {
+              "exerciseId": "hip-flexor",
+              "durationSec": 30,
+              "perSide": true
+            },
+            {
+              "exerciseId": "box-jump",
+              "reps": 3
+            }
+          ]
+        },
+        {
+          "title": "Deadlift",
+          "format": "straight",
+          "rounds": 1,
+          "items": [
+            {
+              "exerciseId": "deadlift",
+              "sets": 4,
+              "reps": 3,
+              "load": {
+                "type": "percent-1rm",
+                "value": 85
+              },
+              "restSec": 240
+            }
+          ]
+        },
+        {
+          "title": "Hinge",
+          "format": "straight",
+          "rounds": 1,
+          "items": [
+            {
+              "exerciseId": "rdl",
+              "sets": 3,
+              "reps": 8,
+              "load": {
+                "type": "rpe",
+                "value": 7
+              },
+              "restSec": 150
+            }
+          ]
+        },
+        {
+          "title": "Power",
+          "format": "emom",
+          "rounds": 1,
+          "items": [
+            {
+              "exerciseId": "kb-swing",
+              "reps": 10,
+              "load": {
+                "type": "kg",
+                "value": 32
+              }
+            }
+          ],
+          "timeCapSec": 480
+        },
+        {
+          "title": "Carry",
+          "format": "straight",
+          "rounds": 1,
+          "items": [
+            {
+              "exerciseId": "farmers-walk",
+              "sets": 4,
+              "distanceM": 40,
+              "load": {
+                "type": "text",
+                "value": "heavy, about bodyweight total"
+              },
+              "restSec": 90
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "press-day",
+      "name": "Press Day",
+      "focus": "Overhead press, pull-ups, intervals",
+      "estMinutes": 70,
+      "intensity": "hard",
+      "blocks": [
+        {
+          "title": "Warm-up",
+          "format": "circuit",
+          "rounds": 2,
+          "items": [
+            {
+              "exerciseId": "band-pull-apart",
+              "reps": 20
+            },
+            {
+              "exerciseId": "face-pull",
+              "reps": 15,
+              "load": {
+                "type": "text",
+                "value": "light"
+              }
+            }
+          ]
+        },
+        {
+          "title": "Press",
+          "format": "straight",
+          "rounds": 1,
+          "items": [
+            {
+              "exerciseId": "ohp",
+              "sets": 5,
+              "reps": 3,
+              "load": {
+                "type": "percent-1rm",
+                "value": 85
+              },
+              "restSec": 180
+            }
+          ]
+        },
+        {
+          "title": "Power",
+          "format": "straight",
+          "rounds": 1,
+          "items": [
+            {
+              "exerciseId": "push-press",
+              "sets": 3,
+              "reps": 5,
+              "load": {
+                "type": "percent-1rm",
+                "value": 70
+              },
+              "restSec": 120
+            }
+          ]
+        },
+        {
+          "title": "Upper back",
+          "format": "superset",
+          "rounds": 4,
+          "items": [
+            {
+              "exerciseId": "weighted-pullup",
+              "reps": {
+                "min": 4,
+                "max": 6
+              },
+              "load": {
+                "type": "rpe",
+                "value": 8
+              }
+            },
+            {
+              "exerciseId": "face-pull",
+              "reps": 15
+            }
+          ],
+          "restBetweenRoundsSec": 90
+        },
+        {
+          "title": "Intervals",
+          "format": "intervals",
+          "rounds": 8,
+          "items": [
+            {
+              "exerciseId": "air-bike",
+              "durationSec": 20,
+              "load": {
+                "type": "text",
+                "value": "all out"
+              }
+            },
+            {
+              "exerciseId": "air-bike",
+              "durationSec": 40,
+              "load": {
+                "type": "text",
+                "value": "easy spin"
+              }
+            }
+          ],
+          "timeCapSec": 480
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "squat",
+      "name": "Back Squat",
+      "category": "strength",
+      "primaryMuscles": [
+        "quads",
+        "glutes"
+      ],
+      "equipment": [
+        "barbell",
+        "rack"
+      ],
+      "cues": [
+        "Brace before every rep",
+        "Knees out",
+        "Hit depth",
+        "Drive up chest first"
+      ],
+      "libraryId": "Barbell_Squat",
+      "steps": [
+        "Set the bar on your upper back.",
+        "Brace hard: big breath into your belly.",
+        "Sit down between your heels until hips pass the knees.",
+        "Drive up, keeping the chest tall."
+      ],
+      "commonMistakes": [
+        "Soft brace",
+        "Hips shooting up first"
+      ],
+      "swaps": [
+        {
+          "exerciseId": "front-squat",
+          "reason": "variety"
+        }
+      ],
+      "media": [
+        {
+          "kind": "library",
+          "key": "Barbell_Squat/0.jpg",
+          "alt": "Back Squat, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Barbell_Squat/1.jpg",
+          "alt": "Back Squat, end position"
+        },
+        {
+          "kind": "embedded",
+          "dataUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgMzMwIiBmb250LWZhbWlseT0iSGVsdmV0aWNhLEFyaWFsLHNhbnMtc2VyaWYiPgo8cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMzMCIgZmlsbD0iI2ZmZmZmZiIvPgo8dGV4dCB4PSIzMDAiIHk9IjM4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjI0IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMTQxQzJCIj5Xb3JraW5nIG91dCAiJSBvZiB5b3VyIG1heCI8L3RleHQ+Cjx0ZXh0IHg9IjMwMCIgeT0iNjYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTciIGZpbGw9IiM1RDY4NzgiPkV4YW1wbGU6IHlvdXIgYmVzdCBzaW5nbGUgc3F1YXQgaXMgMTQwIGtnPC90ZXh0Pgo8ZyBmb250LXNpemU9IjIwIj4KPHJlY3QgeD0iNDAiIHk9Ijg4IiB3aWR0aD0iNTIwIiBoZWlnaHQ9IjIiIGZpbGw9IiNEOURFRTMiLz4KPHRleHQgeD0iNjAiIHk9IjEyNCIgZmlsbD0iIzE0MUMyQiIgZm9udC13ZWlnaHQ9IjcwMCI+NzAlPC90ZXh0PjxyZWN0IHg9IjE0MCIgeT0iMTA2IiB3aWR0aD0iMjk0IiBoZWlnaHQ9IjI2IiByeD0iNiIgZmlsbD0iIzJFOUQ1QiIvPjx0ZXh0IHg9IjQ1MCIgeT0iMTI2IiBmaWxsPSIjMTQxQzJCIj45OCBrZzwvdGV4dD4KPHRleHQgeD0iNjAiIHk9IjE3MCIgZmlsbD0iIzE0MUMyQiIgZm9udC13ZWlnaHQ9IjcwMCI+ODAlPC90ZXh0PjxyZWN0IHg9IjE0MCIgeT0iMTUyIiB3aWR0aD0iMzM2IiBoZWlnaHQ9IjI2IiByeD0iNiIgZmlsbD0iI0YyQjkxQyIvPjx0ZXh0IHg9IjQ5MCIgeT0iMTcyIiBmaWxsPSIjMTQxQzJCIj4xMTIga2c8L3RleHQ+Cjx0ZXh0IHg9IjYwIiB5PSIyMTYiIGZpbGw9IiMxNDFDMkIiIGZvbnQtd2VpZ2h0PSI3MDAiPjg1JTwvdGV4dD48cmVjdCB4PSIxNDAiIHk9IjE5OCIgd2lkdGg9IjM1NyIgaGVpZ2h0PSIyNiIgcng9IjYiIGZpbGw9IiNENzMxMkEiLz48dGV4dCB4PSI1MDgiIHk9IjIxOCIgZmlsbD0iIzE0MUMyQiI+MTE5IGtnPC90ZXh0Pgo8dGV4dCB4PSI2MCIgeT0iMjYyIiBmaWxsPSIjMTQxQzJCIiBmb250LXdlaWdodD0iNzAwIj45MCU8L3RleHQ+PHJlY3QgeD0iMTQwIiB5PSIyNDQiIHdpZHRoPSIzNzgiIGhlaWdodD0iMjYiIHJ4PSI2IiBmaWxsPSIjMTQxQzJCIi8+PHRleHQgeD0iNTI2IiB5PSIyNjQiIGZpbGw9IiMxNDFDMkIiPjEyNiBrZzwvdGV4dD4KPC9nPgo8dGV4dCB4PSIzMDAiIHk9IjMxMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNiIgZmlsbD0iIzVENjg3OCI+Um91bmQgdG8gdGhlIG5lYXJlc3QgcGxhdGUgeW91IGhhdmUuIE1heCB4IDAuODUgPSA4NSUuPC90ZXh0Pgo8L3N2Zz4=",
+          "alt": "Bar chart showing 70, 80, 85 and 90 percent of a 140 kg max: 98, 112, 119 and 126 kg",
+          "credit": "Diagram made for this plan"
+        },
+        {
+          "kind": "external",
+          "type": "video",
+          "url": "https://www.youtube.com/results?search_query=barbell+back+squat+form+tutorial",
+          "title": "Form videos on YouTube"
+        }
+      ]
+    },
+    {
+      "id": "front-squat",
+      "name": "Front Squat",
+      "category": "strength",
+      "primaryMuscles": [
+        "quads",
+        "upper back"
+      ],
+      "equipment": [
+        "barbell",
+        "rack"
+      ],
+      "cues": [
+        "Elbows high",
+        "Sit straight down",
+        "Upper back tight"
+      ],
+      "libraryId": "Front_Squat_Clean_Grip",
+      "media": [
+        {
+          "kind": "library",
+          "key": "Front_Squat_Clean_Grip/0.jpg",
+          "alt": "Front Squat, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Front_Squat_Clean_Grip/1.jpg",
+          "alt": "Front Squat, end position"
+        },
+        {
+          "kind": "external",
+          "type": "video",
+          "url": "https://www.youtube.com/results?search_query=front+squat+form+tutorial",
+          "title": "Form videos on YouTube"
+        }
+      ]
+    },
+    {
+      "id": "deadlift",
+      "name": "Conventional Deadlift",
+      "category": "strength",
+      "primaryMuscles": [
+        "glutes",
+        "hamstrings",
+        "back"
+      ],
+      "equipment": [
+        "barbell"
+      ],
+      "cues": [
+        "Bar over mid-foot",
+        "Pull the slack out",
+        "Push the floor away",
+        "Lock out with the glutes"
+      ],
+      "libraryId": "Barbell_Deadlift",
+      "steps": [
+        "Stand with the bar over your mid-foot.",
+        "Grip just outside your legs and bring shins to the bar.",
+        "Flatten the back and pull the slack out of the bar.",
+        "Push the floor away and stand tall."
+      ],
+      "commonMistakes": [
+        "Bar drifting away from the legs",
+        "Jerking the bar off the floor"
+      ],
+      "swaps": [
+        {
+          "exerciseId": "rdl",
+          "reason": "easier"
+        }
+      ],
+      "media": [
+        {
+          "kind": "library",
+          "key": "Barbell_Deadlift/0.jpg",
+          "alt": "Conventional Deadlift, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Barbell_Deadlift/1.jpg",
+          "alt": "Conventional Deadlift, end position"
+        },
+        {
+          "kind": "embedded",
+          "dataUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgMzMwIiBmb250LWZhbWlseT0iSGVsdmV0aWNhLEFyaWFsLHNhbnMtc2VyaWYiPgo8cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMzMCIgZmlsbD0iI2ZmZmZmZiIvPgo8dGV4dCB4PSIzMDAiIHk9IjM4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjI0IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMTQxQzJCIj5Xb3JraW5nIG91dCAiJSBvZiB5b3VyIG1heCI8L3RleHQ+Cjx0ZXh0IHg9IjMwMCIgeT0iNjYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTciIGZpbGw9IiM1RDY4NzgiPkV4YW1wbGU6IHlvdXIgYmVzdCBzaW5nbGUgc3F1YXQgaXMgMTQwIGtnPC90ZXh0Pgo8ZyBmb250LXNpemU9IjIwIj4KPHJlY3QgeD0iNDAiIHk9Ijg4IiB3aWR0aD0iNTIwIiBoZWlnaHQ9IjIiIGZpbGw9IiNEOURFRTMiLz4KPHRleHQgeD0iNjAiIHk9IjEyNCIgZmlsbD0iIzE0MUMyQiIgZm9udC13ZWlnaHQ9IjcwMCI+NzAlPC90ZXh0PjxyZWN0IHg9IjE0MCIgeT0iMTA2IiB3aWR0aD0iMjk0IiBoZWlnaHQ9IjI2IiByeD0iNiIgZmlsbD0iIzJFOUQ1QiIvPjx0ZXh0IHg9IjQ1MCIgeT0iMTI2IiBmaWxsPSIjMTQxQzJCIj45OCBrZzwvdGV4dD4KPHRleHQgeD0iNjAiIHk9IjE3MCIgZmlsbD0iIzE0MUMyQiIgZm9udC13ZWlnaHQ9IjcwMCI+ODAlPC90ZXh0PjxyZWN0IHg9IjE0MCIgeT0iMTUyIiB3aWR0aD0iMzM2IiBoZWlnaHQ9IjI2IiByeD0iNiIgZmlsbD0iI0YyQjkxQyIvPjx0ZXh0IHg9IjQ5MCIgeT0iMTcyIiBmaWxsPSIjMTQxQzJCIj4xMTIga2c8L3RleHQ+Cjx0ZXh0IHg9IjYwIiB5PSIyMTYiIGZpbGw9IiMxNDFDMkIiIGZvbnQtd2VpZ2h0PSI3MDAiPjg1JTwvdGV4dD48cmVjdCB4PSIxNDAiIHk9IjE5OCIgd2lkdGg9IjM1NyIgaGVpZ2h0PSIyNiIgcng9IjYiIGZpbGw9IiNENzMxMkEiLz48dGV4dCB4PSI1MDgiIHk9IjIxOCIgZmlsbD0iIzE0MUMyQiI+MTE5IGtnPC90ZXh0Pgo8dGV4dCB4PSI2MCIgeT0iMjYyIiBmaWxsPSIjMTQxQzJCIiBmb250LXdlaWdodD0iNzAwIj45MCU8L3RleHQ+PHJlY3QgeD0iMTQwIiB5PSIyNDQiIHdpZHRoPSIzNzgiIGhlaWdodD0iMjYiIHJ4PSI2IiBmaWxsPSIjMTQxQzJCIi8+PHRleHQgeD0iNTI2IiB5PSIyNjQiIGZpbGw9IiMxNDFDMkIiPjEyNiBrZzwvdGV4dD4KPC9nPgo8dGV4dCB4PSIzMDAiIHk9IjMxMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNiIgZmlsbD0iIzVENjg3OCI+Um91bmQgdG8gdGhlIG5lYXJlc3QgcGxhdGUgeW91IGhhdmUuIE1heCB4IDAuODUgPSA4NSUuPC90ZXh0Pgo8L3N2Zz4=",
+          "alt": "Bar chart showing 70, 80, 85 and 90 percent of a 140 kg max: 98, 112, 119 and 126 kg",
+          "credit": "Diagram made for this plan"
+        },
+        {
+          "kind": "external",
+          "type": "video",
+          "url": "https://www.youtube.com/results?search_query=conventional+deadlift+form+tutorial",
+          "title": "Form videos on YouTube"
+        }
+      ]
+    },
+    {
+      "id": "rdl",
+      "name": "Romanian Deadlift",
+      "category": "strength",
+      "primaryMuscles": [
+        "hamstrings",
+        "glutes"
+      ],
+      "equipment": [
+        "barbell"
+      ],
+      "cues": [
+        "Hips back",
+        "Bar on thighs",
+        "Stop at tight hamstrings"
+      ],
+      "libraryId": "Romanian_Deadlift",
+      "media": [
+        {
+          "kind": "library",
+          "key": "Romanian_Deadlift/0.jpg",
+          "alt": "Romanian Deadlift, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Romanian_Deadlift/1.jpg",
+          "alt": "Romanian Deadlift, end position"
+        },
+        {
+          "kind": "external",
+          "type": "article",
+          "url": "https://www.catalystathletics.com/exercise/101/Romanian-Deadlift-RDL/",
+          "title": "Catalyst Athletics: Romanian deadlift"
+        }
+      ]
+    },
+    {
+      "id": "bench",
+      "name": "Bench Press",
+      "category": "strength",
+      "primaryMuscles": [
+        "chest",
+        "triceps"
+      ],
+      "equipment": [
+        "barbell",
+        "bench",
+        "rack"
+      ],
+      "cues": [
+        "Shoulder blades pinned",
+        "Touch low chest",
+        "Leg drive"
+      ],
+      "libraryId": "Barbell_Bench_Press_-_Medium_Grip",
+      "swaps": [
+        {
+          "exerciseId": "close-grip-bench",
+          "reason": "variety"
+        }
+      ],
+      "media": [
+        {
+          "kind": "library",
+          "key": "Barbell_Bench_Press_-_Medium_Grip/0.jpg",
+          "alt": "Bench Press, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Barbell_Bench_Press_-_Medium_Grip/1.jpg",
+          "alt": "Bench Press, end position"
+        },
+        {
+          "kind": "external",
+          "type": "article",
+          "url": "https://us.humankinetics.com/blogs/excerpt/a-step-by-step-guide-for-a-proper-bench-press",
+          "title": "Human Kinetics: step-by-step bench press"
+        },
+        {
+          "kind": "embedded",
+          "dataUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgMzMwIiBmb250LWZhbWlseT0iSGVsdmV0aWNhLEFyaWFsLHNhbnMtc2VyaWYiPgo8cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMzMCIgZmlsbD0iI2ZmZmZmZiIvPgo8dGV4dCB4PSIzMDAiIHk9IjM4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjI0IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMTQxQzJCIj5Xb3JraW5nIG91dCAiJSBvZiB5b3VyIG1heCI8L3RleHQ+Cjx0ZXh0IHg9IjMwMCIgeT0iNjYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTciIGZpbGw9IiM1RDY4NzgiPkV4YW1wbGU6IHlvdXIgYmVzdCBzaW5nbGUgc3F1YXQgaXMgMTQwIGtnPC90ZXh0Pgo8ZyBmb250LXNpemU9IjIwIj4KPHJlY3QgeD0iNDAiIHk9Ijg4IiB3aWR0aD0iNTIwIiBoZWlnaHQ9IjIiIGZpbGw9IiNEOURFRTMiLz4KPHRleHQgeD0iNjAiIHk9IjEyNCIgZmlsbD0iIzE0MUMyQiIgZm9udC13ZWlnaHQ9IjcwMCI+NzAlPC90ZXh0PjxyZWN0IHg9IjE0MCIgeT0iMTA2IiB3aWR0aD0iMjk0IiBoZWlnaHQ9IjI2IiByeD0iNiIgZmlsbD0iIzJFOUQ1QiIvPjx0ZXh0IHg9IjQ1MCIgeT0iMTI2IiBmaWxsPSIjMTQxQzJCIj45OCBrZzwvdGV4dD4KPHRleHQgeD0iNjAiIHk9IjE3MCIgZmlsbD0iIzE0MUMyQiIgZm9udC13ZWlnaHQ9IjcwMCI+ODAlPC90ZXh0PjxyZWN0IHg9IjE0MCIgeT0iMTUyIiB3aWR0aD0iMzM2IiBoZWlnaHQ9IjI2IiByeD0iNiIgZmlsbD0iI0YyQjkxQyIvPjx0ZXh0IHg9IjQ5MCIgeT0iMTcyIiBmaWxsPSIjMTQxQzJCIj4xMTIga2c8L3RleHQ+Cjx0ZXh0IHg9IjYwIiB5PSIyMTYiIGZpbGw9IiMxNDFDMkIiIGZvbnQtd2VpZ2h0PSI3MDAiPjg1JTwvdGV4dD48cmVjdCB4PSIxNDAiIHk9IjE5OCIgd2lkdGg9IjM1NyIgaGVpZ2h0PSIyNiIgcng9IjYiIGZpbGw9IiNENzMxMkEiLz48dGV4dCB4PSI1MDgiIHk9IjIxOCIgZmlsbD0iIzE0MUMyQiI+MTE5IGtnPC90ZXh0Pgo8dGV4dCB4PSI2MCIgeT0iMjYyIiBmaWxsPSIjMTQxQzJCIiBmb250LXdlaWdodD0iNzAwIj45MCU8L3RleHQ+PHJlY3QgeD0iMTQwIiB5PSIyNDQiIHdpZHRoPSIzNzgiIGhlaWdodD0iMjYiIHJ4PSI2IiBmaWxsPSIjMTQxQzJCIi8+PHRleHQgeD0iNTI2IiB5PSIyNjQiIGZpbGw9IiMxNDFDMkIiPjEyNiBrZzwvdGV4dD4KPC9nPgo8dGV4dCB4PSIzMDAiIHk9IjMxMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNiIgZmlsbD0iIzVENjg3OCI+Um91bmQgdG8gdGhlIG5lYXJlc3QgcGxhdGUgeW91IGhhdmUuIE1heCB4IDAuODUgPSA4NSUuPC90ZXh0Pgo8L3N2Zz4=",
+          "alt": "Bar chart showing 70, 80, 85 and 90 percent of a 140 kg max: 98, 112, 119 and 126 kg",
+          "credit": "Diagram made for this plan"
+        },
+        {
+          "kind": "external",
+          "type": "video",
+          "url": "https://www.youtube.com/results?search_query=bench+press+form+tutorial",
+          "title": "Form videos on YouTube"
+        }
+      ]
+    },
+    {
+      "id": "close-grip-bench",
+      "name": "Close-Grip Bench Press",
+      "category": "strength",
+      "primaryMuscles": [
+        "triceps",
+        "chest"
+      ],
+      "equipment": [
+        "barbell",
+        "bench"
+      ],
+      "cues": [
+        "Hands shoulder width",
+        "Elbows tucked"
+      ],
+      "libraryId": "Close-Grip_Barbell_Bench_Press",
+      "media": [
+        {
+          "kind": "library",
+          "key": "Close-Grip_Barbell_Bench_Press/0.jpg",
+          "alt": "Close-Grip Bench Press, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Close-Grip_Barbell_Bench_Press/1.jpg",
+          "alt": "Close-Grip Bench Press, end position"
+        }
+      ]
+    },
+    {
+      "id": "ohp",
+      "name": "Overhead Press",
+      "category": "strength",
+      "primaryMuscles": [
+        "shoulders",
+        "triceps"
+      ],
+      "equipment": [
+        "barbell",
+        "rack"
+      ],
+      "cues": [
+        "Squeeze glutes",
+        "Head through at the top",
+        "Bar over mid-foot"
+      ],
+      "libraryId": "Standing_Military_Press",
+      "commonMistakes": [
+        "Leaning back",
+        "Pressing around the face"
+      ],
+      "swaps": [
+        {
+          "exerciseId": "push-press",
+          "reason": "harder"
+        }
+      ],
+      "media": [
+        {
+          "kind": "library",
+          "key": "Standing_Military_Press/0.jpg",
+          "alt": "Overhead Press, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Standing_Military_Press/1.jpg",
+          "alt": "Overhead Press, end position"
+        },
+        {
+          "kind": "embedded",
+          "dataUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgMzMwIiBmb250LWZhbWlseT0iSGVsdmV0aWNhLEFyaWFsLHNhbnMtc2VyaWYiPgo8cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMzMCIgZmlsbD0iI2ZmZmZmZiIvPgo8dGV4dCB4PSIzMDAiIHk9IjM4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjI0IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMTQxQzJCIj5Xb3JraW5nIG91dCAiJSBvZiB5b3VyIG1heCI8L3RleHQ+Cjx0ZXh0IHg9IjMwMCIgeT0iNjYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTciIGZpbGw9IiM1RDY4NzgiPkV4YW1wbGU6IHlvdXIgYmVzdCBzaW5nbGUgc3F1YXQgaXMgMTQwIGtnPC90ZXh0Pgo8ZyBmb250LXNpemU9IjIwIj4KPHJlY3QgeD0iNDAiIHk9Ijg4IiB3aWR0aD0iNTIwIiBoZWlnaHQ9IjIiIGZpbGw9IiNEOURFRTMiLz4KPHRleHQgeD0iNjAiIHk9IjEyNCIgZmlsbD0iIzE0MUMyQiIgZm9udC13ZWlnaHQ9IjcwMCI+NzAlPC90ZXh0PjxyZWN0IHg9IjE0MCIgeT0iMTA2IiB3aWR0aD0iMjk0IiBoZWlnaHQ9IjI2IiByeD0iNiIgZmlsbD0iIzJFOUQ1QiIvPjx0ZXh0IHg9IjQ1MCIgeT0iMTI2IiBmaWxsPSIjMTQxQzJCIj45OCBrZzwvdGV4dD4KPHRleHQgeD0iNjAiIHk9IjE3MCIgZmlsbD0iIzE0MUMyQiIgZm9udC13ZWlnaHQ9IjcwMCI+ODAlPC90ZXh0PjxyZWN0IHg9IjE0MCIgeT0iMTUyIiB3aWR0aD0iMzM2IiBoZWlnaHQ9IjI2IiByeD0iNiIgZmlsbD0iI0YyQjkxQyIvPjx0ZXh0IHg9IjQ5MCIgeT0iMTcyIiBmaWxsPSIjMTQxQzJCIj4xMTIga2c8L3RleHQ+Cjx0ZXh0IHg9IjYwIiB5PSIyMTYiIGZpbGw9IiMxNDFDMkIiIGZvbnQtd2VpZ2h0PSI3MDAiPjg1JTwvdGV4dD48cmVjdCB4PSIxNDAiIHk9IjE5OCIgd2lkdGg9IjM1NyIgaGVpZ2h0PSIyNiIgcng9IjYiIGZpbGw9IiNENzMxMkEiLz48dGV4dCB4PSI1MDgiIHk9IjIxOCIgZmlsbD0iIzE0MUMyQiI+MTE5IGtnPC90ZXh0Pgo8dGV4dCB4PSI2MCIgeT0iMjYyIiBmaWxsPSIjMTQxQzJCIiBmb250LXdlaWdodD0iNzAwIj45MCU8L3RleHQ+PHJlY3QgeD0iMTQwIiB5PSIyNDQiIHdpZHRoPSIzNzgiIGhlaWdodD0iMjYiIHJ4PSI2IiBmaWxsPSIjMTQxQzJCIi8+PHRleHQgeD0iNTI2IiB5PSIyNjQiIGZpbGw9IiMxNDFDMkIiPjEyNiBrZzwvdGV4dD4KPC9nPgo8dGV4dCB4PSIzMDAiIHk9IjMxMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNiIgZmlsbD0iIzVENjg3OCI+Um91bmQgdG8gdGhlIG5lYXJlc3QgcGxhdGUgeW91IGhhdmUuIE1heCB4IDAuODUgPSA4NSUuPC90ZXh0Pgo8L3N2Zz4=",
+          "alt": "Bar chart showing 70, 80, 85 and 90 percent of a 140 kg max: 98, 112, 119 and 126 kg",
+          "credit": "Diagram made for this plan"
+        },
+        {
+          "kind": "external",
+          "type": "video",
+          "url": "https://www.youtube.com/results?search_query=overhead+press+form+tutorial",
+          "title": "Form videos on YouTube"
+        }
+      ]
+    },
+    {
+      "id": "push-press",
+      "name": "Push Press",
+      "category": "strength",
+      "primaryMuscles": [
+        "shoulders"
+      ],
+      "equipment": [
+        "barbell"
+      ],
+      "cues": [
+        "Short dip",
+        "Drive with the legs",
+        "Lock out overhead"
+      ],
+      "libraryId": "Push_Press",
+      "media": [
+        {
+          "kind": "library",
+          "key": "Push_Press/0.jpg",
+          "alt": "Push Press, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Push_Press/1.jpg",
+          "alt": "Push Press, end position"
+        },
+        {
+          "kind": "external",
+          "type": "video",
+          "url": "https://www.youtube.com/results?search_query=push+press+form+tutorial",
+          "title": "Form videos on YouTube"
+        }
+      ]
+    },
+    {
+      "id": "weighted-pullup",
+      "name": "Weighted Pull-up",
+      "category": "strength",
+      "primaryMuscles": [
+        "lats",
+        "biceps"
+      ],
+      "equipment": [
+        "pull-up bar",
+        "dip belt"
+      ],
+      "cues": [
+        "Dead hang",
+        "Chest to bar",
+        "Control down"
+      ],
+      "libraryId": "Pullups",
+      "media": [
+        {
+          "kind": "library",
+          "key": "Pullups/0.jpg",
+          "alt": "Weighted Pull-up, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Pullups/1.jpg",
+          "alt": "Weighted Pull-up, end position"
+        }
+      ]
+    },
+    {
+      "id": "pendlay-row",
+      "name": "Barbell Row",
+      "category": "strength",
+      "primaryMuscles": [
+        "upper back"
+      ],
+      "equipment": [
+        "barbell"
+      ],
+      "cues": [
+        "Flat back",
+        "Pull to the belly",
+        "Pause"
+      ],
+      "libraryId": "Bent_Over_Barbell_Row",
+      "media": [
+        {
+          "kind": "library",
+          "key": "Bent_Over_Barbell_Row/0.jpg",
+          "alt": "Barbell Row, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Bent_Over_Barbell_Row/1.jpg",
+          "alt": "Barbell Row, end position"
+        }
+      ]
+    },
+    {
+      "id": "dip",
+      "name": "Dip",
+      "category": "strength",
+      "primaryMuscles": [
+        "triceps",
+        "chest"
+      ],
+      "equipment": [
+        "dip bars"
+      ],
+      "cues": [
+        "Shoulders down",
+        "Elbows back",
+        "Upper arm parallel"
+      ],
+      "libraryId": "Dips_-_Triceps_Version",
+      "media": [
+        {
+          "kind": "library",
+          "key": "Dips_-_Triceps_Version/0.jpg",
+          "alt": "Dip, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Dips_-_Triceps_Version/1.jpg",
+          "alt": "Dip, end position"
+        }
+      ]
+    },
+    {
+      "id": "ghr",
+      "name": "Glute-Ham Raise",
+      "category": "strength",
+      "primaryMuscles": [
+        "hamstrings"
+      ],
+      "equipment": [
+        "GHR bench"
+      ],
+      "cues": [
+        "Hips straight",
+        "Lower slowly",
+        "Pull with the hamstrings"
+      ],
+      "libraryId": "Glute_Ham_Raise",
+      "swaps": [
+        {
+          "exerciseId": "rdl",
+          "reason": "no-equipment"
+        }
+      ],
+      "media": [
+        {
+          "kind": "library",
+          "key": "Glute_Ham_Raise/0.jpg",
+          "alt": "Glute-Ham Raise, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Glute_Ham_Raise/1.jpg",
+          "alt": "Glute-Ham Raise, end position"
+        }
+      ]
+    },
+    {
+      "id": "kb-swing",
+      "name": "Kettlebell Swing",
+      "category": "plyometric",
+      "primaryMuscles": [
+        "glutes",
+        "hamstrings"
+      ],
+      "equipment": [
+        "kettlebell"
+      ],
+      "cues": [
+        "Hike it back",
+        "Snap the hips",
+        "Float to chest height",
+        "Plank at the top"
+      ],
+      "libraryId": "One-Arm_Kettlebell_Swings",
+      "steps": [
+        "Set the bell a foot in front of you.",
+        "Hike it back between your legs.",
+        "Snap the hips forward so it floats to chest height.",
+        "Let it fall back and repeat."
+      ],
+      "commonMistakes": [
+        "Squatting the swing",
+        "Lifting with the arms"
+      ],
+      "media": [
+        {
+          "kind": "library",
+          "key": "One-Arm_Kettlebell_Swings/0.jpg",
+          "alt": "Kettlebell Swing, start position"
+        },
+        {
+          "kind": "library",
+          "key": "One-Arm_Kettlebell_Swings/1.jpg",
+          "alt": "Kettlebell Swing, end position"
+        },
+        {
+          "kind": "external",
+          "type": "article",
+          "url": "https://us.humankinetics.com/blogs/excerpt/here-s-how-to-do-a-kettlebell-swing",
+          "title": "Human Kinetics: how to do a kettlebell swing"
+        },
+        {
+          "kind": "external",
+          "type": "video",
+          "url": "https://www.youtube.com/results?search_query=kettlebell+swing+form+tutorial",
+          "title": "Form videos on YouTube"
+        },
+        {
+          "kind": "embedded",
+          "dataUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgMjIwIiBmb250LWZhbWlseT0iSGVsdmV0aWNhLEFyaWFsLHNhbnMtc2VyaWYiPgo8cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjIyMCIgZmlsbD0iI2ZmZmZmZiIvPgo8dGV4dCB4PSIzMDAiIHk9IjM2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjI0IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMTQxQzJCIj5Ib3cgYW4gRU1PTSB3b3JrczwvdGV4dD4KPGcgZm9udC1zaXplPSIxNiI+CjxyZWN0IHg9IjMwIiB5PSI2NCIgd2lkdGg9IjI3MCIgaGVpZ2h0PSI1NiIgZmlsbD0iI0U4RUNGMCIvPjxyZWN0IHg9IjMwIiB5PSI2NCIgd2lkdGg9IjE1MCIgaGVpZ2h0PSI1NiIgZmlsbD0iIzFGNUJEOCIvPgo8dGV4dCB4PSIxMDUiIHk9Ijk4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZmZmIiBmb250LXdlaWdodD0iNzAwIj5Xb3JrPC90ZXh0Pjx0ZXh0IHg9IjI0MCIgeT0iOTgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxNDFDMkIiPlJlc3Q8L3RleHQ+CjxyZWN0IHg9IjMwMCIgeT0iNjQiIHdpZHRoPSIyNzAiIGhlaWdodD0iNTYiIGZpbGw9IiNFOEVDRjAiLz48cmVjdCB4PSIzMDAiIHk9IjY0IiB3aWR0aD0iMTUwIiBoZWlnaHQ9IjU2IiBmaWxsPSIjMUY1QkQ4IiBvcGFjaXR5PSIwLjg1Ii8+Cjx0ZXh0IHg9IjM3NSIgeT0iOTgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNmZmYiIGZvbnQtd2VpZ2h0PSI3MDAiPldvcms8L3RleHQ+PHRleHQgeD0iNTEwIiB5PSI5OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzE0MUMyQiI+UmVzdDwvdGV4dD4KPHRleHQgeD0iMzAiIHk9IjE0NiIgZmlsbD0iIzVENjg3OCI+MDowMDwvdGV4dD48dGV4dCB4PSIyODUiIHk9IjE0NiIgZmlsbD0iIzVENjg3OCI+MTowMDwvdGV4dD48dGV4dCB4PSI1NDUiIHk9IjE0NiIgZmlsbD0iIzVENjg3OCI+MjowMDwvdGV4dD4KPC9nPgo8dGV4dCB4PSIzMDAiIHk9IjE5MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNyIgZmlsbD0iIzE0MUMyQiI+U3RhcnQgdGhlIHJlcHMgYXQgdGhlIHRvcCBvZiBldmVyeSBtaW51dGUuIFdoYXRldmVyIHRpbWUgaXMgbGVmdCBpcyB5b3VyIHJlc3QuPC90ZXh0Pgo8L3N2Zz4=",
+          "alt": "Timeline: start the work at the top of each minute, then rest for the rest of that minute",
+          "credit": "Diagram made for this plan"
+        }
+      ]
+    },
+    {
+      "id": "farmers-walk",
+      "name": "Farmer's Walk",
+      "category": "strength",
+      "primaryMuscles": [
+        "grip",
+        "traps",
+        "core"
+      ],
+      "equipment": [
+        "dumbbells or handles"
+      ],
+      "cues": [
+        "Tall posture",
+        "Short quick steps",
+        "Crush the handles"
+      ],
+      "libraryId": "Farmers_Walk",
+      "media": [
+        {
+          "kind": "library",
+          "key": "Farmers_Walk/0.jpg",
+          "alt": "Farmer's Walk, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Farmers_Walk/1.jpg",
+          "alt": "Farmer's Walk, end position"
+        }
+      ]
+    },
+    {
+      "id": "box-jump",
+      "name": "Box Jump",
+      "category": "plyometric",
+      "primaryMuscles": [
+        "legs"
+      ],
+      "equipment": [
+        "box"
+      ],
+      "cues": [
+        "Land soft",
+        "Step down, don't jump down"
+      ],
+      "libraryId": "Box_Jump_Multiple_Response",
+      "media": [
+        {
+          "kind": "library",
+          "key": "Box_Jump_Multiple_Response/0.jpg",
+          "alt": "Box Jump, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Box_Jump_Multiple_Response/1.jpg",
+          "alt": "Box Jump, end position"
+        }
+      ]
+    },
+    {
+      "id": "air-bike",
+      "name": "Air Bike",
+      "category": "cardio",
+      "primaryMuscles": [
+        "full body"
+      ],
+      "equipment": [
+        "air bike"
+      ],
+      "cues": [
+        "Push and pull the handles",
+        "Sprint means all out"
+      ],
+      "libraryId": "Air_Bike",
+      "media": [
+        {
+          "kind": "library",
+          "key": "Air_Bike/0.jpg",
+          "alt": "Air Bike, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Air_Bike/1.jpg",
+          "alt": "Air Bike, end position"
+        }
+      ]
+    },
+    {
+      "id": "rower",
+      "name": "Rowing Machine",
+      "category": "cardio",
+      "primaryMuscles": [
+        "full body"
+      ],
+      "equipment": [
+        "rower"
+      ],
+      "cues": [
+        "Legs, body, arms",
+        "Arms, body, legs on the way back"
+      ],
+      "libraryId": "Rowing_Stationary",
+      "media": [
+        {
+          "kind": "library",
+          "key": "Rowing_Stationary/0.jpg",
+          "alt": "Rowing Machine, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Rowing_Stationary/1.jpg",
+          "alt": "Rowing Machine, end position"
+        },
+        {
+          "kind": "external",
+          "type": "video",
+          "url": "https://www.youtube.com/results?search_query=rowing+machine+technique+form+tutorial",
+          "title": "Form videos on YouTube"
+        }
+      ]
+    },
+    {
+      "id": "burpee",
+      "name": "Burpee",
+      "category": "cardio",
+      "primaryMuscles": [
+        "full body"
+      ],
+      "equipment": [],
+      "cues": [
+        "Chest to the floor",
+        "Jump and clap overhead"
+      ],
+      "media": [
+        {
+          "kind": "external",
+          "type": "video",
+          "url": "https://www.youtube.com/results?search_query=burpee+form+tutorial",
+          "title": "Form videos on YouTube"
+        }
+      ]
+    },
+    {
+      "id": "ab-wheel",
+      "name": "Ab Wheel Rollout",
+      "category": "core",
+      "primaryMuscles": [
+        "abs"
+      ],
+      "equipment": [
+        "ab wheel"
+      ],
+      "cues": [
+        "Ribs down",
+        "Only go as far as you can hold a flat back"
+      ],
+      "libraryId": "Ab_Roller",
+      "media": [
+        {
+          "kind": "library",
+          "key": "Ab_Roller/0.jpg",
+          "alt": "Ab Wheel Rollout, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Ab_Roller/1.jpg",
+          "alt": "Ab Wheel Rollout, end position"
+        }
+      ]
+    },
+    {
+      "id": "pallof",
+      "name": "Pallof Press",
+      "category": "core",
+      "primaryMuscles": [
+        "obliques"
+      ],
+      "equipment": [
+        "cable or band"
+      ],
+      "cues": [
+        "Don't let it twist you",
+        "Press straight out and hold 2 seconds"
+      ],
+      "libraryId": "Pallof_Press",
+      "media": [
+        {
+          "kind": "library",
+          "key": "Pallof_Press/0.jpg",
+          "alt": "Pallof Press, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Pallof_Press/1.jpg",
+          "alt": "Pallof Press, end position"
+        }
+      ]
+    },
+    {
+      "id": "face-pull",
+      "name": "Face Pull",
+      "category": "strength",
+      "primaryMuscles": [
+        "rear delts"
+      ],
+      "equipment": [
+        "cable",
+        "rope"
+      ],
+      "cues": [
+        "Pull to the forehead",
+        "Thumbs back"
+      ],
+      "libraryId": "Face_Pull",
+      "media": [
+        {
+          "kind": "library",
+          "key": "Face_Pull/0.jpg",
+          "alt": "Face Pull, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Face_Pull/1.jpg",
+          "alt": "Face Pull, end position"
+        }
+      ]
+    },
+    {
+      "id": "hip-circles",
+      "name": "Hip Circles",
+      "category": "mobility",
+      "primaryMuscles": [
+        "hips"
+      ],
+      "equipment": [],
+      "cues": [
+        "Big slow circles",
+        "Keep the low back still"
+      ],
+      "libraryId": "Hip_Circles_prone",
+      "media": [
+        {
+          "kind": "library",
+          "key": "Hip_Circles_prone/0.jpg",
+          "alt": "Hip Circles, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Hip_Circles_prone/1.jpg",
+          "alt": "Hip Circles, end position"
+        }
+      ]
+    },
+    {
+      "id": "hip-flexor",
+      "name": "Kneeling Hip Flexor Stretch",
+      "category": "stretch",
+      "primaryMuscles": [
+        "hip flexors"
+      ],
+      "equipment": [],
+      "cues": [
+        "Tuck the pelvis",
+        "Squeeze the back glute"
+      ],
+      "libraryId": "Kneeling_Hip_Flexor",
+      "media": [
+        {
+          "kind": "library",
+          "key": "Kneeling_Hip_Flexor/0.jpg",
+          "alt": "Kneeling Hip Flexor Stretch, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Kneeling_Hip_Flexor/1.jpg",
+          "alt": "Kneeling Hip Flexor Stretch, end position"
+        }
+      ]
+    },
+    {
+      "id": "band-pull-apart",
+      "name": "Band Pull-Apart",
+      "category": "mobility",
+      "primaryMuscles": [
+        "rear delts"
+      ],
+      "equipment": [
+        "band"
+      ],
+      "cues": [
+        "Arms straight",
+        "Band to chest"
+      ],
+      "libraryId": "Band_Pull_Apart",
+      "media": [
+        {
+          "kind": "library",
+          "key": "Band_Pull_Apart/0.jpg",
+          "alt": "Band Pull-Apart, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Band_Pull_Apart/1.jpg",
+          "alt": "Band Pull-Apart, end position"
+        }
+      ]
+    }
+  ],
+  "nutrition": {
+    "approach": "Eat at **maintenance** to get stronger without gaining much. Protein high, carbs high on lifting days.",
+    "dailyTargets": {
+      "kcal": 2300,
+      "proteinG": 140,
+      "carbsG": 260,
+      "fatG": 75,
+      "fiberG": 30,
+      "waterL": 3
+    },
+    "restDayTargets": {
+      "kcal": 2000,
+      "carbsG": 190
+    },
+    "guidelines": [
+      "30 to 40 g protein at each meal",
+      "Have carbs 1 to 2 hours before lifting",
+      "Salt and water before conditioning days"
+    ],
+    "sampleDays": [
+      {
+        "label": "Lifting day",
+        "meals": [
+          {
+            "slot": "breakfast",
+            "description": "Oats with whey, berries and peanut butter",
+            "approx": {
+              "kcal": 560,
+              "proteinG": 38
+            }
+          },
+          {
+            "slot": "lunch",
+            "recipeId": "salmon-traybake",
+            "description": "Salmon, potato and green bean tray bake",
+            "approx": {
+              "kcal": 650,
+              "proteinG": 42
+            }
+          },
+          {
+            "slot": "pre-workout",
+            "description": "Rice cakes with honey",
+            "approx": {
+              "kcal": 200,
+              "proteinG": 2
+            }
+          },
+          {
+            "slot": "dinner",
+            "description": "Chicken stir-fry with noodles",
+            "approx": {
+              "kcal": 700,
+              "proteinG": 48
+            }
+          },
+          {
+            "slot": "snack",
+            "description": "Skyr with granola",
+            "approx": {
+              "kcal": 250,
+              "proteinG": 20
+            }
+          }
+        ]
+      }
+    ],
+    "supplements": [
+      {
+        "name": "Creatine monohydrate",
+        "dose": "5 g",
+        "timing": "Daily"
+      },
+      {
+        "name": "Caffeine",
+        "dose": "100 to 200 mg",
+        "timing": "30 min before heavy days",
+        "note": "Skip it after 2 pm."
+      }
+    ]
+  },
+  "recipes": [
+    {
+      "id": "salmon-traybake",
+      "title": "Salmon and Potato Tray Bake",
+      "servings": 2,
+      "prepMin": 10,
+      "cookMin": 30,
+      "tags": [
+        "high-protein",
+        "one-pan"
+      ],
+      "perServing": {
+        "kcal": 650,
+        "proteinG": 42,
+        "carbsG": 55,
+        "fatG": 28,
+        "fiberG": 8
+      },
+      "ingredients": [
+        {
+          "item": "Salmon fillets",
+          "quantity": 2,
+          "unit": "piece"
+        },
+        {
+          "item": "Baby potatoes, halved",
+          "quantity": 500,
+          "unit": "g"
+        },
+        {
+          "item": "Green beans",
+          "quantity": 250,
+          "unit": "g"
+        },
+        {
+          "item": "Olive oil",
+          "quantity": 1,
+          "unit": "tbsp"
+        },
+        {
+          "item": "Lemon",
+          "quantity": 1,
+          "unit": "piece"
+        }
+      ],
+      "steps": [
+        "Roast the potatoes with the oil at 200 °C for 15 minutes.",
+        "Add the green beans and salmon, squeeze over the lemon.",
+        "Roast 12 to 15 minutes more until the salmon flakes."
+      ]
+    }
+  ],
+  "tips": [
+    {
+      "title": "What's my % weight?",
+      "body": "Multiply your best single by the percentage. The chart on the Back Squat page shows an example. Round down to the nearest plate."
+    },
+    {
+      "title": "EMOM, AMRAP, intervals",
+      "body": "- **EMOM**: start the reps at the top of every minute.\n- **AMRAP**: as many rounds as you can before the clock ends.\n- **Intervals**: work and easy spin, back and forth."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Human Kinetics: how to do a kettlebell swing",
+      "url": "https://us.humankinetics.com/blogs/excerpt/here-s-how-to-do-a-kettlebell-swing",
+      "accessed": "2026-12-14"
+    },
+    {
+      "title": "Catalyst Athletics: Romanian deadlift",
+      "url": "https://www.catalystathletics.com/exercise/101/Romanian-Deadlift-RDL/",
+      "accessed": "2026-12-14"
+    },
+    {
+      "title": "free-exercise-db (public domain exercise library)",
+      "url": "https://github.com/yuhonas/free-exercise-db",
+      "accessed": "2026-12-14"
+    }
+  ]
+}

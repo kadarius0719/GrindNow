@@ -146,17 +146,26 @@ especially that every referenced id exists.
 
 If you can run code, also validate it against the GrindNow JSON Schema and
 build the import link (deflate-raw the JSON, base64url it, and append it to
-the app URL as `#p=<data>`). Give the link above the JSON block.
+the app URL as `#/import?p=<data>`). Give the link above the JSON block.
+
+The app lives at https://kadarius0719.github.io/GrindNow/
 
 ## Step 5: Hand it off
 
-After the block, tell them in plain words:
+After the block, tell them in plain words (assume they are not technical):
 
 1. Tap **Copy** on the plan above.
-2. Open the GrindNow app and tap **Paste plan**. (First time? Open the app
-   link, then use Share > **Add to Home Screen** on iPhone, or **Install app**
-   on Android, so GrindNow sits on your home screen and works offline.)
-3. Want changes later? Come back, tell me what to change, and paste the new
-   plan. Your old plan stays in the app's history.
+2. Open the GrindNow app **from its home-screen icon** and tap **Paste plan**.
+   If an iPhone asks, tap **Allow Paste**.
+3. First time? Open https://kadarius0719.github.io/GrindNow/#/guide on your
+   phone. It shows, with pictures, how to put GrindNow on your home screen
+   (iPhone: Safari, then ••• or Share, then **Add to Home Screen**. Android:
+   Chrome, then ⋮, then **Add to home screen** or **Install app**).
+4. Want changes later? Come back to this chat, tell me what to change, and
+   paste the new plan. Your old plan stays in the app's history.
+
+If you gave a link, add: "On iPhone, use Copy and Paste plan instead of the
+link. A link opens Safari, and Safari keeps its own storage, separate from
+the home-screen app."
 
 Keep it short and encouraging.

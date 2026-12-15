@@ -24,6 +24,7 @@ export function FoodScreen() {
         <>
           <Md text={n.approach} className="mt-3 text-[17px]" />
 
+          <div className="md:mt-2 md:grid md:grid-cols-2 md:gap-x-12">
           <section className="mt-7" aria-label="Daily targets">
             {n.restDayTargets && (
               <div className="mb-4 inline-flex rounded-xl bg-surface p-1 text-[15px] font-semibold" role="tablist">
@@ -51,25 +52,29 @@ export function FoodScreen() {
           </section>
 
           {n.guidelines.length > 0 && (
-            <Section title="Keep it simple">
+            <Section title="Keep it simple" className="md:mt-7">
               <ul className="space-y-2 text-[17px]">
                 {n.guidelines.map((g) => <li key={g} className="flex gap-3"><span aria-hidden className="mt-3 h-1 w-3 shrink-0 rounded-full bg-accent" />{g}</li>)}
               </ul>
             </Section>
           )}
+          </div>
 
           {n.sampleDays.map((d) => (
             <Section key={d.label} title={`A ${d.label.toLowerCase()}`}>
               <ol className="border-t border-rule">
                 {d.meals.map((m, k) => {
                   const inner = (
-                    <div className="flex items-start gap-4 py-3">
-                      <div className="flex-1">
+                    <div className="grid grid-cols-[1fr_auto_1rem] items-center gap-x-3 py-3">
+                      <div>
                         <p className="text-[14px] font-semibold text-muted">{SLOT[m.slot]}</p>
                         <p className="text-[18px] font-medium">{m.description}</p>
                       </div>
-                      {m.approx?.kcal && <span className="numerals pt-4 text-[22px] text-muted">{m.approx.kcal}</span>}
-                      {m.recipeId && <span className="pt-4 text-muted" aria-hidden>›</span>}
+                      <span className="numerals text-right text-[22px] text-muted">
+                        {m.approx?.kcal ?? ""}
+                        {m.approx?.kcal ? <span className="sr-only"> calories</span> : null}
+                      </span>
+                      <span className="text-right text-muted" aria-hidden>{m.recipeId ? "›" : ""}</span>
                     </div>
                   );
                   return <li key={k} className="border-b border-rule">{m.recipeId ? <Link to={`/recipe/${m.recipeId}`}>{inner}</Link> : inner}</li>;
@@ -82,7 +87,7 @@ export function FoodScreen() {
 
       {plan.recipes.length > 0 && (
         <Section title="Recipes">
-          <ul className="grid gap-3">
+          <ul className="grid gap-3 md:grid-cols-2">
             {plan.recipes.map((r) => (
               <li key={r.id}>
                 <Link to={`/recipe/${r.id}`} className="block rounded-2xl bg-surface p-4">
@@ -126,7 +131,7 @@ function Groceries({ planId, list }: { planId: string; list: { section: string; 
   };
   return (
     <Section title="Grocery list">
-      <div className="space-y-5">
+      <div className="space-y-5 md:grid md:grid-cols-2 md:gap-x-10 md:space-y-0 md:gap-y-6 lg:grid-cols-3">
         {list.map((g) => (
           <fieldset key={g.section}>
             <legend className="mb-1 text-[14px] font-semibold text-muted">{g.section}</legend>

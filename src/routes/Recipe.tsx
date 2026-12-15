@@ -5,12 +5,12 @@ import { useLoadedPlan } from "../lib/plan-context.tsx";
 import { Screen, BackBar, Section } from "../components/ui.tsx";
 import { Gallery } from "../components/MediaView.tsx";
 import { NotFound } from "./NotFound.tsx";
+import { amount } from "../lib/format.ts";
 
-const fmtQty = (q: number) => (Number.isInteger(q) ? String(q) : q < 10 ? q.toFixed(1).replace(/\.0$/, "") : String(Math.round(q)));
 
 export function RecipeScreen() {
   const { id = "" } = useParams();
-  const { recipe } = useLoadedPlan();
+  const { plan, recipe } = useLoadedPlan();
   const r = recipe(id);
   const [servings, setServings] = useState(r?.servings ?? 1);
   if (!r) return <NotFound />;
@@ -36,7 +36,7 @@ export function RecipeScreen() {
         <ul className="border-t border-rule">
           {r.ingredients.map((g, k) => (
             <li key={k} className="flex gap-4 border-b border-rule py-2.5 text-[17px]">
-              <span className="w-24 shrink-0 font-semibold">{g.quantity ? `${fmtQty(g.quantity * scale)}${g.unit ? ` ${g.unit}` : ""}` : ""}</span>
+              <span className="w-24 shrink-0 font-semibold">{g.quantity ? amount(g.quantity * scale, g.unit, plan.profile.units) : ""}</span>
               <span>{g.item}{g.note ? <span className="text-muted">, {g.note}</span> : null}</span>
             </li>
           ))}

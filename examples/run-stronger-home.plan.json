@@ -1,0 +1,1417 @@
+{
+  "$schema": "../schema/plan.schema.json",
+  "schemaVersion": "1.0",
+  "planId": "pl_HYBRID_home_3vR7",
+  "createdAt": "2026-12-14T10:10:00-08:00",
+  "title": "Run Stronger at Home",
+  "summary": "A 10-week **10K build**: three runs a week, two dumbbell strength days at home, and a mobility flow. Effort levels are explained with simple charts.",
+  "theme": {
+    "accent": "#2E9D5B",
+    "mode": "light"
+  },
+  "profile": {
+    "displayName": "Riley",
+    "units": "imperial",
+    "experience": "beginner",
+    "age": 41,
+    "heightCm": 165,
+    "weightKg": 72,
+    "trainingLocation": [
+      "home",
+      "outdoors"
+    ],
+    "equipment": [
+      "dumbbells 5 to 40 lb",
+      "bench",
+      "sturdy table"
+    ],
+    "daysPerWeek": 6,
+    "sessionMinutes": 45,
+    "limitations": [
+      "Tight calves when running"
+    ],
+    "preferences": [
+      "Runs in the morning",
+      "No gym"
+    ]
+  },
+  "goals": {
+    "primary": "endurance",
+    "secondary": [
+      "general-fitness"
+    ],
+    "why": "Run the town 10K in March without walking.",
+    "targets": [
+      {
+        "label": "Longest run",
+        "unit": "km",
+        "start": 4,
+        "target": 10,
+        "byDate": "2027-03-07"
+      }
+    ]
+  },
+  "schedule": {
+    "startDate": "2026-12-14",
+    "lengthWeeks": 10,
+    "week": [
+      {
+        "day": "mon",
+        "workoutId": "easy-run"
+      },
+      {
+        "day": "tue",
+        "workoutId": "strength-a"
+      },
+      {
+        "day": "wed",
+        "workoutId": "intervals"
+      },
+      {
+        "day": "thu",
+        "workoutId": "mobility"
+      },
+      {
+        "day": "fri",
+        "workoutId": "strength-b"
+      },
+      {
+        "day": "sat",
+        "workoutId": "long-run"
+      },
+      {
+        "day": "sun",
+        "workoutId": null,
+        "restDayActivity": "Rest or a gentle walk"
+      }
+    ],
+    "progression": [
+      {
+        "weeks": "1-3",
+        "instruction": "Keep easy runs truly easy. Add 800 m to the long run each week."
+      },
+      {
+        "weeks": "4",
+        "instruction": "Lighter week: long run back to 6 km, intervals 4 repeats."
+      },
+      {
+        "weeks": "5-8",
+        "instruction": "Intervals go to 8 repeats. Long run builds to 10 km."
+      },
+      {
+        "weeks": "9",
+        "instruction": "Practice race: 8 km steady on Saturday."
+      },
+      {
+        "weeks": "10",
+        "instruction": "Race week: easy 3 km on Monday and Wednesday, skip strength, race on Saturday."
+      }
+    ]
+  },
+  "workouts": [
+    {
+      "id": "easy-run",
+      "name": "Easy Run",
+      "focus": "Aerobic base",
+      "estMinutes": 35,
+      "intensity": "easy",
+      "blocks": [
+        {
+          "title": "Warm-up",
+          "format": "straight",
+          "rounds": 1,
+          "items": [
+            {
+              "exerciseId": "brisk-walk",
+              "durationSec": 300
+            }
+          ]
+        },
+        {
+          "title": "Run",
+          "format": "straight",
+          "rounds": 1,
+          "items": [
+            {
+              "exerciseId": "easy-run",
+              "distanceM": 4000,
+              "load": {
+                "type": "pace",
+                "value": "easy, full sentences"
+              }
+            }
+          ]
+        },
+        {
+          "title": "Cool-down",
+          "format": "circuit",
+          "rounds": 1,
+          "items": [
+            {
+              "exerciseId": "calf-stretch",
+              "durationSec": 30,
+              "perSide": true
+            },
+            {
+              "exerciseId": "hip-flexor",
+              "durationSec": 30,
+              "perSide": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "strength-a",
+      "name": "Strength A",
+      "focus": "Full-body dumbbell circuit",
+      "estMinutes": 45,
+      "intensity": "moderate",
+      "blocks": [
+        {
+          "title": "Warm-up",
+          "format": "circuit",
+          "rounds": 2,
+          "items": [
+            {
+              "exerciseId": "cat-cow",
+              "reps": 8
+            },
+            {
+              "exerciseId": "single-leg-bridge",
+              "reps": 8,
+              "perSide": true
+            }
+          ]
+        },
+        {
+          "title": "Circuit 1",
+          "format": "circuit",
+          "rounds": 3,
+          "items": [
+            {
+              "exerciseId": "goblet-squat",
+              "reps": {
+                "min": 10,
+                "max": 12
+              },
+              "load": {
+                "type": "rir",
+                "value": 2
+              }
+            },
+            {
+              "exerciseId": "push-up",
+              "reps": {
+                "min": 8,
+                "max": 12
+              },
+              "load": {
+                "type": "bodyweight"
+              }
+            },
+            {
+              "exerciseId": "db-rdl",
+              "reps": {
+                "min": 10,
+                "max": 12
+              },
+              "load": {
+                "type": "rir",
+                "value": 2
+              }
+            },
+            {
+              "exerciseId": "inverted-row",
+              "reps": {
+                "min": 8,
+                "max": 10
+              },
+              "load": {
+                "type": "bodyweight"
+              }
+            }
+          ],
+          "restBetweenRoundsSec": 90
+        },
+        {
+          "title": "Circuit 2",
+          "format": "circuit",
+          "rounds": 3,
+          "items": [
+            {
+              "exerciseId": "reverse-lunge",
+              "reps": {
+                "min": 8,
+                "max": 10
+              },
+              "load": {
+                "type": "rir",
+                "value": 2
+              },
+              "perSide": true
+            },
+            {
+              "exerciseId": "db-press",
+              "reps": {
+                "min": 8,
+                "max": 12
+              },
+              "load": {
+                "type": "rir",
+                "value": 2
+              }
+            },
+            {
+              "exerciseId": "dead-bug",
+              "reps": 8,
+              "perSide": true
+            },
+            {
+              "exerciseId": "calf-raise",
+              "reps": 15
+            }
+          ],
+          "restBetweenRoundsSec": 75
+        }
+      ],
+      "notes": "Eight exercises in two circuits. Move from one to the next with about 15 seconds between."
+    },
+    {
+      "id": "intervals",
+      "name": "Intervals",
+      "focus": "Speed and fitness",
+      "estMinutes": 35,
+      "intensity": "hard",
+      "blocks": [
+        {
+          "title": "Warm-up",
+          "format": "straight",
+          "rounds": 1,
+          "items": [
+            {
+              "exerciseId": "easy-run",
+              "durationSec": 600,
+              "load": {
+                "type": "pace",
+                "value": "easy"
+              }
+            }
+          ]
+        },
+        {
+          "title": "Repeats",
+          "format": "intervals",
+          "rounds": 6,
+          "items": [
+            {
+              "exerciseId": "interval-run",
+              "durationSec": 60,
+              "load": {
+                "type": "pace",
+                "value": "hard, 1 to 2 words"
+              }
+            },
+            {
+              "exerciseId": "brisk-walk",
+              "durationSec": 120,
+              "load": {
+                "type": "pace",
+                "value": "easy jog or walk"
+              }
+            }
+          ],
+          "timeCapSec": 1080
+        },
+        {
+          "title": "Cool-down",
+          "format": "straight",
+          "rounds": 1,
+          "items": [
+            {
+              "exerciseId": "brisk-walk",
+              "durationSec": 300
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mobility",
+      "name": "Mobility Flow",
+      "focus": "Hips, legs and back",
+      "estMinutes": 25,
+      "intensity": "easy",
+      "blocks": [
+        {
+          "title": "Flow",
+          "format": "circuit",
+          "rounds": 2,
+          "items": [
+            {
+              "exerciseId": "cat-cow",
+              "reps": 10
+            },
+            {
+              "exerciseId": "childs-pose",
+              "durationSec": 45
+            },
+            {
+              "exerciseId": "hip-flexor",
+              "durationSec": 45,
+              "perSide": true
+            },
+            {
+              "exerciseId": "hamstring-90",
+              "durationSec": 45,
+              "perSide": true
+            },
+            {
+              "exerciseId": "quad-stretch",
+              "durationSec": 30,
+              "perSide": true
+            },
+            {
+              "exerciseId": "calf-stretch",
+              "durationSec": 30,
+              "perSide": true
+            },
+            {
+              "exerciseId": "chest-stretch",
+              "durationSec": 30
+            },
+            {
+              "exerciseId": "superman",
+              "reps": 10
+            }
+          ],
+          "restBetweenRoundsSec": 30
+        }
+      ],
+      "notes": "Slow and easy. Breathe out as you settle into each stretch."
+    },
+    {
+      "id": "long-run",
+      "name": "Long Run",
+      "focus": "Endurance",
+      "estMinutes": 55,
+      "intensity": "easy",
+      "blocks": [
+        {
+          "title": "Run",
+          "format": "straight",
+          "rounds": 1,
+          "items": [
+            {
+              "exerciseId": "easy-run",
+              "distanceM": 7000,
+              "load": {
+                "type": "pace",
+                "value": "easy, walk breaks OK"
+              },
+              "note": "Add about 800 m each week until week 6."
+            }
+          ]
+        },
+        {
+          "title": "Cool-down",
+          "format": "circuit",
+          "rounds": 1,
+          "items": [
+            {
+              "exerciseId": "calf-stretch",
+              "durationSec": 30,
+              "perSide": true
+            },
+            {
+              "exerciseId": "hamstring-90",
+              "durationSec": 30,
+              "perSide": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "strength-b",
+      "name": "Strength B",
+      "focus": "Single leg, pull, core",
+      "estMinutes": 45,
+      "intensity": "moderate",
+      "blocks": [
+        {
+          "title": "Warm-up",
+          "format": "circuit",
+          "rounds": 2,
+          "items": [
+            {
+              "exerciseId": "cat-cow",
+              "reps": 8
+            },
+            {
+              "exerciseId": "mountain-climber",
+              "durationSec": 30
+            }
+          ]
+        },
+        {
+          "title": "Main",
+          "format": "superset",
+          "rounds": 3,
+          "items": [
+            {
+              "exerciseId": "reverse-lunge",
+              "reps": {
+                "min": 8,
+                "max": 10
+              },
+              "load": {
+                "type": "rir",
+                "value": 2
+              },
+              "perSide": true
+            },
+            {
+              "exerciseId": "db-row",
+              "reps": {
+                "min": 10,
+                "max": 12
+              },
+              "load": {
+                "type": "rir",
+                "value": 2
+              },
+              "perSide": true
+            }
+          ],
+          "restBetweenRoundsSec": 90
+        },
+        {
+          "title": "Second",
+          "format": "superset",
+          "rounds": 3,
+          "items": [
+            {
+              "exerciseId": "goblet-squat",
+              "reps": {
+                "min": 12,
+                "max": 15
+              },
+              "load": {
+                "type": "rir",
+                "value": 2
+              },
+              "tempo": "3110"
+            },
+            {
+              "exerciseId": "push-up",
+              "reps": {
+                "min": 8,
+                "max": 12
+              },
+              "load": {
+                "type": "bodyweight"
+              }
+            }
+          ],
+          "restBetweenRoundsSec": 75
+        },
+        {
+          "title": "Core",
+          "format": "circuit",
+          "rounds": 2,
+          "items": [
+            {
+              "exerciseId": "side-plank",
+              "durationSec": {
+                "min": 20,
+                "max": 40
+              },
+              "perSide": true
+            },
+            {
+              "exerciseId": "dead-bug",
+              "reps": 8,
+              "perSide": true
+            },
+            {
+              "exerciseId": "single-leg-bridge",
+              "reps": 10,
+              "perSide": true
+            }
+          ],
+          "restBetweenRoundsSec": 45
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "easy-run",
+      "name": "Easy Run",
+      "category": "cardio",
+      "primaryMuscles": [
+        "legs",
+        "heart"
+      ],
+      "equipment": [
+        "running shoes"
+      ],
+      "cues": [
+        "Conversational pace",
+        "Short, quick steps",
+        "Relaxed shoulders"
+      ],
+      "libraryId": "Jogging_Treadmill",
+      "steps": [
+        "Start slower than you think.",
+        "Keep it at a pace where you could chat.",
+        "Walk breaks are fine. Effort matters, not speed."
+      ],
+      "commonMistakes": [
+        "Running easy days too fast"
+      ],
+      "swaps": [
+        {
+          "exerciseId": "brisk-walk",
+          "reason": "easier"
+        }
+      ],
+      "media": [
+        {
+          "kind": "library",
+          "key": "Jogging_Treadmill/0.jpg",
+          "alt": "Easy Run, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Jogging_Treadmill/1.jpg",
+          "alt": "Easy Run, end position"
+        },
+        {
+          "kind": "embedded",
+          "dataUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgMzAwIiBmb250LWZhbWlseT0iSGVsdmV0aWNhLEFyaWFsLHNhbnMtc2VyaWYiPgo8cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMwMCIgZmlsbD0iI2ZmZmZmZiIvPgo8dGV4dCB4PSIzMDAiIHk9IjM4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjI0IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMTQxQzJCIj5Zb3VyIDMgcnVubmluZyBlZmZvcnQgbGV2ZWxzPC90ZXh0Pgo8ZyBmb250LXNpemU9IjE4Ij4KPHJlY3QgeD0iMzAiIHk9IjYyIiB3aWR0aD0iNTQwIiBoZWlnaHQ9IjY0IiByeD0iMTAiIGZpbGw9IiMyRTlENUIiLz48dGV4dCB4PSI1MCIgeT0iOTAiIGZpbGw9IiNmZmYiIGZvbnQtd2VpZ2h0PSI3MDAiPkVhc3k8L3RleHQ+PHRleHQgeD0iNTAiIHk9IjExNCIgZmlsbD0iI2ZmZiI+WW91IGNhbiB0YWxrIGluIGZ1bGwgc2VudGVuY2VzLiBNb3N0IG9mIHlvdXIgcnVubmluZy48L3RleHQ+CjxyZWN0IHg9IjMwIiB5PSIxMzYiIHdpZHRoPSI1NDAiIGhlaWdodD0iNjQiIHJ4PSIxMCIgZmlsbD0iI0YyQjkxQyIvPjx0ZXh0IHg9IjUwIiB5PSIxNjQiIGZpbGw9IiMxNDFDMkIiIGZvbnQtd2VpZ2h0PSI3MDAiPlN0ZWFkeTwvdGV4dD48dGV4dCB4PSI1MCIgeT0iMTg4IiBmaWxsPSIjMTQxQzJCIj5TaG9ydCBwaHJhc2VzIG9ubHkuIENvbWZvcnRhYmx5IGhhcmQuPC90ZXh0Pgo8cmVjdCB4PSIzMCIgeT0iMjEwIiB3aWR0aD0iNTQwIiBoZWlnaHQ9IjY0IiByeD0iMTAiIGZpbGw9IiNENzMxMkEiLz48dGV4dCB4PSI1MCIgeT0iMjM4IiBmaWxsPSIjZmZmIiBmb250LXdlaWdodD0iNzAwIj5IYXJkPC90ZXh0Pjx0ZXh0IHg9IjUwIiB5PSIyNjIiIGZpbGw9IiNmZmYiPk9uZSBvciB0d28gd29yZHMuIE9ubHkgaW4gc2hvcnQgcmVwZWF0cy48L3RleHQ+CjwvZz48L3N2Zz4=",
+          "alt": "Three effort levels: easy (full sentences), steady (short phrases), hard (one or two words)",
+          "credit": "Diagram made for this plan"
+        },
+        {
+          "kind": "external",
+          "type": "video",
+          "url": "https://www.youtube.com/results?search_query=beginner+running+form+form+tutorial",
+          "title": "Form videos on YouTube"
+        }
+      ]
+    },
+    {
+      "id": "interval-run",
+      "name": "Run Intervals",
+      "category": "cardio",
+      "primaryMuscles": [
+        "legs",
+        "heart"
+      ],
+      "equipment": [
+        "running shoes"
+      ],
+      "cues": [
+        "Hard means one or two words",
+        "Easy means truly easy",
+        "Same effort on every repeat"
+      ],
+      "libraryId": "Running_Treadmill",
+      "media": [
+        {
+          "kind": "library",
+          "key": "Running_Treadmill/0.jpg",
+          "alt": "Run Intervals, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Running_Treadmill/1.jpg",
+          "alt": "Run Intervals, end position"
+        },
+        {
+          "kind": "embedded",
+          "dataUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgMjAwIiBmb250LWZhbWlseT0iSGVsdmV0aWNhLEFyaWFsLHNhbnMtc2VyaWYiPgo8cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iI2ZmZmZmZiIvPgo8dGV4dCB4PSIzMDAiIHk9IjM0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMTQxQzJCIj42IMOXICgxIG1pbiBoYXJkLCAyIG1pbiBlYXN5KTwvdGV4dD4KPGc+CjxyZWN0IHg9IjIwIiB5PSI3MCIgd2lkdGg9IjYwIiBoZWlnaHQ9IjcwIiBmaWxsPSIjMkU5RDVCIi8+CjxyZWN0IHg9IjgwIiB5PSI2MCIgd2lkdGg9IjI3IiBoZWlnaHQ9IjgwIiBmaWxsPSIjRDczMTJBIi8+PHJlY3QgeD0iMTA3IiB5PSIxMDAiIHdpZHRoPSI1MyIgaGVpZ2h0PSI0MCIgZmlsbD0iIzJFOUQ1QiIvPjxyZWN0IHg9IjE2MCIgeT0iNjAiIHdpZHRoPSIyNyIgaGVpZ2h0PSI4MCIgZmlsbD0iI0Q3MzEyQSIvPjxyZWN0IHg9IjE4NyIgeT0iMTAwIiB3aWR0aD0iNTMiIGhlaWdodD0iNDAiIGZpbGw9IiMyRTlENUIiLz48cmVjdCB4PSIyNDAiIHk9IjYwIiB3aWR0aD0iMjciIGhlaWdodD0iODAiIGZpbGw9IiNENzMxMkEiLz48cmVjdCB4PSIyNjciIHk9IjEwMCIgd2lkdGg9IjUzIiBoZWlnaHQ9IjQwIiBmaWxsPSIjMkU5RDVCIi8+PHJlY3QgeD0iMzIwIiB5PSI2MCIgd2lkdGg9IjI3IiBoZWlnaHQ9IjgwIiBmaWxsPSIjRDczMTJBIi8+PHJlY3QgeD0iMzQ3IiB5PSIxMDAiIHdpZHRoPSI1MyIgaGVpZ2h0PSI0MCIgZmlsbD0iIzJFOUQ1QiIvPjxyZWN0IHg9IjQwMCIgeT0iNjAiIHdpZHRoPSIyNyIgaGVpZ2h0PSI4MCIgZmlsbD0iI0Q3MzEyQSIvPjxyZWN0IHg9IjQyNyIgeT0iMTAwIiB3aWR0aD0iNTMiIGhlaWdodD0iNDAiIGZpbGw9IiMyRTlENUIiLz48cmVjdCB4PSI0ODAiIHk9IjYwIiB3aWR0aD0iMjciIGhlaWdodD0iODAiIGZpbGw9IiNENzMxMkEiLz48cmVjdCB4PSI1MDciIHk9IjEwMCIgd2lkdGg9IjUzIiBoZWlnaHQ9IjQwIiBmaWxsPSIjMkU5RDVCIi8+CjxyZWN0IHg9IjU2MCIgeT0iMTAwIiB3aWR0aD0iMjAiIGhlaWdodD0iNDAiIGZpbGw9IiMyRTlENUIiLz4KPC9nPgo8ZyBmb250LXNpemU9IjE1IiBmaWxsPSIjNUQ2ODc4Ij48dGV4dCB4PSIyMCIgeT0iMTY2Ij5XYXJtIHVwPC90ZXh0Pjx0ZXh0IHg9IjI1MCIgeT0iMTY2Ij5SZWQgPSBoYXJkLCBncmVlbiA9IGVhc3kgam9nIG9yIHdhbGs8L3RleHQ+PHRleHQgeD0iNTI4IiB5PSIxNjYiPkNvb2w8L3RleHQ+PC9nPgo8L3N2Zz4=",
+          "alt": "Interval chart: warm-up, then six repeats of 1 minute hard and 2 minutes easy, then cool-down",
+          "credit": "Diagram made for this plan"
+        },
+        {
+          "kind": "embedded",
+          "dataUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgMzAwIiBmb250LWZhbWlseT0iSGVsdmV0aWNhLEFyaWFsLHNhbnMtc2VyaWYiPgo8cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMwMCIgZmlsbD0iI2ZmZmZmZiIvPgo8dGV4dCB4PSIzMDAiIHk9IjM4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjI0IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMTQxQzJCIj5Zb3VyIDMgcnVubmluZyBlZmZvcnQgbGV2ZWxzPC90ZXh0Pgo8ZyBmb250LXNpemU9IjE4Ij4KPHJlY3QgeD0iMzAiIHk9IjYyIiB3aWR0aD0iNTQwIiBoZWlnaHQ9IjY0IiByeD0iMTAiIGZpbGw9IiMyRTlENUIiLz48dGV4dCB4PSI1MCIgeT0iOTAiIGZpbGw9IiNmZmYiIGZvbnQtd2VpZ2h0PSI3MDAiPkVhc3k8L3RleHQ+PHRleHQgeD0iNTAiIHk9IjExNCIgZmlsbD0iI2ZmZiI+WW91IGNhbiB0YWxrIGluIGZ1bGwgc2VudGVuY2VzLiBNb3N0IG9mIHlvdXIgcnVubmluZy48L3RleHQ+CjxyZWN0IHg9IjMwIiB5PSIxMzYiIHdpZHRoPSI1NDAiIGhlaWdodD0iNjQiIHJ4PSIxMCIgZmlsbD0iI0YyQjkxQyIvPjx0ZXh0IHg9IjUwIiB5PSIxNjQiIGZpbGw9IiMxNDFDMkIiIGZvbnQtd2VpZ2h0PSI3MDAiPlN0ZWFkeTwvdGV4dD48dGV4dCB4PSI1MCIgeT0iMTg4IiBmaWxsPSIjMTQxQzJCIj5TaG9ydCBwaHJhc2VzIG9ubHkuIENvbWZvcnRhYmx5IGhhcmQuPC90ZXh0Pgo8cmVjdCB4PSIzMCIgeT0iMjEwIiB3aWR0aD0iNTQwIiBoZWlnaHQ9IjY0IiByeD0iMTAiIGZpbGw9IiNENzMxMkEiLz48dGV4dCB4PSI1MCIgeT0iMjM4IiBmaWxsPSIjZmZmIiBmb250LXdlaWdodD0iNzAwIj5IYXJkPC90ZXh0Pjx0ZXh0IHg9IjUwIiB5PSIyNjIiIGZpbGw9IiNmZmYiPk9uZSBvciB0d28gd29yZHMuIE9ubHkgaW4gc2hvcnQgcmVwZWF0cy48L3RleHQ+CjwvZz48L3N2Zz4=",
+          "alt": "Three effort levels: easy (full sentences), steady (short phrases), hard (one or two words)",
+          "credit": "Diagram made for this plan"
+        }
+      ]
+    },
+    {
+      "id": "brisk-walk",
+      "name": "Brisk Walk",
+      "category": "cardio",
+      "primaryMuscles": [
+        "legs"
+      ],
+      "equipment": [],
+      "cues": [
+        "Arms swing",
+        "Walk like you're late"
+      ],
+      "libraryId": "Walking_Treadmill",
+      "media": [
+        {
+          "kind": "library",
+          "key": "Walking_Treadmill/0.jpg",
+          "alt": "Brisk Walk, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Walking_Treadmill/1.jpg",
+          "alt": "Brisk Walk, end position"
+        }
+      ]
+    },
+    {
+      "id": "goblet-squat",
+      "name": "Goblet Squat",
+      "category": "strength",
+      "primaryMuscles": [
+        "quads",
+        "glutes"
+      ],
+      "equipment": [
+        "dumbbell"
+      ],
+      "cues": [
+        "Bell at the chest",
+        "Sit between the heels"
+      ],
+      "libraryId": "Goblet_Squat",
+      "media": [
+        {
+          "kind": "library",
+          "key": "Goblet_Squat/0.jpg",
+          "alt": "Goblet Squat, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Goblet_Squat/1.jpg",
+          "alt": "Goblet Squat, end position"
+        },
+        {
+          "kind": "external",
+          "type": "video",
+          "url": "https://www.youtube.com/results?search_query=goblet+squat+form+tutorial",
+          "title": "Form videos on YouTube"
+        }
+      ]
+    },
+    {
+      "id": "db-rdl",
+      "name": "Dumbbell Romanian Deadlift",
+      "category": "strength",
+      "primaryMuscles": [
+        "hamstrings"
+      ],
+      "equipment": [
+        "dumbbells"
+      ],
+      "cues": [
+        "Hips back",
+        "Flat back"
+      ],
+      "libraryId": "Stiff-Legged_Barbell_Deadlift",
+      "media": [
+        {
+          "kind": "library",
+          "key": "Stiff-Legged_Barbell_Deadlift/0.jpg",
+          "alt": "Dumbbell Romanian Deadlift, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Stiff-Legged_Barbell_Deadlift/1.jpg",
+          "alt": "Dumbbell Romanian Deadlift, end position"
+        },
+        {
+          "kind": "external",
+          "type": "video",
+          "url": "https://www.youtube.com/results?search_query=dumbbell+romanian+deadlift+form+tutorial",
+          "title": "Form videos on YouTube"
+        }
+      ]
+    },
+    {
+      "id": "reverse-lunge",
+      "name": "Reverse Lunge",
+      "category": "strength",
+      "primaryMuscles": [
+        "quads",
+        "glutes"
+      ],
+      "equipment": [
+        "dumbbells"
+      ],
+      "cues": [
+        "Step back long",
+        "Front knee over mid-foot"
+      ],
+      "libraryId": "Dumbbell_Rear_Lunge",
+      "media": [
+        {
+          "kind": "library",
+          "key": "Dumbbell_Rear_Lunge/0.jpg",
+          "alt": "Reverse Lunge, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Dumbbell_Rear_Lunge/1.jpg",
+          "alt": "Reverse Lunge, end position"
+        },
+        {
+          "kind": "external",
+          "type": "video",
+          "url": "https://www.youtube.com/results?search_query=dumbbell+reverse+lunge+form+tutorial",
+          "title": "Form videos on YouTube"
+        }
+      ]
+    },
+    {
+      "id": "push-up",
+      "name": "Push-up",
+      "category": "strength",
+      "primaryMuscles": [
+        "chest",
+        "triceps"
+      ],
+      "equipment": [],
+      "cues": [
+        "Body in one line",
+        "Chest to the floor"
+      ],
+      "libraryId": "Pushups",
+      "swaps": [
+        {
+          "exerciseId": "incline-push-up",
+          "reason": "easier"
+        }
+      ],
+      "media": [
+        {
+          "kind": "library",
+          "key": "Pushups/0.jpg",
+          "alt": "Push-up, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Pushups/1.jpg",
+          "alt": "Push-up, end position"
+        },
+        {
+          "kind": "external",
+          "type": "video",
+          "url": "https://www.youtube.com/results?search_query=push+up+form+tutorial",
+          "title": "Form videos on YouTube"
+        }
+      ]
+    },
+    {
+      "id": "incline-push-up",
+      "name": "Incline Push-up",
+      "category": "strength",
+      "primaryMuscles": [
+        "chest"
+      ],
+      "equipment": [
+        "bench or counter"
+      ],
+      "cues": [
+        "Hands on a bench",
+        "Same straight line"
+      ],
+      "libraryId": "Pushups_Close_and_Wide_Hand_Positions",
+      "media": [
+        {
+          "kind": "library",
+          "key": "Pushups_Close_and_Wide_Hand_Positions/0.jpg",
+          "alt": "Incline Push-up, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Pushups_Close_and_Wide_Hand_Positions/1.jpg",
+          "alt": "Incline Push-up, end position"
+        }
+      ]
+    },
+    {
+      "id": "inverted-row",
+      "name": "Inverted Row",
+      "category": "strength",
+      "primaryMuscles": [
+        "upper back"
+      ],
+      "equipment": [
+        "sturdy table or rings"
+      ],
+      "cues": [
+        "Body straight",
+        "Chest to the bar"
+      ],
+      "libraryId": "Inverted_Row",
+      "media": [
+        {
+          "kind": "library",
+          "key": "Inverted_Row/0.jpg",
+          "alt": "Inverted Row, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Inverted_Row/1.jpg",
+          "alt": "Inverted Row, end position"
+        },
+        {
+          "kind": "external",
+          "type": "video",
+          "url": "https://www.youtube.com/results?search_query=inverted+row+form+tutorial",
+          "title": "Form videos on YouTube"
+        }
+      ]
+    },
+    {
+      "id": "db-row",
+      "name": "One-Arm Dumbbell Row",
+      "category": "strength",
+      "primaryMuscles": [
+        "lats"
+      ],
+      "equipment": [
+        "dumbbell",
+        "bench"
+      ],
+      "cues": [
+        "Elbow to hip",
+        "Pause at the top"
+      ],
+      "libraryId": "One-Arm_Dumbbell_Row",
+      "media": [
+        {
+          "kind": "library",
+          "key": "One-Arm_Dumbbell_Row/0.jpg",
+          "alt": "One-Arm Dumbbell Row, start position"
+        },
+        {
+          "kind": "library",
+          "key": "One-Arm_Dumbbell_Row/1.jpg",
+          "alt": "One-Arm Dumbbell Row, end position"
+        }
+      ]
+    },
+    {
+      "id": "db-press",
+      "name": "Dumbbell Shoulder Press",
+      "category": "strength",
+      "primaryMuscles": [
+        "shoulders"
+      ],
+      "equipment": [
+        "dumbbells"
+      ],
+      "cues": [
+        "Ribs down",
+        "Press straight up"
+      ],
+      "libraryId": "Dumbbell_Shoulder_Press",
+      "media": [
+        {
+          "kind": "library",
+          "key": "Dumbbell_Shoulder_Press/0.jpg",
+          "alt": "Dumbbell Shoulder Press, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Dumbbell_Shoulder_Press/1.jpg",
+          "alt": "Dumbbell Shoulder Press, end position"
+        }
+      ]
+    },
+    {
+      "id": "single-leg-bridge",
+      "name": "Single-Leg Glute Bridge",
+      "category": "strength",
+      "primaryMuscles": [
+        "glutes"
+      ],
+      "equipment": [],
+      "cues": [
+        "Push through the heel",
+        "Hips level"
+      ],
+      "libraryId": "Single_Leg_Glute_Bridge",
+      "media": [
+        {
+          "kind": "library",
+          "key": "Single_Leg_Glute_Bridge/0.jpg",
+          "alt": "Single-Leg Glute Bridge, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Single_Leg_Glute_Bridge/1.jpg",
+          "alt": "Single-Leg Glute Bridge, end position"
+        }
+      ]
+    },
+    {
+      "id": "calf-raise",
+      "name": "Calf Raise",
+      "category": "strength",
+      "primaryMuscles": [
+        "calves"
+      ],
+      "equipment": [
+        "step"
+      ],
+      "cues": [
+        "Full range",
+        "Slow on the way down"
+      ],
+      "libraryId": "Rocking_Standing_Calf_Raise",
+      "media": [
+        {
+          "kind": "library",
+          "key": "Rocking_Standing_Calf_Raise/0.jpg",
+          "alt": "Calf Raise, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Rocking_Standing_Calf_Raise/1.jpg",
+          "alt": "Calf Raise, end position"
+        }
+      ]
+    },
+    {
+      "id": "dead-bug",
+      "name": "Dead Bug",
+      "category": "core",
+      "primaryMuscles": [
+        "abs"
+      ],
+      "equipment": [],
+      "cues": [
+        "Low back pressed down",
+        "Move slowly",
+        "Breathe out as you reach"
+      ],
+      "libraryId": "Dead_Bug",
+      "media": [
+        {
+          "kind": "library",
+          "key": "Dead_Bug/0.jpg",
+          "alt": "Dead Bug, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Dead_Bug/1.jpg",
+          "alt": "Dead Bug, end position"
+        },
+        {
+          "kind": "external",
+          "type": "video",
+          "url": "https://www.youtube.com/results?search_query=dead+bug+exercise+form+tutorial",
+          "title": "Form videos on YouTube"
+        }
+      ]
+    },
+    {
+      "id": "side-plank",
+      "name": "Side Plank",
+      "category": "core",
+      "primaryMuscles": [
+        "obliques"
+      ],
+      "equipment": [],
+      "cues": [
+        "Hips high",
+        "Straight line head to feet"
+      ],
+      "libraryId": "Side_Bridge",
+      "media": [
+        {
+          "kind": "library",
+          "key": "Side_Bridge/0.jpg",
+          "alt": "Side Plank, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Side_Bridge/1.jpg",
+          "alt": "Side Plank, end position"
+        }
+      ]
+    },
+    {
+      "id": "mountain-climber",
+      "name": "Mountain Climbers",
+      "category": "cardio",
+      "primaryMuscles": [
+        "core",
+        "legs"
+      ],
+      "equipment": [],
+      "cues": [
+        "Hips level",
+        "Quick feet"
+      ],
+      "libraryId": "Mountain_Climbers",
+      "media": [
+        {
+          "kind": "library",
+          "key": "Mountain_Climbers/0.jpg",
+          "alt": "Mountain Climbers, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Mountain_Climbers/1.jpg",
+          "alt": "Mountain Climbers, end position"
+        }
+      ]
+    },
+    {
+      "id": "cat-cow",
+      "name": "Cat-Cow",
+      "category": "mobility",
+      "primaryMuscles": [
+        "spine"
+      ],
+      "equipment": [],
+      "cues": [
+        "Slow",
+        "Breathe with each move"
+      ],
+      "libraryId": "Cat_Stretch",
+      "media": [
+        {
+          "kind": "library",
+          "key": "Cat_Stretch/0.jpg",
+          "alt": "Cat-Cow, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Cat_Stretch/1.jpg",
+          "alt": "Cat-Cow, end position"
+        }
+      ]
+    },
+    {
+      "id": "hip-flexor",
+      "name": "Kneeling Hip Flexor Stretch",
+      "category": "stretch",
+      "primaryMuscles": [
+        "hip flexors"
+      ],
+      "equipment": [],
+      "cues": [
+        "Tuck the pelvis",
+        "Squeeze the back glute"
+      ],
+      "libraryId": "Kneeling_Hip_Flexor",
+      "media": [
+        {
+          "kind": "library",
+          "key": "Kneeling_Hip_Flexor/0.jpg",
+          "alt": "Kneeling Hip Flexor Stretch, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Kneeling_Hip_Flexor/1.jpg",
+          "alt": "Kneeling Hip Flexor Stretch, end position"
+        }
+      ]
+    },
+    {
+      "id": "hamstring-90",
+      "name": "90/90 Hamstring Stretch",
+      "category": "stretch",
+      "primaryMuscles": [
+        "hamstrings"
+      ],
+      "equipment": [],
+      "cues": [
+        "Thigh vertical",
+        "Straighten slowly"
+      ],
+      "libraryId": "90_90_Hamstring",
+      "media": [
+        {
+          "kind": "library",
+          "key": "90_90_Hamstring/0.jpg",
+          "alt": "90/90 Hamstring Stretch, start position"
+        },
+        {
+          "kind": "library",
+          "key": "90_90_Hamstring/1.jpg",
+          "alt": "90/90 Hamstring Stretch, end position"
+        }
+      ]
+    },
+    {
+      "id": "quad-stretch",
+      "name": "All-Fours Quad Stretch",
+      "category": "stretch",
+      "primaryMuscles": [
+        "quads"
+      ],
+      "equipment": [],
+      "cues": [
+        "Gentle pull",
+        "Hips square"
+      ],
+      "libraryId": "All_Fours_Quad_Stretch",
+      "media": [
+        {
+          "kind": "library",
+          "key": "All_Fours_Quad_Stretch/0.jpg",
+          "alt": "All-Fours Quad Stretch, start position"
+        },
+        {
+          "kind": "library",
+          "key": "All_Fours_Quad_Stretch/1.jpg",
+          "alt": "All-Fours Quad Stretch, end position"
+        }
+      ]
+    },
+    {
+      "id": "calf-stretch",
+      "name": "Calf Stretch",
+      "category": "stretch",
+      "primaryMuscles": [
+        "calves"
+      ],
+      "equipment": [
+        "wall"
+      ],
+      "cues": [
+        "Back heel down",
+        "Lean in slowly"
+      ],
+      "libraryId": "Calf_Stretch_Hands_Against_Wall",
+      "media": [
+        {
+          "kind": "library",
+          "key": "Calf_Stretch_Hands_Against_Wall/0.jpg",
+          "alt": "Calf Stretch, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Calf_Stretch_Hands_Against_Wall/1.jpg",
+          "alt": "Calf Stretch, end position"
+        }
+      ]
+    },
+    {
+      "id": "chest-stretch",
+      "name": "Behind-Head Chest Stretch",
+      "category": "stretch",
+      "primaryMuscles": [
+        "chest"
+      ],
+      "equipment": [],
+      "cues": [
+        "Elbows back",
+        "Breathe"
+      ],
+      "libraryId": "Behind_Head_Chest_Stretch",
+      "media": [
+        {
+          "kind": "library",
+          "key": "Behind_Head_Chest_Stretch/0.jpg",
+          "alt": "Behind-Head Chest Stretch, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Behind_Head_Chest_Stretch/1.jpg",
+          "alt": "Behind-Head Chest Stretch, end position"
+        }
+      ]
+    },
+    {
+      "id": "childs-pose",
+      "name": "Child's Pose",
+      "category": "stretch",
+      "primaryMuscles": [
+        "back",
+        "hips"
+      ],
+      "equipment": [],
+      "cues": [
+        "Sink the hips back",
+        "Long exhale"
+      ],
+      "libraryId": "Childs_Pose",
+      "media": [
+        {
+          "kind": "library",
+          "key": "Childs_Pose/0.jpg",
+          "alt": "Child's Pose, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Childs_Pose/1.jpg",
+          "alt": "Child's Pose, end position"
+        }
+      ]
+    },
+    {
+      "id": "superman",
+      "name": "Superman",
+      "category": "core",
+      "primaryMuscles": [
+        "lower back"
+      ],
+      "equipment": [],
+      "cues": [
+        "Lift arms and legs together",
+        "Hold 2 seconds"
+      ],
+      "libraryId": "Superman",
+      "media": [
+        {
+          "kind": "library",
+          "key": "Superman/0.jpg",
+          "alt": "Superman, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Superman/1.jpg",
+          "alt": "Superman, end position"
+        }
+      ]
+    }
+  ],
+  "nutrition": {
+    "approach": "Eat to **fuel the running**. No deficit, plenty of carbs before long runs, protein at every meal.",
+    "dailyTargets": {
+      "kcal": 2200,
+      "proteinG": 115,
+      "carbsG": 280,
+      "fatG": 70,
+      "fiberG": 30,
+      "waterL": 2.5
+    },
+    "guidelines": [
+      "Have a small carb snack 60 minutes before runs",
+      "Drink water with every meal",
+      "Long runs over 60 min: take a gel or a banana halfway"
+    ],
+    "sampleDays": [
+      {
+        "label": "Long run day",
+        "meals": [
+          {
+            "slot": "pre-workout",
+            "description": "Toast with honey and a banana",
+            "approx": {
+              "kcal": 300,
+              "proteinG": 6
+            }
+          },
+          {
+            "slot": "breakfast",
+            "description": "Veggie omelette with toast",
+            "approx": {
+              "kcal": 500,
+              "proteinG": 30
+            }
+          },
+          {
+            "slot": "lunch",
+            "recipeId": "lentil-soup",
+            "description": "Red lentil soup with crusty bread",
+            "approx": {
+              "kcal": 550,
+              "proteinG": 25
+            }
+          },
+          {
+            "slot": "dinner",
+            "description": "Turkey meatballs with pasta and salad",
+            "approx": {
+              "kcal": 700,
+              "proteinG": 45
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "recipes": [
+    {
+      "id": "lentil-soup",
+      "title": "Red Lentil and Carrot Soup",
+      "servings": 4,
+      "prepMin": 10,
+      "cookMin": 25,
+      "tags": [
+        "vegetarian",
+        "meal-prep"
+      ],
+      "perServing": {
+        "kcal": 380,
+        "proteinG": 20,
+        "carbsG": 55,
+        "fatG": 8,
+        "fiberG": 14
+      },
+      "ingredients": [
+        {
+          "item": "Red lentils",
+          "quantity": 300,
+          "unit": "g"
+        },
+        {
+          "item": "Carrots, chopped",
+          "quantity": 3,
+          "unit": "piece"
+        },
+        {
+          "item": "Onion",
+          "quantity": 1,
+          "unit": "piece"
+        },
+        {
+          "item": "Vegetable stock",
+          "quantity": 1.2,
+          "unit": "l"
+        },
+        {
+          "item": "Cumin",
+          "quantity": 2,
+          "unit": "tsp"
+        },
+        {
+          "item": "Olive oil",
+          "quantity": 1,
+          "unit": "tbsp"
+        }
+      ],
+      "steps": [
+        "Soften the onion and carrot in the oil for 5 minutes.",
+        "Add the cumin, lentils and stock.",
+        "Simmer 20 minutes, then blend until smooth."
+      ]
+    }
+  ],
+  "tips": [
+    {
+      "title": "Tight calves",
+      "body": "Do the calf stretch after every run and the calf raises on strength days. If one calf hurts when you walk, skip running for 2 days."
+    },
+    {
+      "title": "How fast is easy?",
+      "body": "Slow enough to talk in full sentences. The chart on the Easy Run page shows all three effort levels."
+    }
+  ],
+  "sources": [
+    {
+      "title": "free-exercise-db (public domain exercise library)",
+      "url": "https://github.com/yuhonas/free-exercise-db",
+      "accessed": "2026-12-14"
+    }
+  ]
+}

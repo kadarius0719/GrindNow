@@ -1,8 +1,9 @@
 import { Link, useParams } from "react-router";
 import { useLoadedPlan } from "../lib/plan-context.tsx";
 import { Screen, BackBar, Section } from "../components/ui.tsx";
-import { Gallery, ExternalLinks } from "../components/MediaView.tsx";
+import { Gallery, ExternalLinks, MotionDemo, VideoButton, firstVideo } from "../components/MediaView.tsx";
 import { NotFound } from "./NotFound.tsx";
+import { cap } from "../lib/format.ts";
 
 const SWAP_LABEL = { easier: "Easier", harder: "Harder", "no-equipment": "No equipment", injury: "If it hurts", variety: "For variety" } as const;
 
@@ -17,13 +18,17 @@ export function ExerciseScreen() {
       <h1 className="font-display text-[44px] font-bold leading-[0.95]">{e.name}</h1>
       {(e.primaryMuscles.length > 0 || e.equipment.length > 0) && (
         <p className="mt-2 text-[16px] text-muted">
-          {[e.primaryMuscles.join(", "), e.equipment.length ? `with ${e.equipment.join(", ")}` : ""].filter(Boolean).join(", ")}
+          {cap([e.primaryMuscles.join(", "), e.equipment.length ? `with ${e.equipment.join(", ")}` : ""].filter(Boolean).join(", "))}
         </p>
       )}
 
-      <div className="mt-5"><Gallery media={e.media} /></div>
+      <div className="md:mt-6 md:grid md:grid-cols-2 md:items-start md:gap-10">
+      <div>
+      <MotionDemo media={e.media} className="mt-5 aspect-[3/2] md:mt-0" />
+      <VideoButton media={e.media} className="mt-3" />
+      </div>
 
-      <ul className="mt-6 space-y-3">
+      <ul className="mt-6 space-y-3 md:mt-0">
         {e.cues.map((c) => (
           <li key={c} className="flex gap-3 font-display text-[26px] font-semibold leading-tight">
             <span aria-hidden className="mt-3 h-1 w-4 shrink-0 rounded-full bg-accent" />
@@ -31,6 +36,7 @@ export function ExerciseScreen() {
           </li>
         ))}
       </ul>
+      </div>
 
       {e.steps.length > 0 && (
         <Section title="How to do it">
@@ -70,7 +76,13 @@ export function ExerciseScreen() {
         </Section>
       )}
 
-      <ExternalLinks media={e.media} />
+      {e.media.some((m) => m.kind === "embedded") && (
+        <Section title="Visual guides">
+          <Gallery media={e.media.filter((m) => m.kind === "embedded")} />
+        </Section>
+      )}
+
+      <ExternalLinks media={e.media.filter((m) => m !== firstVideo(e.media))} />
     </Screen>
   );
 }
