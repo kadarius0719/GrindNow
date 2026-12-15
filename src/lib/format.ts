@@ -60,3 +60,52 @@ export const GOAL_LABEL: Record<Plan["goals"]["primary"], string> = {
   "lose-fat": "Lose fat", "build-muscle": "Build muscle", "get-stronger": "Get stronger", endurance: "Build endurance",
   "general-fitness": "Get fit", mobility: "Move better", "sport-performance": "Play better", recomposition: "Recomp",
 };
+
+/* ---------- logging weights ---------- */
+
+const LB_PER_KG = 2.20462;
+export const weightUnit = (units: Units) => (units === "imperial" ? "lb" : "kg");
+/** kg → a number in the plan's units, rounded to what plates allow (5 lb / 2.5 kg). */
+export const toUnits = (kg: number, units: Units, step = units === "imperial" ? 5 : 2.5) =>
+  round(units === "imperial" ? kg * LB_PER_KG : kg, step);
+/** A number the user typed in the plan's units → kg. */
+export const fromUnits = (v: number, units: Units) => (units === "imperial" ? v / LB_PER_KG : v);
+export const weightStep = (units: Units) => (units === "imperial" ? 5 : 2.5);
+
+/* ---------- plain-language explanations ---------- */
+
+const secs = (c: string) => (c === "X" ? "explode" : c === "0" ? "no pause" : `${c} sec`);
+/** "3010" → "Tempo 3010: 3 sec down, no pause, 1 sec up, no pause at the top." */
+export function explainTempo(t: string) {
+  const [down, bottom, up, top] = t.split("");
+  return `Tempo ${t}: ${down === "X" ? "fast" : `${down} sec`} down, ${secs(bottom)} at the bottom, ${up === "X" ? "explode" : up === "0" ? "straight" : `${up} sec`} up, ${secs(top)} at the top.`;
+}
+export function explainLoad(l: Load | undefined): string | null {
+  if (!l) return null;
+  switch (l.type) {
+    case "rir": return l.value === 0 ? "Go until you can't do another clean rep." : `Pick a weight where you could do ${l.value} more clean rep${l.value === 1 ? "" : "s"} when you stop.`;
+    case "rpe": return `Effort ${l.value} out of 10, where 10 is all you have.`;
+    default: return null;
+  }
+}
+/** Capitalise the first letter: "easy, full sentences" → "Easy, full sentences". */
+export const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
+/* ---------- recipe amounts ---------- */
+
+const nice = (q: number) => (q >= 10 ? String(Math.round(q)) : String(Math.round(q * 4) / 4).replace(/\.25$/, "¼").replace(/\.5$/, "½").replace(/\.75$/, "¾").replace(/^0(?=[¼½¾])/, ""));
+/**
+ * An ingredient amount in the plan's units. Metric plans keep g/ml; imperial
+ * plans get oz, lb, cups and fl oz. Counts ("piece") show as a bare number.
+ */
+export function amount(qty: number, unit: string | undefined, units: Units): string {
+  const u = (unit ?? "").toLowerCase();
+  if (!u || ["piece", "pieces", "whole", "x"].includes(u)) return nice(qty);
+  if (units === "imperial") {
+    if (u === "g") return qty >= 454 ? `${nice(qty / 453.6)} lb` : `${nice(qty / 28.35)} oz`;
+    if (u === "kg") return `${nice(qty * 2.20462)} lb`;
+    if (u === "ml") return qty >= 240 ? `${nice(qty / 240)} cup${qty / 240 > 1 ? "s" : ""}` : `${nice(qty / 29.57)} fl oz`;
+    if (u === "l") return `${nice((qty * 1000) / 240)} cups`;
+  }
+  return `${nice(qty)} ${unit}`;
+}

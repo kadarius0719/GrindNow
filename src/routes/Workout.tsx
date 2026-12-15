@@ -4,7 +4,7 @@ import { useLoadedPlan } from "../lib/plan-context.tsx";
 import { Screen, BackBar, PrimaryButton, Plate } from "../components/ui.tsx";
 import { Md } from "../components/Md.tsx";
 import { doseText, detailBits, FORMAT_LABEL } from "../components/Prescription.tsx";
-import { seconds } from "../lib/format.ts";
+import { cap, seconds } from "../lib/format.ts";
 import { NotFound } from "./NotFound.tsx";
 import { firstVideo } from "../components/MediaView.tsx";
 
@@ -19,7 +19,7 @@ export function WorkoutScreen() {
       <BackBar />
       <div className="flex items-start justify-between gap-4">
         <h1 className="font-display text-[52px] font-bold leading-[0.9]">{w.name}</h1>
-        <Plate color={plate(w.id)} size={36} />
+        <Plate color={plate(w.id)} size={36} name={w.name} />
       </div>
       <p className="mt-3 text-[18px] text-muted">{w.focus}. About {w.estMinutes} minutes, {w.intensity} effort.</p>
       {w.notes && <Md text={w.notes} className="mt-4 rounded-xl bg-surface p-4 text-[16px]" />}
@@ -44,11 +44,11 @@ export function WorkoutScreen() {
                 <li key={ii} className="border-b border-rule">
                   <Link to={`/exercise/${it.exerciseId}`} className="flex items-center gap-4 py-4">
                     <div className="min-w-0 flex-1">
-                      <p className="flex items-center gap-1.5 text-[18px] font-semibold">
+                      <p className="text-[18px] font-semibold">
                         {e?.name ?? it.exerciseId}
-                        {e && firstVideo(e.media) && <PlayCircle size={16} className="text-muted" aria-label="Has a video tutorial" />}
+                        {e && firstVideo(e.media) && <PlayCircle size={16} className="ml-1.5 inline align-[-2px] text-muted" aria-label="Has a video tutorial" />}
                       </p>
-                      <p className="text-[15px] text-muted">{detailBits(it, units).join(", ")}</p>
+                      <p className="text-[15px] text-muted">{cap(detailBits(it, units).join(", "))}</p>
                       {it.note && <p className="mt-1 text-[15px]">{it.note}</p>}
                     </div>
                     <span className="numerals text-right text-[30px]">{doseText(it, units, { withSets: b.format === "straight" })}</span>

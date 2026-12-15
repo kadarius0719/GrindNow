@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Link, useNavigate } from "react-router";
 import { ChevronLeft } from "lucide-react";
+import { initials, plateInk } from "../lib/plates.ts";
 
 export function Screen({ children, className = "" }: { children: ReactNode; className?: string }) {
   return <main className={`mx-auto w-full max-w-xl px-5 pt-safe pb-28 md:max-w-3xl md:px-10 md:pt-10 md:pb-16 lg:max-w-4xl ${className}`}>{children}</main>;
@@ -46,18 +47,22 @@ export function GhostButton({ children, onClick, className = "" }: { children: R
   );
 }
 
-/** Bumper-plate swatch: a coloured ring with a hub. Rest days get an empty ring. */
-export function Plate({ color, size = 14, rest = false }: { color: string; size?: number; rest?: boolean }) {
+/**
+ * Workout swatch: a filled bumper-plate disc with the workout's initials, so
+ * it reads as a label (not a radio button) and two workouts never look alike.
+ * Rest days get an empty dashed ring.
+ */
+export function Plate({ color, size = 14, rest = false, name }: { color: string; size?: number; rest?: boolean; name?: string }) {
+  if (rest)
+    return <span aria-hidden className="inline-block shrink-0 rounded-full" style={{ width: size, height: size, border: "2px dashed color-mix(in srgb, var(--muted) 55%, transparent)" }} />;
+  const label = name && size >= 20 ? initials(name) : "";
   return (
     <span
       aria-hidden
-      className="inline-block shrink-0 rounded-full"
-      style={{
-        width: size,
-        height: size,
-        background: "var(--surface)",
-        border: rest ? `2px dashed color-mix(in srgb, var(--muted) 55%, transparent)` : `${Math.max(3, Math.round(size / 3.2))}px solid ${color}`,
-      }}
-    />
+      className="inline-flex shrink-0 items-center justify-center rounded-full font-display font-bold leading-none"
+      style={{ width: size, height: size, background: color, color: plateInk(color), fontSize: Math.round(size * (label.length > 1 ? 0.4 : 0.5)) }}
+    >
+      {label}
+    </span>
   );
 }

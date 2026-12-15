@@ -21,7 +21,7 @@ export function WeekScreen() {
           const w = d.workoutId ? workout(d.workoutId) : undefined;
           const body = (
             <div className={`flex items-center gap-4 rounded-2xl px-4 py-4 ${w ? "bg-surface" : ""} ${d.day === today ? "shadow-[0_0_0_1.5px_var(--fg)]" : ""}`}>
-              <Plate color={w ? plate(w.id) : ""} rest={!w} size={30} />
+              <Plate color={w ? plate(w.id) : ""} rest={!w} size={32} name={w?.name} />
               <div className="min-w-0 flex-1">
                 <p className="text-[14px] font-semibold text-muted">{DAY_NAME[d.day]}{d.day === today ? ", today" : ""}</p>
                 {w ? (
@@ -43,7 +43,7 @@ export function WeekScreen() {
           <ol className="space-y-4">
             {plan.schedule.progression.map((p, i) => (
               <li key={i} className="grid grid-cols-[5.5rem_1fr] gap-3" aria-current={wk && inRange(p.weeks, wk) ? "step" : undefined}>
-                <span className={`font-display text-[20px] font-bold leading-6 ${wk && inRange(p.weeks, wk) ? "text-accent" : ""}`}>Week {p.weeks}</span>
+                <span className={`font-display text-[20px] font-bold leading-6 ${wk && inRange(p.weeks, wk) ? "text-accent-text" : ""}`}>Week {p.weeks}</span>
                 <Md text={p.instruction} className="text-[16px]" />
               </li>
             ))}

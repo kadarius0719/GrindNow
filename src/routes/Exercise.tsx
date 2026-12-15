@@ -3,6 +3,7 @@ import { useLoadedPlan } from "../lib/plan-context.tsx";
 import { Screen, BackBar, Section } from "../components/ui.tsx";
 import { Gallery, ExternalLinks, MotionDemo, VideoButton, firstVideo } from "../components/MediaView.tsx";
 import { NotFound } from "./NotFound.tsx";
+import { cap } from "../lib/format.ts";
 
 const SWAP_LABEL = { easier: "Easier", harder: "Harder", "no-equipment": "No equipment", injury: "If it hurts", variety: "For variety" } as const;
 
@@ -17,7 +18,7 @@ export function ExerciseScreen() {
       <h1 className="font-display text-[44px] font-bold leading-[0.95]">{e.name}</h1>
       {(e.primaryMuscles.length > 0 || e.equipment.length > 0) && (
         <p className="mt-2 text-[16px] text-muted">
-          {[e.primaryMuscles.join(", "), e.equipment.length ? `with ${e.equipment.join(", ")}` : ""].filter(Boolean).join(", ")}
+          {cap([e.primaryMuscles.join(", "), e.equipment.length ? `with ${e.equipment.join(", ")}` : ""].filter(Boolean).join(", "))}
         </p>
       )}
 

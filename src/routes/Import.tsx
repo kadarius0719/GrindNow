@@ -13,14 +13,21 @@ export function ImportScreen() {
   const { plan: current, install } = usePlan();
   const nav = useNavigate();
   const [text, setText] = useState("");
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<{ message: string; details?: string } | null>(null);
+  const [copied, setCopied] = useState(false);
   const [pending, setPending] = useState<Plan | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const { search } = useLocation();
 
   const accept = async (r: Result | null) => {
     if (!r) return;
-    if (!r.ok) return setError(r.errors);
+    if (!r.ok) {
+      // Schema errors are written for the coach, not the person: say it plainly and keep the detail to copy back.
+      const technical = /Invalid input|✖|expected/.test(r.errors);
+      return setError(technical
+        ? { message: "This plan is missing parts GrindNow needs, so it can't open it. Go back to your coach chat, tap Copy details below, paste it there, and ask for the plan again.", details: r.errors }
+        : { message: r.errors });
+    }
     setError(null);
     // Replacing a different plan? Ask first. Same plan (an update)? Just do it.
     if (current && current.planId !== r.plan.planId) return setPending(r.plan);
@@ -41,11 +48,11 @@ export function ImportScreen() {
   const pasteFromClipboard = async () => {
     try {
       const clip = await navigator.clipboard.readText();
-      if (!clip.trim()) return setError("Your clipboard is empty. Go back to the chat, tap Copy on the plan, then try again.");
+      if (!clip.trim()) return setError({ message: "Your clipboard is empty. Go back to the chat, tap Copy on the plan, then try again." });
       setText(clip);
       void accept(parsePastedPlan(clip));
     } catch {
-      setError("GrindNow couldn't read your clipboard. Long-press in the box below and choose Paste.");
+      setError({ message: "GrindNow couldn't read your clipboard. Open Paste by hand below, long-press in the box and choose Paste." });
     }
   };
 
@@ -54,7 +61,7 @@ export function ImportScreen() {
     try {
       void accept(parsePlan(JSON.parse(await f.text())));
     } catch {
-      setError("That file isn't a GrindNow plan. Choose the .json file the coach gave you.");
+      setError({ message: "That file isn't a GrindNow plan. Choose the .json file the coach gave you." });
     }
   };
 
@@ -97,8 +104,22 @@ export function ImportScreen() {
       )}
 
       {error && (
-        <div role="alert" className="mt-5 whitespace-pre-wrap rounded-xl border-l-4 border-plate-red bg-surface p-4 text-[15px]">
-          {error}
+        <div role="alert" className="mt-5 rounded-xl border-l-4 border-plate-red bg-surface p-4 text-[16px]">
+          <p>{error.message}</p>
+          {error.details && (
+            <div className="mt-3 flex flex-wrap items-center gap-3">
+              <button
+                className="rounded-lg bg-fg px-3 py-2 text-[15px] font-semibold text-[var(--bg)]"
+                onClick={() => { void navigator.clipboard?.writeText(`GrindNow couldn't open the plan:\n${error.details}`).then(() => setCopied(true)); }}
+              >
+                {copied ? "Copied" : "Copy details"}
+              </button>
+              <details className="w-full text-[13px] text-muted">
+                <summary className="cursor-pointer">Show details</summary>
+                <pre className="mt-2 max-h-48 overflow-auto whitespace-pre-wrap">{error.details}</pre>
+              </details>
+            </div>
+          )}
         </div>
       )}
 
@@ -126,6 +147,17 @@ export function ImportScreen() {
           </div>
         </div>
       </details>
+
+      {!current && (
+        <p className="mt-8 text-[16px] text-muted">
+          No plan yet?{" "}
+          <button className="font-semibold text-fg underline decoration-accent underline-offset-4" onClick={async () => {
+            const sample = await import("../../examples/beginner-fat-loss.plan.json");
+            void accept(parsePlan(sample.default));
+          }}>Try a sample plan</button>{" "}
+          to look around. You can load your own any time from the Plan tab.
+        </p>
+      )}
 
       <p className="mt-10 text-[14px] text-muted">
         Your plan is saved only on this device. GrindNow never sends it anywhere.

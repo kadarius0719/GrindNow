@@ -27,9 +27,15 @@
   --color-plate-blue: #1f5bd8;
   --color-plate-yellow: #f2b91c;
   --color-plate-green: #2e9d5b;
+  /* Two more plate colours, so a 6-day plan never repeats one. */
+  --color-plate-teal: #13808a;
+  --color-plate-plum: #8e3b8a;
 
   --color-accent: var(--accent, #1f5bd8);
   --color-accent-ink: var(--accent-ink, #ffffff);
+  /* Accent for text and thin lines: shifted toward the text colour so it
+     stays readable (4.5:1) on the page in both modes, whatever the plan's accent. */
+  --color-accent-text: var(--accent-text);
 }
 
 @layer base {
@@ -40,6 +46,7 @@
     --fg: var(--color-ink);
     --muted: var(--color-steel);
     --rule: var(--color-line);
+    --accent-text: color-mix(in srgb, var(--color-accent) 72%, #000);
   }
   [data-mode="dark"] {
     color-scheme: dark;
@@ -48,6 +55,7 @@
     --fg: #eef1f4;
     --muted: #9aa5b5;
     --rule: #2a3550;
+    --accent-text: color-mix(in srgb, var(--color-accent) 58%, #fff);
   }
   html {
     background: var(--bg);

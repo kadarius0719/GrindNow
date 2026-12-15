@@ -96,7 +96,7 @@ export function PlanScreen() {
       {plan.sources.length > 0 && (
         <Section title="Sources">
           <ul className="space-y-1 text-[15px]">
-            {plan.sources.map((s) => <li key={s.url}><a className="underline" href={s.url} target="_blank" rel="noreferrer noopener">{s.title}</a></li>)}
+            {plan.sources.map((s) => <li key={s.url}><a className="underline" href={s.url} target="_blank" rel="noreferrer noopener">{s.title}</a> <span className="text-[13px] text-muted">opens the web</span></li>)}
           </ul>
         </Section>
       )}
