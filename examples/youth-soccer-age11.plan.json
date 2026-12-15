@@ -12,6 +12,7 @@
   "profile": {
     "units": "metric",
     "experience": "new",
+    "age": 11,
     "trainingLocation": [
       "gym"
     ],
