@@ -12,6 +12,7 @@ import { FoodScreen } from "./routes/Food.tsx";
 import { RecipeScreen } from "./routes/Recipe.tsx";
 import { PlanScreen } from "./routes/PlanInfo.tsx";
 import { NotFound } from "./routes/NotFound.tsx";
+import { GuideScreen } from "./routes/Guide.tsx";
 
 /** Screens that need a plan. With no plan yet, everything leads to Import. */
 function WithPlan() {
@@ -34,6 +35,7 @@ export function App() {
       <HashRouter>
         <Routes>
           <Route path="/import" element={<ImportScreen />} />
+          <Route path="/guide" element={<GuideScreen />} />
           <Route element={<WithPlan />}>
             <Route index element={<TodayScreen />} />
             <Route path="week" element={<WeekScreen />} />

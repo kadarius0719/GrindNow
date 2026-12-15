@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router";
-import { ClipboardPaste, FileUp, Check } from "lucide-react";
+import { Link } from "react-router";
+import { ClipboardPaste, FileUp, Check, LifeBuoy } from "lucide-react";
 import { decodePlanFragment, parsePastedPlan } from "../plan/transport.ts";
 import { parsePlan, type Plan } from "../plan/schema.ts";
 import { usePlan } from "../lib/plan-context.tsx";
@@ -84,6 +85,16 @@ export function ImportScreen() {
       <PrimaryButton className="mt-8" onClick={pasteFromClipboard}>
         <ClipboardPaste aria-hidden /> Paste plan
       </PrimaryButton>
+
+      {!current && (
+        <Link to="/guide" className="mt-4 flex items-center gap-3 rounded-2xl border border-rule bg-surface p-4">
+          <LifeBuoy size={26} aria-hidden className="shrink-0 text-accent" />
+          <span className="flex-1">
+            <span className="block font-semibold">New here? No plan yet?</span>
+            <span className="text-[15px] text-muted">Follow the step-by-step setup guide, with pictures.</span>
+          </span>
+        </Link>
+      )}
 
       {error && (
         <div role="alert" className="mt-5 whitespace-pre-wrap rounded-xl border-l-4 border-plate-red bg-surface p-4 text-[15px]">
