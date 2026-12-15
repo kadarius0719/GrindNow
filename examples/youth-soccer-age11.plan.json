@@ -1,0 +1,2485 @@
+{
+  "$schema": "../schema/plan.schema.json",
+  "schemaVersion": "1.0",
+  "planId": "yth_soccer_11_Qm7Rk2vX",
+  "createdAt": "2026-12-15T22:00:00Z",
+  "title": "Youth Soccer Athlete: 12 Weeks",
+  "summary": "A 3-day-a-week gym program for an **11-year-old beginner** who plays soccer. Builds speed, agility, strength and flexibility that carry over to any sport.\n\nEvery session has four parts and takes 45 to 55 minutes: **warm-up**, **fast work**, **strength** in pairs, and a **cool-down** with a short game. An adult watches every set.",
+  "theme": {
+    "accent": "#16A34A",
+    "mode": "system"
+  },
+  "profile": {
+    "units": "metric",
+    "experience": "new",
+    "trainingLocation": [
+      "gym"
+    ],
+    "equipment": [
+      "light dumbbells or kettlebells",
+      "resistance bands",
+      "medicine ball, 1 to 2 kg",
+      "low box or step",
+      "suspension trainer or low bar",
+      "4 cones"
+    ],
+    "daysPerWeek": 3,
+    "sessionMinutes": 55,
+    "limitations": [
+      "Age 11, new to the gym. An adult watches every set.",
+      "Sharp pain, joint pain, or pain at the heel or just below the kneecap stops the session. Get it checked before training again.",
+      "Check with the pediatrician first if there is a heart condition, high blood pressure, a seizure disorder, past chemotherapy, or a current injury."
+    ],
+    "preferences": [
+      "Plays soccer 2 or 3 times a week",
+      "Keep it fun: finish every session with a game"
+    ]
+  },
+  "goals": {
+    "primary": "sport-performance",
+    "secondary": [
+      "speed",
+      "agility",
+      "strength",
+      "flexibility"
+    ],
+    "why": "Faster, sharper and stronger on the soccer field, and having fun getting there."
+  },
+  "schedule": {
+    "startDate": "2026-12-21",
+    "lengthWeeks": 12,
+    "week": [
+      {
+        "day": "mon",
+        "workoutId": "day-1-speed"
+      },
+      {
+        "day": "tue",
+        "workoutId": null,
+        "restDayActivity": "Soccer practice"
+      },
+      {
+        "day": "wed",
+        "workoutId": "day-2-agility"
+      },
+      {
+        "day": "thu",
+        "workoutId": null,
+        "restDayActivity": "Soccer practice"
+      },
+      {
+        "day": "fri",
+        "workoutId": "day-3-power"
+      },
+      {
+        "day": "sat",
+        "workoutId": null,
+        "restDayActivity": "Match day"
+      },
+      {
+        "day": "sun",
+        "workoutId": null,
+        "restDayActivity": "Full rest day"
+      }
+    ],
+    "progression": [
+      {
+        "weeks": "1-4: Learn",
+        "instruction": "Body weight or the lightest weight. **2 sets of everything**, low end of the rep range. Half the listed sprints and jumps. Hold every landing."
+      },
+      {
+        "weeks": "5-8: Build",
+        "instruction": "Full sets, sprints and jumps as written. Add light load by the load rule."
+      },
+      {
+        "weeks": "9-12: Challenge",
+        "instruction": "Harder versions: floor push-ups, lower row angle, loaded split squat, single-leg bridge. Sprints to 30 m, partner-start shuttle races, bounds for distance."
+      },
+      {
+        "weeks": "Load rule",
+        "instruction": "Add weight only when **every rep of every set looked perfect in two sessions in a row**. Then add the smallest step the gym has (usually 1 to 2 kg) or move to the harder version. If form slips, go back."
+      },
+      {
+        "weeks": "4, 8, 12: Test",
+        "instruction": "Use the fast-work block of one session to test and write it down: 20 m sprint time, 5-10-5 shuttle (both directions), standing long jump, perfect push-ups in a row, front plank hold, single-leg balance with eyes closed (each leg)."
+      },
+      {
+        "weeks": "13: Easy week",
+        "instruction": "Half the sets. Then repeat the cycle from the Build phase with the new starting loads."
+      }
+    ]
+  },
+  "workouts": [
+    {
+      "id": "day-1-speed",
+      "name": "Day 1: Speed + lower body",
+      "focus": "Sprint starts, then squat, push, hinge, pull",
+      "estMinutes": 55,
+      "intensity": "moderate",
+      "notes": "Learn to accelerate, then build the squat, push, hinge and pull. Paired moves: do one set of each, rest, repeat. **Weeks 1 to 4:** half the sprints, 2 sets of everything.",
+      "blocks": [
+        {
+          "title": "Warm-up (10 min)",
+          "format": "straight",
+          "items": [
+            {
+              "exerciseId": "easy-jog",
+              "durationSec": 120,
+              "restSec": 0
+            },
+            {
+              "exerciseId": "run-drills",
+              "sets": 2,
+              "distanceM": 15,
+              "restSec": 0,
+              "note": "High knees, butt kicks, side shuffle, carioca, A-skip, backward run: 10 to 15 m each"
+            },
+            {
+              "exerciseId": "worlds-greatest-stretch",
+              "reps": 5,
+              "perSide": true,
+              "restSec": 0
+            },
+            {
+              "exerciseId": "leg-swings",
+              "reps": 10,
+              "perSide": true,
+              "restSec": 0
+            },
+            {
+              "exerciseId": "inchworm",
+              "reps": 5,
+              "restSec": 0
+            },
+            {
+              "exerciseId": "bodyweight-squat",
+              "reps": 10,
+              "load": {
+                "type": "bodyweight"
+              },
+              "restSec": 0
+            },
+            {
+              "exerciseId": "glute-bridge",
+              "reps": 10,
+              "load": {
+                "type": "bodyweight"
+              },
+              "restSec": 0
+            },
+            {
+              "exerciseId": "single-leg-balance",
+              "durationSec": 20,
+              "perSide": true,
+              "restSec": 0
+            },
+            {
+              "exerciseId": "skater-hop",
+              "reps": 5,
+              "perSide": true,
+              "restSec": 0
+            },
+            {
+              "exerciseId": "build-up-run",
+              "sets": 2,
+              "distanceM": 20,
+              "restSec": 30,
+              "note": "First run about 70% effort, second about 90%. Walk back."
+            }
+          ]
+        },
+        {
+          "title": "Fast work: speed",
+          "format": "straight",
+          "items": [
+            {
+              "exerciseId": "wall-drill-march",
+              "sets": 3,
+              "reps": 5,
+              "perSide": true,
+              "restSec": 30
+            },
+            {
+              "exerciseId": "falling-start-sprint",
+              "sets": 4,
+              "distanceM": 10,
+              "restSec": 60,
+              "note": "Walk back, then rest"
+            },
+            {
+              "exerciseId": "sprint",
+              "sets": 3,
+              "distanceM": 20,
+              "restSec": 90
+            }
+          ]
+        },
+        {
+          "title": "B: Squat + push",
+          "format": "superset",
+          "rounds": 3,
+          "restBetweenRoundsSec": 60,
+          "items": [
+            {
+              "exerciseId": "goblet-squat",
+              "sets": 3,
+              "reps": 8,
+              "load": {
+                "type": "text",
+                "value": "Leave 2 or 3 good reps in the tank"
+              }
+            },
+            {
+              "exerciseId": "push-up",
+              "sets": 3,
+              "reps": {
+                "min": 6,
+                "max": 10
+              },
+              "load": {
+                "type": "bodyweight"
+              },
+              "note": "Hands on a bench if needed"
+            }
+          ]
+        },
+        {
+          "title": "C: Hinge + pull",
+          "format": "superset",
+          "rounds": 3,
+          "restBetweenRoundsSec": 60,
+          "items": [
+            {
+              "exerciseId": "kettlebell-deadlift",
+              "sets": 3,
+              "reps": 8,
+              "load": {
+                "type": "text",
+                "value": "Leave 2 or 3 good reps in the tank"
+              }
+            },
+            {
+              "exerciseId": "band-row",
+              "sets": 3,
+              "reps": {
+                "min": 8,
+                "max": 10
+              },
+              "load": {
+                "type": "bodyweight"
+              }
+            }
+          ]
+        },
+        {
+          "title": "D: Split squat + plank",
+          "format": "superset",
+          "rounds": 2,
+          "restBetweenRoundsSec": 45,
+          "items": [
+            {
+              "exerciseId": "split-squat",
+              "sets": 2,
+              "reps": 6,
+              "perSide": true,
+              "load": {
+                "type": "bodyweight"
+              }
+            },
+            {
+              "exerciseId": "front-plank",
+              "sets": 2,
+              "durationSec": {
+                "min": 20,
+                "max": 30
+              }
+            }
+          ]
+        },
+        {
+          "title": "E: Plank + carry",
+          "format": "straight",
+          "items": [
+            {
+              "exerciseId": "front-plank",
+              "sets": 1,
+              "durationSec": {
+                "min": 20,
+                "max": 30
+              },
+              "restSec": 45,
+              "note": "Third plank set from the D pair"
+            },
+            {
+              "exerciseId": "farmer-carry",
+              "sets": 3,
+              "distanceM": 20,
+              "restSec": 45,
+              "load": {
+                "type": "text",
+                "value": "Leave 2 or 3 good reps in the tank"
+              }
+            }
+          ]
+        },
+        {
+          "title": "Cool-down stretches (5 to 8 min)",
+          "format": "straight",
+          "items": [
+            {
+              "exerciseId": "lying-hamstring-stretch",
+              "durationSec": {
+                "min": 20,
+                "max": 30
+              },
+              "perSide": true,
+              "restSec": 0
+            },
+            {
+              "exerciseId": "hip-flexor-stretch",
+              "durationSec": {
+                "min": 20,
+                "max": 30
+              },
+              "perSide": true,
+              "restSec": 0
+            },
+            {
+              "exerciseId": "figure-4-stretch",
+              "durationSec": {
+                "min": 20,
+                "max": 30
+              },
+              "perSide": true,
+              "restSec": 0
+            },
+            {
+              "exerciseId": "butterfly-stretch",
+              "durationSec": {
+                "min": 20,
+                "max": 30
+              },
+              "restSec": 0
+            },
+            {
+              "exerciseId": "side-lying-quad-stretch",
+              "durationSec": {
+                "min": 20,
+                "max": 30
+              },
+              "perSide": true,
+              "restSec": 0
+            },
+            {
+              "exerciseId": "wall-calf-stretch",
+              "durationSec": {
+                "min": 20,
+                "max": 30
+              },
+              "perSide": true,
+              "restSec": 0
+            },
+            {
+              "exerciseId": "childs-pose-reach",
+              "durationSec": {
+                "min": 20,
+                "max": 30
+              },
+              "perSide": true,
+              "restSec": 0
+            },
+            {
+              "exerciseId": "open-book",
+              "reps": 6,
+              "perSide": true,
+              "restSec": 0
+            }
+          ]
+        },
+        {
+          "title": "Game",
+          "format": "straight",
+          "items": [
+            {
+              "exerciseId": "finish-game",
+              "durationSec": 300,
+              "note": "Tag or 1v1 with a ball"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "day-2-agility",
+      "name": "Day 2: Agility + upper body",
+      "focus": "Stopping and cutting, then single-leg, overhead and core",
+      "estMinutes": 55,
+      "intensity": "moderate",
+      "notes": "Learn to stop and change direction, the skill soccer players use to win the ball and lose a defender. Bring 3 or 4 cones. **Weeks 1 to 4:** half the runs, 2 sets of everything.",
+      "blocks": [
+        {
+          "title": "Warm-up (10 min)",
+          "format": "straight",
+          "items": [
+            {
+              "exerciseId": "easy-jog",
+              "durationSec": 120,
+              "restSec": 0
+            },
+            {
+              "exerciseId": "run-drills",
+              "sets": 2,
+              "distanceM": 15,
+              "restSec": 0,
+              "note": "High knees, butt kicks, side shuffle, carioca, A-skip, backward run: 10 to 15 m each"
+            },
+            {
+              "exerciseId": "worlds-greatest-stretch",
+              "reps": 5,
+              "perSide": true,
+              "restSec": 0
+            },
+            {
+              "exerciseId": "leg-swings",
+              "reps": 10,
+              "perSide": true,
+              "restSec": 0
+            },
+            {
+              "exerciseId": "inchworm",
+              "reps": 5,
+              "restSec": 0
+            },
+            {
+              "exerciseId": "bodyweight-squat",
+              "reps": 10,
+              "load": {
+                "type": "bodyweight"
+              },
+              "restSec": 0
+            },
+            {
+              "exerciseId": "glute-bridge",
+              "reps": 10,
+              "load": {
+                "type": "bodyweight"
+              },
+              "restSec": 0
+            },
+            {
+              "exerciseId": "single-leg-balance",
+              "durationSec": 20,
+              "perSide": true,
+              "restSec": 0
+            },
+            {
+              "exerciseId": "skater-hop",
+              "reps": 5,
+              "perSide": true,
+              "restSec": 0
+            },
+            {
+              "exerciseId": "build-up-run",
+              "sets": 2,
+              "distanceM": 20,
+              "restSec": 30,
+              "note": "First run about 70% effort, second about 90%. Walk back."
+            }
+          ]
+        },
+        {
+          "title": "Fast work: agility",
+          "format": "straight",
+          "items": [
+            {
+              "exerciseId": "stop-in-two-steps",
+              "sets": 4,
+              "distanceM": 10,
+              "restSec": 30,
+              "note": "Walk back between runs"
+            },
+            {
+              "exerciseId": "shuttle-5-10-5",
+              "sets": 4,
+              "distanceM": 20,
+              "restSec": 75,
+              "note": "2 runs starting each way. Rest 60 to 90 s"
+            },
+            {
+              "exerciseId": "mirror-drill",
+              "sets": 4,
+              "durationSec": 8,
+              "restSec": 45
+            }
+          ]
+        },
+        {
+          "title": "B: Step-up + press",
+          "format": "superset",
+          "rounds": 3,
+          "restBetweenRoundsSec": 60,
+          "items": [
+            {
+              "exerciseId": "step-up",
+              "sets": 3,
+              "reps": 8,
+              "perSide": true,
+              "load": {
+                "type": "bodyweight"
+              }
+            },
+            {
+              "exerciseId": "half-kneeling-press",
+              "sets": 3,
+              "reps": 8,
+              "perSide": true,
+              "load": {
+                "type": "text",
+                "value": "Leave 2 or 3 good reps in the tank"
+              }
+            }
+          ]
+        },
+        {
+          "title": "C: Bridge + pull-down",
+          "format": "superset",
+          "rounds": 3,
+          "restBetweenRoundsSec": 60,
+          "items": [
+            {
+              "exerciseId": "glute-bridge",
+              "sets": 3,
+              "reps": 10,
+              "load": {
+                "type": "bodyweight"
+              }
+            },
+            {
+              "exerciseId": "band-pull-down",
+              "sets": 3,
+              "reps": 8,
+              "note": "Or a dead hang for 15 to 20 s"
+            }
+          ]
+        },
+        {
+          "title": "D: Core trio",
+          "format": "circuit",
+          "rounds": 2,
+          "restBetweenRoundsSec": 45,
+          "items": [
+            {
+              "exerciseId": "side-plank",
+              "sets": 2,
+              "durationSec": {
+                "min": 15,
+                "max": 20
+              },
+              "perSide": true,
+              "restSec": 0
+            },
+            {
+              "exerciseId": "dead-bug",
+              "sets": 2,
+              "reps": 6,
+              "perSide": true,
+              "restSec": 0
+            },
+            {
+              "exerciseId": "bear-crawl",
+              "sets": 2,
+              "distanceM": 10,
+              "restSec": 0
+            }
+          ]
+        },
+        {
+          "title": "E: Last crawl",
+          "format": "straight",
+          "items": [
+            {
+              "exerciseId": "bear-crawl",
+              "sets": 1,
+              "distanceM": 10,
+              "note": "Third bear crawl from the core trio"
+            }
+          ]
+        },
+        {
+          "title": "Cool-down stretches (5 to 8 min)",
+          "format": "straight",
+          "items": [
+            {
+              "exerciseId": "lying-hamstring-stretch",
+              "durationSec": {
+                "min": 20,
+                "max": 30
+              },
+              "perSide": true,
+              "restSec": 0
+            },
+            {
+              "exerciseId": "hip-flexor-stretch",
+              "durationSec": {
+                "min": 20,
+                "max": 30
+              },
+              "perSide": true,
+              "restSec": 0
+            },
+            {
+              "exerciseId": "figure-4-stretch",
+              "durationSec": {
+                "min": 20,
+                "max": 30
+              },
+              "perSide": true,
+              "restSec": 0
+            },
+            {
+              "exerciseId": "butterfly-stretch",
+              "durationSec": {
+                "min": 20,
+                "max": 30
+              },
+              "restSec": 0
+            },
+            {
+              "exerciseId": "side-lying-quad-stretch",
+              "durationSec": {
+                "min": 20,
+                "max": 30
+              },
+              "perSide": true,
+              "restSec": 0
+            },
+            {
+              "exerciseId": "wall-calf-stretch",
+              "durationSec": {
+                "min": 20,
+                "max": 30
+              },
+              "perSide": true,
+              "restSec": 0
+            },
+            {
+              "exerciseId": "childs-pose-reach",
+              "durationSec": {
+                "min": 20,
+                "max": 30
+              },
+              "perSide": true,
+              "restSec": 0
+            },
+            {
+              "exerciseId": "open-book",
+              "reps": 6,
+              "perSide": true,
+              "restSec": 0
+            }
+          ]
+        },
+        {
+          "title": "Game",
+          "format": "straight",
+          "items": [
+            {
+              "exerciseId": "finish-game",
+              "durationSec": 300,
+              "note": "Reaction tag or a dribbling race around the cones"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "day-3-power",
+      "name": "Day 3: Power + balance",
+      "focus": "Jumps, landings and throws, then single-leg and full body",
+      "estMinutes": 55,
+      "intensity": "moderate",
+      "notes": "Jumping and, more importantly, landing. **Every jump ends in a held landing for 2 seconds.** Quality beats volume.\n\n**Day before a match:** cut the jumps to 2 sets and skip the last strength group (D). **Weeks 1 to 4:** half the jumps, 2 sets of everything.",
+      "blocks": [
+        {
+          "title": "Warm-up (10 min)",
+          "format": "straight",
+          "items": [
+            {
+              "exerciseId": "easy-jog",
+              "durationSec": 120,
+              "restSec": 0
+            },
+            {
+              "exerciseId": "run-drills",
+              "sets": 2,
+              "distanceM": 15,
+              "restSec": 0,
+              "note": "High knees, butt kicks, side shuffle, carioca, A-skip, backward run: 10 to 15 m each"
+            },
+            {
+              "exerciseId": "worlds-greatest-stretch",
+              "reps": 5,
+              "perSide": true,
+              "restSec": 0
+            },
+            {
+              "exerciseId": "leg-swings",
+              "reps": 10,
+              "perSide": true,
+              "restSec": 0
+            },
+            {
+              "exerciseId": "inchworm",
+              "reps": 5,
+              "restSec": 0
+            },
+            {
+              "exerciseId": "bodyweight-squat",
+              "reps": 10,
+              "load": {
+                "type": "bodyweight"
+              },
+              "restSec": 0
+            },
+            {
+              "exerciseId": "glute-bridge",
+              "reps": 10,
+              "load": {
+                "type": "bodyweight"
+              },
+              "restSec": 0
+            },
+            {
+              "exerciseId": "single-leg-balance",
+              "durationSec": 20,
+              "perSide": true,
+              "restSec": 0
+            },
+            {
+              "exerciseId": "skater-hop",
+              "reps": 5,
+              "perSide": true,
+              "restSec": 0
+            },
+            {
+              "exerciseId": "build-up-run",
+              "sets": 2,
+              "distanceM": 20,
+              "restSec": 30,
+              "note": "First run about 70% effort, second about 90%. Walk back."
+            }
+          ]
+        },
+        {
+          "title": "Fast work: power",
+          "format": "straight",
+          "items": [
+            {
+              "exerciseId": "snap-down",
+              "sets": 2,
+              "reps": 5,
+              "restSec": 30
+            },
+            {
+              "exerciseId": "squat-jump",
+              "sets": 3,
+              "reps": 5,
+              "restSec": 60
+            },
+            {
+              "exerciseId": "skater-bound",
+              "sets": 3,
+              "reps": 4,
+              "perSide": true,
+              "restSec": 60
+            },
+            {
+              "exerciseId": "med-ball-throw",
+              "sets": 3,
+              "reps": 6,
+              "restSec": 45
+            }
+          ]
+        },
+        {
+          "title": "B: Single-leg pair",
+          "format": "superset",
+          "rounds": 3,
+          "restBetweenRoundsSec": 60,
+          "items": [
+            {
+              "exerciseId": "single-leg-rdl",
+              "sets": 3,
+              "reps": 6,
+              "perSide": true,
+              "load": {
+                "type": "bodyweight"
+              }
+            },
+            {
+              "exerciseId": "reverse-lunge",
+              "sets": 3,
+              "reps": 6,
+              "perSide": true,
+              "load": {
+                "type": "bodyweight"
+              }
+            }
+          ]
+        },
+        {
+          "title": "C: Press + row",
+          "format": "superset",
+          "rounds": 3,
+          "restBetweenRoundsSec": 60,
+          "items": [
+            {
+              "exerciseId": "dumbbell-floor-press",
+              "sets": 3,
+              "reps": 8,
+              "load": {
+                "type": "text",
+                "value": "Leave 2 or 3 good reps in the tank"
+              },
+              "note": "Or push-ups"
+            },
+            {
+              "exerciseId": "one-arm-row",
+              "sets": 3,
+              "reps": 8,
+              "perSide": true,
+              "load": {
+                "type": "text",
+                "value": "Leave 2 or 3 good reps in the tank"
+              }
+            }
+          ]
+        },
+        {
+          "title": "D: Core and legs trio",
+          "format": "circuit",
+          "rounds": 2,
+          "restBetweenRoundsSec": 45,
+          "items": [
+            {
+              "exerciseId": "pallof-press",
+              "sets": 2,
+              "reps": 8,
+              "perSide": true,
+              "restSec": 0
+            },
+            {
+              "exerciseId": "calf-raise",
+              "sets": 2,
+              "reps": 12,
+              "tempo": "2010",
+              "restSec": 0
+            },
+            {
+              "exerciseId": "glute-bridge-walkout",
+              "sets": 2,
+              "reps": 5,
+              "restSec": 0
+            }
+          ]
+        },
+        {
+          "title": "Cool-down stretches (5 to 8 min)",
+          "format": "straight",
+          "items": [
+            {
+              "exerciseId": "lying-hamstring-stretch",
+              "durationSec": {
+                "min": 20,
+                "max": 30
+              },
+              "perSide": true,
+              "restSec": 0
+            },
+            {
+              "exerciseId": "hip-flexor-stretch",
+              "durationSec": {
+                "min": 20,
+                "max": 30
+              },
+              "perSide": true,
+              "restSec": 0
+            },
+            {
+              "exerciseId": "figure-4-stretch",
+              "durationSec": {
+                "min": 20,
+                "max": 30
+              },
+              "perSide": true,
+              "restSec": 0
+            },
+            {
+              "exerciseId": "butterfly-stretch",
+              "durationSec": {
+                "min": 20,
+                "max": 30
+              },
+              "restSec": 0
+            },
+            {
+              "exerciseId": "side-lying-quad-stretch",
+              "durationSec": {
+                "min": 20,
+                "max": 30
+              },
+              "perSide": true,
+              "restSec": 0
+            },
+            {
+              "exerciseId": "wall-calf-stretch",
+              "durationSec": {
+                "min": 20,
+                "max": 30
+              },
+              "perSide": true,
+              "restSec": 0
+            },
+            {
+              "exerciseId": "childs-pose-reach",
+              "durationSec": {
+                "min": 20,
+                "max": 30
+              },
+              "perSide": true,
+              "restSec": 0
+            },
+            {
+              "exerciseId": "open-book",
+              "reps": 6,
+              "perSide": true,
+              "restSec": 0
+            }
+          ]
+        },
+        {
+          "title": "Game",
+          "format": "straight",
+          "items": [
+            {
+              "exerciseId": "finish-game",
+              "durationSec": {
+                "min": 300,
+                "max": 600
+              },
+              "note": "Soccer ball: juggling, wall passes or 1v1"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "easy-jog",
+      "name": "Easy jog or jump rope",
+      "category": "cardio",
+      "cues": [
+        "Easy pace, you can still talk",
+        "Light, quiet feet"
+      ],
+      "libraryId": "Rope_Jumping",
+      "media": [
+        {
+          "kind": "library",
+          "key": "Rope_Jumping/0.jpg",
+          "alt": "Easy jog or jump rope, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Rope_Jumping/1.jpg",
+          "alt": "Easy jog or jump rope, end position"
+        }
+      ],
+      "equipment": [
+        "jump rope (optional)"
+      ],
+      "steps": [
+        "Jog easily around the gym or skip rope for 2 minutes."
+      ]
+    },
+    {
+      "id": "run-drills",
+      "name": "Run drills",
+      "category": "skill",
+      "cues": [
+        "Tall body, quick feet",
+        "Arms swing front to back"
+      ],
+      "steps": [
+        "Do each drill for 10 to 15 m, walk back, then do the next: high knees, butt kicks, side shuffle, carioca, A-skip, backward run.",
+        "Go through the whole list twice."
+      ],
+      "commonMistakes": [
+        "Rushing the drills. Rhythm and good posture matter more than speed."
+      ]
+    },
+    {
+      "id": "worlds-greatest-stretch",
+      "name": "World's greatest stretch",
+      "category": "mobility",
+      "cues": [
+        "Big step, back knee off the floor",
+        "Elbow to the instep, then reach to the sky"
+      ],
+      "libraryId": "Worlds_Greatest_Stretch",
+      "media": [
+        {
+          "kind": "library",
+          "key": "Worlds_Greatest_Stretch/0.jpg",
+          "alt": "World's greatest stretch, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Worlds_Greatest_Stretch/1.jpg",
+          "alt": "World's greatest stretch, end position"
+        }
+      ],
+      "steps": [
+        "Step into a long lunge, both hands on the floor inside the front foot.",
+        "Drop the inside elbow toward the front foot.",
+        "Rotate and reach the same arm to the ceiling, eyes on the hand.",
+        "Step back and switch sides."
+      ]
+    },
+    {
+      "id": "leg-swings",
+      "name": "Leg swings",
+      "category": "mobility",
+      "cues": [
+        "Hold the wall, stand tall",
+        "Swing loose, grow bigger each rep"
+      ],
+      "steps": [
+        "Hold a wall or rail. Swing one leg forward and back, then side to side across the body.",
+        "Switch legs."
+      ],
+      "commonMistakes": [
+        "Leaning the body to make the swing bigger."
+      ]
+    },
+    {
+      "id": "inchworm",
+      "name": "Inchworm",
+      "category": "mobility",
+      "cues": [
+        "Walk the hands out to a push-up",
+        "Walk the feet in with straight-ish legs"
+      ],
+      "libraryId": "Inchworm",
+      "media": [
+        {
+          "kind": "library",
+          "key": "Inchworm/0.jpg",
+          "alt": "Inchworm, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Inchworm/1.jpg",
+          "alt": "Inchworm, end position"
+        }
+      ],
+      "steps": [
+        "Stand tall, bend down and put the hands on the floor.",
+        "Walk the hands out to a push-up position.",
+        "Walk the feet up toward the hands and stand."
+      ],
+      "commonMistakes": [
+        "Sagging hips in the push-up position."
+      ]
+    },
+    {
+      "id": "bodyweight-squat",
+      "name": "Body-weight squat",
+      "category": "strength",
+      "cues": [
+        "Sit down between the heels",
+        "Knees follow the toes"
+      ],
+      "libraryId": "Bodyweight_Squat",
+      "media": [
+        {
+          "kind": "library",
+          "key": "Bodyweight_Squat/0.jpg",
+          "alt": "Body-weight squat, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Bodyweight_Squat/1.jpg",
+          "alt": "Body-weight squat, end position"
+        }
+      ],
+      "primaryMuscles": [
+        "quads",
+        "glutes"
+      ],
+      "steps": [
+        "Feet shoulder width, arms forward. Sit down until thighs are level, then stand."
+      ],
+      "commonMistakes": [
+        "Heels lifting or knees caving in."
+      ]
+    },
+    {
+      "id": "glute-bridge",
+      "name": "Glute bridge",
+      "category": "core",
+      "cues": [
+        "Push through the heels",
+        "Hold the top for 1 second"
+      ],
+      "libraryId": "Butt_Lift_Bridge",
+      "media": [
+        {
+          "kind": "library",
+          "key": "Butt_Lift_Bridge/0.jpg",
+          "alt": "Glute bridge, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Butt_Lift_Bridge/1.jpg",
+          "alt": "Glute bridge, end position"
+        }
+      ],
+      "primaryMuscles": [
+        "glutes",
+        "hamstrings"
+      ],
+      "steps": [
+        "Lie on the back, knees bent, feet flat.",
+        "Lift the hips until knees, hips and shoulders line up.",
+        "Hold 1 second, lower slowly."
+      ],
+      "commonMistakes": [
+        "Arching the low back instead of squeezing the glutes."
+      ],
+      "swaps": [
+        {
+          "exerciseId": "single-leg-glute-bridge",
+          "reason": "harder"
+        }
+      ]
+    },
+    {
+      "id": "single-leg-glute-bridge",
+      "name": "Single-leg glute bridge",
+      "category": "core",
+      "cues": [
+        "One foot down, other knee up",
+        "Hips stay level"
+      ],
+      "libraryId": "Single_Leg_Glute_Bridge",
+      "media": [
+        {
+          "kind": "library",
+          "key": "Single_Leg_Glute_Bridge/0.jpg",
+          "alt": "Single-leg glute bridge, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Single_Leg_Glute_Bridge/1.jpg",
+          "alt": "Single-leg glute bridge, end position"
+        }
+      ],
+      "primaryMuscles": [
+        "glutes",
+        "hamstrings"
+      ],
+      "steps": [
+        "Same as the glute bridge, with one foot lifted off the floor. Weeks 9 to 12."
+      ],
+      "commonMistakes": [
+        "One hip dropping."
+      ]
+    },
+    {
+      "id": "single-leg-balance",
+      "name": "Single-leg balance",
+      "category": "skill",
+      "cues": [
+        "Stand tall on one leg",
+        "Soft knee, still hips"
+      ],
+      "media": [
+        {
+          "kind": "external",
+          "type": "article",
+          "url": "https://tcomn.com/wp-content/uploads/2024/08/FIFA-11-Football.pdf",
+          "title": "FIFA 11+ Kids manual (photos of each warm-up exercise)",
+          "credit": "FIFA"
+        }
+      ],
+      "steps": [
+        "Stand on one leg for 20 seconds with a slightly bent knee. Switch legs.",
+        "Too easy? Close the eyes or turn the head side to side."
+      ],
+      "commonMistakes": [
+        "Knee locked straight or hips dropping."
+      ]
+    },
+    {
+      "id": "skater-hop",
+      "name": "Skater hop with held landing",
+      "category": "plyometric",
+      "cues": [
+        "Small hop sideways",
+        "Land on one leg and freeze"
+      ],
+      "libraryId": "Lateral_Bound",
+      "media": [
+        {
+          "kind": "library",
+          "key": "Lateral_Bound/0.jpg",
+          "alt": "Skater hop with held landing, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Lateral_Bound/1.jpg",
+          "alt": "Skater hop with held landing, end position"
+        },
+        {
+          "kind": "external",
+          "type": "article",
+          "url": "https://tcomn.com/wp-content/uploads/2024/08/FIFA-11-Football.pdf",
+          "title": "FIFA 11+ Kids manual (photos of each warm-up exercise)",
+          "credit": "FIFA"
+        }
+      ],
+      "steps": [
+        "Hop sideways from one foot to the other.",
+        "Stick each landing for 2 seconds before the next hop."
+      ],
+      "commonMistakes": [
+        "Landing knee wobbling inward. Make the hop smaller."
+      ]
+    },
+    {
+      "id": "build-up-run",
+      "name": "Build-up run, 20 m",
+      "category": "cardio",
+      "cues": [
+        "First run about 70%",
+        "Second run about 90%"
+      ],
+      "steps": [
+        "Run 20 m, getting faster through the run. Walk back between runs."
+      ]
+    },
+    {
+      "id": "wall-drill-march",
+      "name": "Wall drill march",
+      "category": "skill",
+      "cues": [
+        "Lean as one straight line",
+        "Knee up, toe up"
+      ],
+      "libraryId": "Linear_Acceleration_Wall_Drill",
+      "media": [
+        {
+          "kind": "library",
+          "key": "Linear_Acceleration_Wall_Drill/0.jpg",
+          "alt": "Wall drill march, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Linear_Acceleration_Wall_Drill/1.jpg",
+          "alt": "Wall drill march, end position"
+        }
+      ],
+      "primaryMuscles": [
+        "hip flexors"
+      ],
+      "steps": [
+        "Hands on a wall, lean at 45 degrees with the body in a straight line.",
+        "Lift one knee to hip height with the toe up, then switch slowly."
+      ],
+      "commonMistakes": [
+        "Bending at the waist."
+      ]
+    },
+    {
+      "id": "falling-start-sprint",
+      "name": "Falling start sprint, 10 m",
+      "category": "skill",
+      "cues": [
+        "Fall forward as one piece",
+        "Push the ground away"
+      ],
+      "steps": [
+        "Stand tall, fall forward as one piece, and sprint out at the last moment.",
+        "Sprint 10 m, walk back."
+      ],
+      "commonMistakes": [
+        "Standing up straight on the first step. Stay leaning for 5 steps."
+      ]
+    },
+    {
+      "id": "sprint",
+      "name": "Sprint",
+      "category": "skill",
+      "cues": [
+        "Big arm swing",
+        "Stay relaxed in the face"
+      ],
+      "libraryId": "Wind_Sprints",
+      "media": [
+        {
+          "kind": "library",
+          "key": "Wind_Sprints/0.jpg",
+          "alt": "Sprint, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Wind_Sprints/1.jpg",
+          "alt": "Sprint, end position"
+        }
+      ],
+      "steps": [
+        "Sprint the distance at full speed, then walk back and rest fully.",
+        "Weeks 9 to 12: sprints go to 30 m."
+      ],
+      "commonMistakes": [
+        "Tight shoulders and a clenched face. Relaxed is fast."
+      ]
+    },
+    {
+      "id": "goblet-squat",
+      "name": "Goblet squat",
+      "category": "strength",
+      "cues": [
+        "Chest tall",
+        "Heels down",
+        "Knees follow the toes"
+      ],
+      "libraryId": "Goblet_Squat",
+      "media": [
+        {
+          "kind": "library",
+          "key": "Goblet_Squat/0.jpg",
+          "alt": "Goblet squat, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Goblet_Squat/1.jpg",
+          "alt": "Goblet squat, end position"
+        }
+      ],
+      "primaryMuscles": [
+        "quads",
+        "glutes"
+      ],
+      "equipment": [
+        "dumbbell or kettlebell"
+      ],
+      "steps": [
+        "Hold one dumbbell upright against the chest. Feet shoulder width.",
+        "Sit down between the heels until the thighs are level, then stand.",
+        "Start with no weight."
+      ],
+      "commonMistakes": [
+        "Heels lifting or knees caving in. Fix: slow down and push the knees out."
+      ],
+      "swaps": [
+        {
+          "exerciseId": "bodyweight-squat",
+          "reason": "easier"
+        }
+      ]
+    },
+    {
+      "id": "push-up",
+      "name": "Push-up",
+      "category": "strength",
+      "cues": [
+        "Straight line from head to heels",
+        "Chest to fist height"
+      ],
+      "libraryId": "Pushups",
+      "media": [
+        {
+          "kind": "library",
+          "key": "Pushups/0.jpg",
+          "alt": "Push-up, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Pushups/1.jpg",
+          "alt": "Push-up, end position"
+        }
+      ],
+      "primaryMuscles": [
+        "chest",
+        "triceps",
+        "shoulders"
+      ],
+      "steps": [
+        "Hands under shoulders, body in one line.",
+        "Lower the chest to fist height, push up.",
+        "Hands on a bench makes it easier. Weeks 9 to 12: hands on the floor."
+      ],
+      "commonMistakes": [
+        "Sagging hips or elbows flared straight out."
+      ],
+      "swaps": [
+        {
+          "exerciseId": "incline-push-up",
+          "reason": "easier"
+        }
+      ]
+    },
+    {
+      "id": "incline-push-up",
+      "name": "Push-up, hands on a bench",
+      "category": "strength",
+      "cues": [
+        "Straight line from head to heels",
+        "Chest to the bench edge"
+      ],
+      "libraryId": "Incline_Push-Up",
+      "media": [
+        {
+          "kind": "library",
+          "key": "Incline_Push-Up/0.jpg",
+          "alt": "Push-up, hands on a bench, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Incline_Push-Up/1.jpg",
+          "alt": "Push-up, hands on a bench, end position"
+        }
+      ],
+      "primaryMuscles": [
+        "chest",
+        "triceps"
+      ],
+      "equipment": [
+        "bench"
+      ],
+      "steps": [
+        "Hands on a bench or box, body in one line. Lower the chest to the edge and push away."
+      ],
+      "commonMistakes": [
+        "Sagging hips."
+      ],
+      "swaps": [
+        {
+          "exerciseId": "push-up",
+          "reason": "harder"
+        }
+      ]
+    },
+    {
+      "id": "kettlebell-deadlift",
+      "name": "Kettlebell deadlift (hip hinge)",
+      "category": "strength",
+      "cues": [
+        "Hips back",
+        "Flat back",
+        "Weight close to the legs"
+      ],
+      "primaryMuscles": [
+        "glutes",
+        "hamstrings",
+        "back"
+      ],
+      "equipment": [
+        "kettlebell or dumbbell"
+      ],
+      "steps": [
+        "Weight on the floor between the feet.",
+        "Push the hips back with a slight knee bend, grip, flatten the back.",
+        "Stand tall by driving the hips forward."
+      ],
+      "commonMistakes": [
+        "Rounded back. Fix: practice the hinge with a stick along the spine first."
+      ]
+    },
+    {
+      "id": "band-row",
+      "name": "Suspension or band row",
+      "category": "strength",
+      "cues": [
+        "Pull elbows back",
+        "Squeeze the shoulder blades"
+      ],
+      "libraryId": "Suspended_Row",
+      "media": [
+        {
+          "kind": "library",
+          "key": "Suspended_Row/0.jpg",
+          "alt": "Suspension or band row, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Suspended_Row/1.jpg",
+          "alt": "Suspension or band row, end position"
+        }
+      ],
+      "primaryMuscles": [
+        "upper back",
+        "biceps"
+      ],
+      "equipment": [
+        "suspension trainer, band or low bar"
+      ],
+      "steps": [
+        "Lean back holding the handles, body straight.",
+        "Pull the chest to the hands, lower slowly.",
+        "Walk the feet forward to make it harder (weeks 9 to 12)."
+      ],
+      "commonMistakes": [
+        "Shrugging the shoulders up."
+      ]
+    },
+    {
+      "id": "split-squat",
+      "name": "Split squat",
+      "category": "strength",
+      "cues": [
+        "Drop straight down",
+        "Front heel flat"
+      ],
+      "libraryId": "Split_Squats",
+      "media": [
+        {
+          "kind": "library",
+          "key": "Split_Squats/0.jpg",
+          "alt": "Split squat, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Split_Squats/1.jpg",
+          "alt": "Split squat, end position"
+        }
+      ],
+      "primaryMuscles": [
+        "quads",
+        "glutes"
+      ],
+      "steps": [
+        "Long stride stance.",
+        "Lower the back knee straight down to just above the floor, then push up. Feet stay in place.",
+        "Weeks 9 to 12: hold light dumbbells."
+      ],
+      "commonMistakes": [
+        "Front knee drifting far past the toes or wobbling in."
+      ]
+    },
+    {
+      "id": "front-plank",
+      "name": "Front plank",
+      "category": "core",
+      "cues": [
+        "Squeeze the glutes",
+        "Ribs down"
+      ],
+      "libraryId": "Plank",
+      "media": [
+        {
+          "kind": "library",
+          "key": "Plank/0.jpg",
+          "alt": "Front plank, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Plank/1.jpg",
+          "alt": "Front plank, end position"
+        }
+      ],
+      "primaryMuscles": [
+        "abs"
+      ],
+      "steps": [
+        "Forearms down, elbows under shoulders, body in one line from head to heels."
+      ],
+      "commonMistakes": [
+        "Hips sagging or piking up. Stop the set when it happens."
+      ]
+    },
+    {
+      "id": "farmer-carry",
+      "name": "Farmer carry",
+      "category": "strength",
+      "cues": [
+        "Stand tall",
+        "Walk slowly, no leaning"
+      ],
+      "libraryId": "Farmers_Walk",
+      "media": [
+        {
+          "kind": "library",
+          "key": "Farmers_Walk/0.jpg",
+          "alt": "Farmer carry, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Farmers_Walk/1.jpg",
+          "alt": "Farmer carry, end position"
+        }
+      ],
+      "primaryMuscles": [
+        "grip",
+        "core",
+        "shoulders"
+      ],
+      "equipment": [
+        "2 dumbbells or kettlebells"
+      ],
+      "steps": [
+        "A weight in each hand at the sides. Walk tall with short, slow steps."
+      ],
+      "commonMistakes": [
+        "Leaning or rushing."
+      ]
+    },
+    {
+      "id": "stop-in-two-steps",
+      "name": "Run 10 m and stop in two steps",
+      "category": "skill",
+      "cues": [
+        "Sink the hips",
+        "Chest over knees",
+        "Quiet feet"
+      ],
+      "steps": [
+        "Run at about 80%, then drop the hips and stop within two steps.",
+        "Hold the stop for 2 seconds, then walk back."
+      ],
+      "commonMistakes": [
+        "Stopping tall with straight knees."
+      ]
+    },
+    {
+      "id": "shuttle-5-10-5",
+      "name": "5-10-5 shuttle",
+      "category": "skill",
+      "cues": [
+        "Stay low in the turn",
+        "Push off the outside foot"
+      ],
+      "equipment": [
+        "3 cones"
+      ],
+      "steps": [
+        "Three cones 5 m apart. Start at the middle cone.",
+        "Sprint 5 m to one side and touch the line, turn, sprint 10 m to the far cone, turn, sprint 5 m back through the middle.",
+        "Alternate the starting direction each run so both legs learn to plant and push."
+      ],
+      "commonMistakes": [
+        "Rounding the turns. Plant the outside foot and push."
+      ]
+    },
+    {
+      "id": "mirror-drill",
+      "name": "Mirror drill",
+      "category": "skill",
+      "cues": [
+        "Shuffle, don't cross the feet",
+        "Eyes on the partner's hips"
+      ],
+      "equipment": [
+        "2 cones",
+        "a partner"
+      ],
+      "steps": [
+        "Face a partner between two cones 5 m apart.",
+        "One leads by shuffling side to side for 8 seconds, the other copies. Swap roles."
+      ],
+      "commonMistakes": [
+        "Crossing the feet or standing tall."
+      ]
+    },
+    {
+      "id": "step-up",
+      "name": "Step-up on a low box",
+      "category": "strength",
+      "cues": [
+        "Push through the whole foot",
+        "Lower slowly"
+      ],
+      "libraryId": "Dumbbell_Step_Ups",
+      "media": [
+        {
+          "kind": "library",
+          "key": "Dumbbell_Step_Ups/0.jpg",
+          "alt": "Step-up on a low box, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Dumbbell_Step_Ups/1.jpg",
+          "alt": "Step-up on a low box, end position"
+        }
+      ],
+      "primaryMuscles": [
+        "quads",
+        "glutes"
+      ],
+      "equipment": [
+        "low box or step"
+      ],
+      "steps": [
+        "Whole foot on a box at about knee height or lower.",
+        "Stand up through that leg, then lower for 3 seconds."
+      ],
+      "commonMistakes": [
+        "Pushing off the bottom foot."
+      ]
+    },
+    {
+      "id": "half-kneeling-press",
+      "name": "Half-kneeling dumbbell press",
+      "category": "strength",
+      "cues": [
+        "Ribs down",
+        "Finish with the arm by the ear"
+      ],
+      "primaryMuscles": [
+        "shoulders",
+        "triceps",
+        "core"
+      ],
+      "equipment": [
+        "light dumbbell"
+      ],
+      "steps": [
+        "One knee down, dumbbell at the shoulder on that side.",
+        "Press straight up, lower with control."
+      ],
+      "commonMistakes": [
+        "Leaning back. Fix: squeeze the glute of the down leg."
+      ]
+    },
+    {
+      "id": "band-pull-down",
+      "name": "Band pull-down",
+      "category": "strength",
+      "cues": [
+        "Shoulders away from the ears",
+        "Elbows down to the ribs"
+      ],
+      "primaryMuscles": [
+        "lats",
+        "upper back"
+      ],
+      "equipment": [
+        "resistance band"
+      ],
+      "steps": [
+        "Band anchored high. Kneel or stand, arms up, and pull the elbows down to the sides.",
+        "Return slowly."
+      ],
+      "commonMistakes": [
+        "Shrugging the shoulders up."
+      ],
+      "swaps": [
+        {
+          "exerciseId": "dead-hang",
+          "reason": "variety"
+        }
+      ]
+    },
+    {
+      "id": "dead-hang",
+      "name": "Dead hang",
+      "category": "strength",
+      "cues": [
+        "Shoulders away from the ears",
+        "Still body, no swinging"
+      ],
+      "primaryMuscles": [
+        "grip",
+        "lats"
+      ],
+      "equipment": [
+        "bar"
+      ],
+      "steps": [
+        "Hang from a bar with both hands for 15 to 20 seconds."
+      ],
+      "commonMistakes": [
+        "Shoulders shrugged up to the ears."
+      ]
+    },
+    {
+      "id": "side-plank",
+      "name": "Side plank",
+      "category": "core",
+      "cues": [
+        "Hips high",
+        "Body in one line"
+      ],
+      "libraryId": "Side_Bridge",
+      "media": [
+        {
+          "kind": "library",
+          "key": "Side_Bridge/0.jpg",
+          "alt": "Side plank, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Side_Bridge/1.jpg",
+          "alt": "Side plank, end position"
+        }
+      ],
+      "primaryMuscles": [
+        "obliques"
+      ],
+      "steps": [
+        "On one forearm, feet stacked, lift the hips until the body is straight.",
+        "Bend the knees to make it easier."
+      ],
+      "commonMistakes": [
+        "Hips dropping or rolling forward."
+      ]
+    },
+    {
+      "id": "dead-bug",
+      "name": "Dead bug",
+      "category": "core",
+      "cues": [
+        "Low back stays on the floor",
+        "Move slowly"
+      ],
+      "libraryId": "Dead_Bug",
+      "media": [
+        {
+          "kind": "library",
+          "key": "Dead_Bug/0.jpg",
+          "alt": "Dead bug, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Dead_Bug/1.jpg",
+          "alt": "Dead bug, end position"
+        }
+      ],
+      "primaryMuscles": [
+        "abs"
+      ],
+      "steps": [
+        "On the back, arms up, knees over hips.",
+        "Lower the opposite arm and leg slowly, return, switch."
+      ],
+      "commonMistakes": [
+        "Low back arching off the floor."
+      ]
+    },
+    {
+      "id": "bear-crawl",
+      "name": "Bear crawl",
+      "category": "core",
+      "cues": [
+        "Knees just off the floor",
+        "Back flat like a table"
+      ],
+      "primaryMuscles": [
+        "core",
+        "shoulders"
+      ],
+      "steps": [
+        "Hands and feet, knees 5 cm off the floor.",
+        "Move opposite hand and foot in small steps."
+      ],
+      "commonMistakes": [
+        "Hips swaying or rising high."
+      ]
+    },
+    {
+      "id": "snap-down",
+      "name": "Snap-down to landing",
+      "category": "plyometric",
+      "cues": [
+        "Reach tall",
+        "Drop fast",
+        "Freeze in the landing"
+      ],
+      "steps": [
+        "Stand tall on the toes with arms up.",
+        "Drop fast into a landing position and freeze for 2 seconds."
+      ],
+      "commonMistakes": [
+        "Knees caving in on the catch."
+      ]
+    },
+    {
+      "id": "squat-jump",
+      "name": "Squat jump with held landing",
+      "category": "plyometric",
+      "cues": [
+        "Jump high",
+        "Land quiet",
+        "Knees out over toes"
+      ],
+      "libraryId": "Freehand_Jump_Squat",
+      "media": [
+        {
+          "kind": "library",
+          "key": "Freehand_Jump_Squat/0.jpg",
+          "alt": "Squat jump with held landing, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Freehand_Jump_Squat/1.jpg",
+          "alt": "Squat jump with held landing, end position"
+        }
+      ],
+      "primaryMuscles": [
+        "quads",
+        "glutes",
+        "calves"
+      ],
+      "steps": [
+        "Dip, jump as high as possible.",
+        "Land on both feet in the landing position and hold 2 seconds."
+      ],
+      "commonMistakes": [
+        "Loud, stiff landings."
+      ]
+    },
+    {
+      "id": "skater-bound",
+      "name": "Skater bound with held landing",
+      "category": "plyometric",
+      "cues": [
+        "Push sideways",
+        "Land on one leg, stay balanced"
+      ],
+      "libraryId": "Lateral_Bound",
+      "media": [
+        {
+          "kind": "library",
+          "key": "Lateral_Bound/0.jpg",
+          "alt": "Skater bound with held landing, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Lateral_Bound/1.jpg",
+          "alt": "Skater bound with held landing, end position"
+        }
+      ],
+      "primaryMuscles": [
+        "glutes",
+        "quads"
+      ],
+      "steps": [
+        "Jump sideways off one leg, land on the other, hold 2 seconds.",
+        "Start with small jumps. Weeks 9 to 12: bound for distance."
+      ],
+      "commonMistakes": [
+        "Landing knee wobbling inward. Shorten the jump until it is steady."
+      ]
+    },
+    {
+      "id": "med-ball-throw",
+      "name": "Medicine ball chest pass or slam",
+      "category": "plyometric",
+      "cues": [
+        "Throw as fast as possible",
+        "Reset each rep"
+      ],
+      "libraryId": "Medicine_Ball_Chest_Pass",
+      "media": [
+        {
+          "kind": "library",
+          "key": "Medicine_Ball_Chest_Pass/0.jpg",
+          "alt": "Medicine ball chest pass or slam, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Medicine_Ball_Chest_Pass/1.jpg",
+          "alt": "Medicine ball chest pass or slam, end position"
+        }
+      ],
+      "equipment": [
+        "medicine ball, 1 to 2 kg"
+      ],
+      "steps": [
+        "Use a 1 to 2 kg ball. Chest pass against a wall, or slam it into the floor.",
+        "Reset fully before each throw."
+      ],
+      "commonMistakes": [
+        "Rushing reps. Each throw should be fast and fresh."
+      ]
+    },
+    {
+      "id": "single-leg-rdl",
+      "name": "Single-leg RDL, body weight",
+      "category": "strength",
+      "cues": [
+        "Hips square",
+        "Back leg and back in one line"
+      ],
+      "libraryId": "Kettlebell_One-Legged_Deadlift",
+      "media": [
+        {
+          "kind": "library",
+          "key": "Kettlebell_One-Legged_Deadlift/0.jpg",
+          "alt": "Single-leg RDL, body weight, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Kettlebell_One-Legged_Deadlift/1.jpg",
+          "alt": "Single-leg RDL, body weight, end position"
+        }
+      ],
+      "primaryMuscles": [
+        "hamstrings",
+        "glutes"
+      ],
+      "steps": [
+        "Stand on one leg, soft knee.",
+        "Tip forward from the hip as the free leg reaches straight back. Return tall.",
+        "Hold a wall with one finger at first."
+      ],
+      "commonMistakes": [
+        "Hips twisting open. Fix: point the back toes at the floor."
+      ]
+    },
+    {
+      "id": "reverse-lunge",
+      "name": "Reverse lunge",
+      "category": "strength",
+      "cues": [
+        "Step back softly",
+        "Push up through the front foot"
+      ],
+      "libraryId": "Dumbbell_Rear_Lunge",
+      "media": [
+        {
+          "kind": "library",
+          "key": "Dumbbell_Rear_Lunge/0.jpg",
+          "alt": "Reverse lunge, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Dumbbell_Rear_Lunge/1.jpg",
+          "alt": "Reverse lunge, end position"
+        }
+      ],
+      "primaryMuscles": [
+        "quads",
+        "glutes"
+      ],
+      "steps": [
+        "From standing, step one foot back, lower, then push through the front foot to return."
+      ],
+      "commonMistakes": [
+        "Crashing the back knee into the floor."
+      ]
+    },
+    {
+      "id": "dumbbell-floor-press",
+      "name": "Dumbbell floor press",
+      "category": "strength",
+      "cues": [
+        "Wrists over elbows",
+        "Lower with control"
+      ],
+      "libraryId": "Dumbbell_Floor_Press",
+      "media": [
+        {
+          "kind": "library",
+          "key": "Dumbbell_Floor_Press/0.jpg",
+          "alt": "Dumbbell floor press, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Dumbbell_Floor_Press/1.jpg",
+          "alt": "Dumbbell floor press, end position"
+        }
+      ],
+      "primaryMuscles": [
+        "chest",
+        "triceps"
+      ],
+      "equipment": [
+        "2 light dumbbells"
+      ],
+      "steps": [
+        "Lie on the floor, knees bent, a dumbbell in each hand.",
+        "Press up until the arms are straight, lower until the upper arms touch the floor."
+      ],
+      "commonMistakes": [
+        "Elbows flaring straight out to the sides."
+      ],
+      "swaps": [
+        {
+          "exerciseId": "push-up",
+          "reason": "no-equipment"
+        }
+      ]
+    },
+    {
+      "id": "one-arm-row",
+      "name": "One-arm dumbbell row",
+      "category": "strength",
+      "cues": [
+        "Flat back",
+        "Pull the elbow to the hip"
+      ],
+      "libraryId": "One-Arm_Dumbbell_Row",
+      "media": [
+        {
+          "kind": "library",
+          "key": "One-Arm_Dumbbell_Row/0.jpg",
+          "alt": "One-arm dumbbell row, start position"
+        },
+        {
+          "kind": "library",
+          "key": "One-Arm_Dumbbell_Row/1.jpg",
+          "alt": "One-arm dumbbell row, end position"
+        }
+      ],
+      "primaryMuscles": [
+        "upper back",
+        "lats"
+      ],
+      "equipment": [
+        "dumbbell",
+        "bench"
+      ],
+      "steps": [
+        "One hand and knee on a bench, back flat.",
+        "Pull the dumbbell to the hip, lower slowly."
+      ],
+      "commonMistakes": [
+        "Twisting the trunk to lift."
+      ]
+    },
+    {
+      "id": "pallof-press",
+      "name": "Pallof press with a band",
+      "category": "core",
+      "cues": [
+        "Don't let the band twist you",
+        "Press out, hold 2 seconds"
+      ],
+      "libraryId": "Pallof_Press",
+      "media": [
+        {
+          "kind": "library",
+          "key": "Pallof_Press/0.jpg",
+          "alt": "Pallof press with a band, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Pallof_Press/1.jpg",
+          "alt": "Pallof press with a band, end position"
+        }
+      ],
+      "primaryMuscles": [
+        "abs",
+        "obliques"
+      ],
+      "equipment": [
+        "resistance band"
+      ],
+      "steps": [
+        "Band anchored at chest height to the side.",
+        "Hold at the chest, press straight out, hold 2 seconds, return."
+      ],
+      "commonMistakes": [
+        "Turning toward the anchor."
+      ]
+    },
+    {
+      "id": "calf-raise",
+      "name": "Calf raise",
+      "category": "strength",
+      "cues": [
+        "Full height",
+        "2 seconds down"
+      ],
+      "libraryId": "Standing_Calf_Raises",
+      "media": [
+        {
+          "kind": "library",
+          "key": "Standing_Calf_Raises/0.jpg",
+          "alt": "Calf raise, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Standing_Calf_Raises/1.jpg",
+          "alt": "Calf raise, end position"
+        }
+      ],
+      "primaryMuscles": [
+        "calves"
+      ],
+      "steps": [
+        "Stand tall, rise onto the toes as high as possible, lower over 2 seconds."
+      ],
+      "commonMistakes": [
+        "Bouncing at the bottom."
+      ]
+    },
+    {
+      "id": "glute-bridge-walkout",
+      "name": "Glute bridge walk-out",
+      "category": "core",
+      "cues": [
+        "Hips stay up",
+        "Small heel steps"
+      ],
+      "primaryMuscles": [
+        "hamstrings",
+        "glutes"
+      ],
+      "steps": [
+        "Lift into a glute bridge.",
+        "Keeping the hips up, walk the heels out in small steps, then walk them back."
+      ],
+      "commonMistakes": [
+        "Hips dropping as the heels walk out."
+      ]
+    },
+    {
+      "id": "lying-hamstring-stretch",
+      "name": "Lying hamstring stretch",
+      "category": "stretch",
+      "cues": [
+        "Mild pull, never pain",
+        "Breathe slowly, no bouncing"
+      ],
+      "libraryId": "Lying_Hamstring",
+      "media": [
+        {
+          "kind": "library",
+          "key": "Lying_Hamstring/0.jpg",
+          "alt": "Lying hamstring stretch, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Lying_Hamstring/1.jpg",
+          "alt": "Lying hamstring stretch, end position"
+        }
+      ],
+      "steps": [
+        "On the back, one leg straight up, hands behind the thigh, other leg flat.",
+        "Feel it in the back of the raised thigh."
+      ]
+    },
+    {
+      "id": "hip-flexor-stretch",
+      "name": "Half-kneeling hip flexor stretch",
+      "category": "stretch",
+      "cues": [
+        "Squeeze the glute",
+        "Shift hips forward"
+      ],
+      "libraryId": "Kneeling_Hip_Flexor",
+      "media": [
+        {
+          "kind": "library",
+          "key": "Kneeling_Hip_Flexor/0.jpg",
+          "alt": "Half-kneeling hip flexor stretch, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Kneeling_Hip_Flexor/1.jpg",
+          "alt": "Half-kneeling hip flexor stretch, end position"
+        }
+      ],
+      "steps": [
+        "One knee down, squeeze the glute on that side, shift the hips forward.",
+        "Feel it at the front of the hip on the kneeling leg."
+      ]
+    },
+    {
+      "id": "figure-4-stretch",
+      "name": "Figure-4 stretch",
+      "category": "stretch",
+      "cues": [
+        "Ankle over the opposite knee",
+        "Pull the bottom leg in"
+      ],
+      "steps": [
+        "On the back, ankle over the opposite knee, pull the bottom leg in.",
+        "Feel it on the outside of the hip."
+      ]
+    },
+    {
+      "id": "butterfly-stretch",
+      "name": "Butterfly stretch",
+      "category": "stretch",
+      "cues": [
+        "Sit tall",
+        "Let the knees drop"
+      ],
+      "libraryId": "Butterfly",
+      "media": [
+        {
+          "kind": "library",
+          "key": "Butterfly/0.jpg",
+          "alt": "Butterfly stretch, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Butterfly/1.jpg",
+          "alt": "Butterfly stretch, end position"
+        }
+      ],
+      "steps": [
+        "Sit tall, soles of the feet together, let the knees drop.",
+        "Feel it in the inner thighs."
+      ]
+    },
+    {
+      "id": "side-lying-quad-stretch",
+      "name": "Side-lying quad stretch",
+      "category": "stretch",
+      "cues": [
+        "Pull the heel to the seat",
+        "Knees together"
+      ],
+      "libraryId": "On_Your_Side_Quad_Stretch",
+      "media": [
+        {
+          "kind": "library",
+          "key": "On_Your_Side_Quad_Stretch/0.jpg",
+          "alt": "Side-lying quad stretch, start position"
+        },
+        {
+          "kind": "library",
+          "key": "On_Your_Side_Quad_Stretch/1.jpg",
+          "alt": "Side-lying quad stretch, end position"
+        }
+      ],
+      "steps": [
+        "On one side, pull the top heel toward the seat.",
+        "Feel it at the front of the thigh."
+      ]
+    },
+    {
+      "id": "wall-calf-stretch",
+      "name": "Wall calf stretch",
+      "category": "stretch",
+      "cues": [
+        "Back leg straight",
+        "Heel down"
+      ],
+      "libraryId": "Calf_Stretch_Hands_Against_Wall",
+      "media": [
+        {
+          "kind": "library",
+          "key": "Calf_Stretch_Hands_Against_Wall/0.jpg",
+          "alt": "Wall calf stretch, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Calf_Stretch_Hands_Against_Wall/1.jpg",
+          "alt": "Wall calf stretch, end position"
+        }
+      ],
+      "steps": [
+        "Hands on a wall, back leg straight, heel down.",
+        "Feel it in the calf of the back leg."
+      ]
+    },
+    {
+      "id": "childs-pose-reach",
+      "name": "Child's pose with side reach",
+      "category": "stretch",
+      "cues": [
+        "Sit back on the heels",
+        "Walk the hands to each side"
+      ],
+      "libraryId": "Childs_Pose",
+      "media": [
+        {
+          "kind": "library",
+          "key": "Childs_Pose/0.jpg",
+          "alt": "Child's pose with side reach, start position"
+        },
+        {
+          "kind": "library",
+          "key": "Childs_Pose/1.jpg",
+          "alt": "Child's pose with side reach, end position"
+        }
+      ],
+      "steps": [
+        "Sit back on the heels, arms long, walk the hands to each side.",
+        "Feel it in the back and sides."
+      ]
+    },
+    {
+      "id": "open-book",
+      "name": "Open book",
+      "category": "mobility",
+      "cues": [
+        "Eyes follow the hand",
+        "Knees stay together"
+      ],
+      "steps": [
+        "On one side, knees bent, rotate the top arm open and follow it with the eyes.",
+        "Feel it in the upper back and chest."
+      ]
+    },
+    {
+      "id": "finish-game",
+      "name": "Finish with a game",
+      "category": "skill",
+      "cues": [
+        "Have fun",
+        "Leave wanting more"
+      ],
+      "steps": [
+        "Play a short game to end the session. Ideas: tag, 1v1 with a ball, reaction tag, a dribbling race around the cones, juggling or wall passes."
+      ]
+    }
+  ],
+  "tips": [
+    {
+      "title": "Ground rules",
+      "body": "- **Technique before weight.** Every rep should look like the first one. End the set when form changes.\n- **Stop with 2 or 3 good reps left.** No max lifts, no grinding, no training to failure.\n- **Body weight first.** Add load only by the load rule.\n- **Fast work is about quality.** Short, fully rested sprints and jumps. Not conditioning.\n- **Keep it fun.** Finish each day with a game and leave wanting more."
+    },
+    {
+      "title": "Is strength training safe for kids?",
+      "body": "Yes, when technique is good and an adult supervises, and it does not harm growth, according to the American Academy of Pediatrics. At this age, strength gains come from better coordination, not bigger muscles."
+    },
+    {
+      "title": "Busy weeks and match days",
+      "body": "- Keep at least one day between gym days.\n- If Day 3 falls the day before a match, cut the jumps to 2 sets and skip the last strength group.\n- In a busy week, do Day 1 and Day 3. Two sessions a week still bring benefits.\n- Keep one full rest day every week."
+    },
+    {
+      "title": "Soccer-day warm-up",
+      "body": "The balance and landing step of the warm-up comes from **FIFA 11+ Kids**, which a 2024 review linked to about half as many injuries. Its manual has photos of every exercise and makes a good pre-practice warm-up. After soccer-only days, the first four cool-down stretches are enough."
+    },
+    {
+      "title": "Sleep, food and water",
+      "body": "- **Sleep:** roughly 9 to 12 hours a night.\n- **Food:** a normal meal 2 to 3 hours before training, or a snack 30 to 60 minutes before.\n- **Water:** bring it to every session. Nothing more specialized is needed.\n- **Rest:** skip the gym when sick or unusually tired."
+    },
+    {
+      "title": "Play other sports",
+      "body": "Swimming, basketball, climbing and bike riding all build athleticism that carries into soccer."
+    },
+    {
+      "title": "When to stop and get checked",
+      "body": "Pain that lasts more than a couple of days, a limp, swelling, or pain at the heel or knee that returns every session. Have any injury or sign of overuse checked before returning to exercise. Tired muscles are fine."
+    }
+  ],
+  "sources": [
+    {
+      "title": "American Academy of Pediatrics: guidance on resistance training for children (2020)",
+      "url": "https://www.aap.org/en/news-room/news-releases/aap/2020/american-academy-of-pediatrics-provides-guidance-on-resistance-training-for-children"
+    },
+    {
+      "title": "American Academy of Pediatrics: resistance training in youth, myth vs. fact",
+      "url": "https://www.aap.org/en/patient-care/physical-activity/resistance-training-in-youth-myth-vs.-fact"
+    },
+    {
+      "title": "FIFA 11+ Kids in the prevention of soccer injuries in children: a systematic review (2024)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11264619"
+    },
+    {
+      "title": "FIFA 11+ for Kids manual",
+      "url": "https://tcomn.com/wp-content/uploads/2024/08/FIFA-11-Football.pdf"
+    }
+  ],
+  "disclaimer": "General training information, not medical advice. Exercise choice, sets and reps reflect common youth strength and conditioning practice. Check with the pediatrician first if there is a heart condition, high blood pressure, a seizure disorder, past chemotherapy, or a current injury."
+}
