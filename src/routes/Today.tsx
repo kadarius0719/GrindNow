@@ -34,7 +34,7 @@ export function TodayScreen() {
         <section aria-labelledby="today-workout" className="mt-2">
           <div className="flex items-start justify-between gap-4">
             <h1 id="today-workout" className="font-display text-[64px] font-bold leading-[0.88] tracking-[-0.015em]">{w.name}</h1>
-            <Plate color={plate(w.id)} size={44} />
+            <Plate color={plate(w.id)} size={44} name={w.name} />
           </div>
           <p className="mt-3 text-[18px] text-muted">
             {w.focus}. About {w.estMinutes} minutes.
@@ -65,7 +65,7 @@ export function TodayScreen() {
         <section className="mt-2">
           <h1 className="font-display text-[64px] font-bold leading-[0.88]">Rest day</h1>
           {entry.restDayActivity ? (
-            <p className="mt-4 flex items-center gap-3 text-[20px]"><Footprints aria-hidden className="text-accent" /> {entry.restDayActivity}</p>
+            <p className="mt-4 flex items-center gap-3 text-[20px]"><Footprints aria-hidden className="text-accent-text" /> {entry.restDayActivity}</p>
           ) : (
             <p className="mt-4 text-[18px] text-muted">Recovery is where the progress happens. Eat well and sleep.</p>
           )}
@@ -121,7 +121,7 @@ function NextUp() {
 }
 
 function WeekStrip({ today }: { today: string }) {
-  const { plan, plate } = useLoadedPlan();
+  const { plan, plate, workout } = useLoadedPlan();
   return (
     <nav aria-label="This week" className="mt-10">
       <ul className="grid grid-cols-7 gap-1">
@@ -132,7 +132,7 @@ function WeekStrip({ today }: { today: string }) {
               className={`flex flex-col items-center gap-1.5 rounded-xl py-2 ${d.day === today ? "bg-surface shadow-[0_0_0_1.5px_var(--fg)]" : ""}`}
             >
               <span className="text-[12px] font-semibold text-muted">{DAY_NAME[d.day].slice(0, 3)}</span>
-              <Plate color={d.workoutId ? plate(d.workoutId) : ""} rest={!d.workoutId} size={22} />
+              <Plate color={d.workoutId ? plate(d.workoutId) : ""} rest={!d.workoutId} size={24} name={d.workoutId ? workout(d.workoutId)?.name : undefined} />
             </Link>
           </li>
         ))}
@@ -148,7 +148,7 @@ function InstallHint() {
   if (hidden) return null;
   const ios = /iPhone|iPad|iPod/.test(navigator.userAgent);
   return (
-    <aside className="mt-4 flex gap-3 rounded-2xl bg-ink p-4 text-white">
+    <aside className="mt-4 flex gap-3 rounded-2xl bg-ink p-4 text-white dark:bg-surface dark:shadow-[inset_0_0_0_1.5px_var(--accent-text)]">
       <div className="flex-1 text-[15px]">
         <p className="font-semibold">Put GrindNow on your home screen</p>
         <p className="mt-1 text-white/75">

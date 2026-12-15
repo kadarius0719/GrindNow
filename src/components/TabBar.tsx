@@ -29,7 +29,7 @@ export function TabBar() {
               end={end}
               className={({ isActive }) =>
                 `flex flex-col items-center gap-0.5 pt-2.5 pb-1 text-[12px] font-semibold md:flex-row md:gap-3 md:rounded-xl md:px-3 md:py-2.5 md:text-[16px] ${
-                  isActive ? "text-accent md:bg-[color-mix(in_srgb,var(--color-accent)_12%,transparent)]" : "text-muted md:hover:text-fg"
+                  isActive ? "text-accent-text md:bg-[color-mix(in_srgb,var(--color-accent)_12%,transparent)]" : "text-muted md:hover:text-fg"
                 }`
               }
             >
