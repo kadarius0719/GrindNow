@@ -89,9 +89,16 @@ wrong path for non-technical users.
 - The plan never goes to that host. It reaches the phone in one of three ways:
   1. **Paste** (works for everyone, no tools): tap "copy" on the plan block in
      the chat, open GrindNow, tap **Paste plan**.
-  2. **Link**: the chat gives a link like `https://…/#p=<compressed plan>`.
-     Everything after `#` is never sent to any server. The example plan is a
-     ~4,900-character link. Tap it on the phone and the plan loads.
+  2. **Link**: everything after `#` is never sent to any server.
+     - Built-in samples are in the app already, so their link is just a name:
+       `https://…/#/example/youth-soccer-age11` (68 characters).
+     - Any other plan rides in the link, packed and compressed:
+       `https://…/#/import?z=<data>`. A large custom plan is still about 12,600
+       characters, because the coaching text itself is most of it. Chats hide
+       it behind link text, and on iPhone the person copies the link and taps
+       **Paste plan** in the home-screen app (Safari keeps separate storage).
+     - The Plan tab has **Open on another device**: a QR code for samples,
+       and a Copy link button for any plan.
   3. **File**: open a `.grindnow.json` from Files, Downloads, or AirDrop.
 - After the first open, everything is cached on the phone. It works in
   airplane mode at the gym.

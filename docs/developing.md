@@ -15,9 +15,11 @@ researches, writes                           stores it on the phone, works offli
 |---|---|
 | `src/plan/schema.ts` | The plan format (Zod 4). Single source of truth for the chat's output and the app's input. |
 | `schema/plan.schema.json` | JSON Schema generated from it (`npm run schema:json`). |
-| `src/plan/transport.ts` | Paste, link (`#/import?p=…`, never sent to a server) and file import. |
+| `src/plan/transport.ts` | Paste, link and file import. Links: `#/example/<id>` for built-in samples, `#/import?z=…` (packed, see `compact.ts`) or the older `#/import?p=…` for any plan. Nothing after `#` is sent to a server. |
+| `src/plan/compact.ts` | Packs a plan for links: drops defaults, rebuilds standard library photos, short key codes. About 11% shorter links. |
+| `src/plan/examples.ts` | Built-in sample plans, loaded by name from short links. Add `examples/<id>.plan.json` to add one. |
 | `skill/grindnow-coach/SKILL.md` | The coaching skill: interview, agree, research, output, hand off. |
-| `examples/` | Valid example plans. `npm run validate` checks them. |
+| `examples/` | Valid example plans, built into the app as samples. `npm run validate` checks them and their link round-trip. |
 | `src/` | The app: Vite 8, React 19, Tailwind 4, Motion, vite-plugin-pwa (Workbox), IndexedDB. |
 | `docs/design.md` | Why it's built this way, and the delivery decision. |
 
@@ -37,7 +39,7 @@ researches, writes                           stores it on the phone, works offli
 npm install
 npm run fetch-library   # one time: exercise photos into public/exercises (about 100 MB, git-ignored)
 npm run dev             # then open http://localhost:5173 and paste examples/beginner-fat-loss.plan.json
-npm run make-link -- examples/beginner-fat-loss.plan.json http://localhost:5173/   # prints an import link
+npm run make-link -- my-plan.json http://localhost:5173/   # prints an import link (for a file in examples/, the short #/example/ link)
 npm run build && npm run preview
 ```
 

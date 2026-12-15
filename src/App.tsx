@@ -35,6 +35,7 @@ export function App() {
       <HashRouter>
         <Routes>
           <Route path="/import" element={<ImportScreen />} />
+          <Route path="/example/:id" element={<ImportScreen />} />
           <Route path="/guide" element={<GuideScreen />} />
           <Route element={<WithPlan />}>
             <Route index element={<TodayScreen />} />
