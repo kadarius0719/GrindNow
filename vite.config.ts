@@ -42,7 +42,7 @@ export default defineConfig({
         scope: base,
       },
       workbox: {
-        globPatterns: ["**/*.{js,css,html,svg,png,ico,woff2,webmanifest}"],
+        globPatterns: ["**/*.{js,css,html,svg,png,jpg,ico,woff2,webmanifest}"],
         globIgnores: ["exercises/**"],
         navigateFallback: `${base}index.html`,
         runtimeCaching: [

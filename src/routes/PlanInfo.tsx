@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
-import { Download, RefreshCw, History } from "lucide-react";
+import { Download, RefreshCw, History, LifeBuoy } from "lucide-react";
 import { useLoadedPlan } from "../lib/plan-context.tsx";
 import { store, type SavedPlan } from "../lib/store.ts";
 import { GOAL_LABEL, height, weight } from "../lib/format.ts";
@@ -72,6 +72,9 @@ export function PlanScreen() {
       <Section title="Change your plan">
         <p className="text-[16px] text-muted">Go back to your coach chat, say what you want changed, and load the new plan here.</p>
         <PrimaryButton className="mt-4" to="/import"><RefreshCw size={20} aria-hidden /> Load a new plan</PrimaryButton>
+        <Link to="/guide" className="mt-3 flex w-full items-center justify-center gap-2 rounded-2xl border border-rule py-3 font-semibold">
+          <LifeBuoy size={18} aria-hidden /> Setup guide and help
+        </Link>
         <button onClick={exportPlan} className="mt-3 flex w-full items-center justify-center gap-2 rounded-2xl border border-rule py-3 font-semibold">
           <Download size={18} aria-hidden /> Save a copy of this plan
         </button>

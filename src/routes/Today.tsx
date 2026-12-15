@@ -156,7 +156,8 @@ function InstallHint() {
             <>Tap <Share size={15} className="inline align-[-2px]" aria-label="Share" /> then <strong className="text-white">Add to Home Screen</strong>. It works offline after that.</>
           ) : (
             <>Open your browser menu and tap <strong className="text-white">Install app</strong> or <strong className="text-white">Add to Home screen</strong>. It works offline after that.</>
-          )}
+          )}{" "}
+          <Link to="/guide?step=install" className="font-semibold text-white underline">Show me how</Link>
         </p>
       </div>
       <button aria-label="Hide this tip" className="self-start p-1 text-white/70" onClick={() => { localStorage.setItem("hide-install-hint", "1"); setHidden(true); }}>
