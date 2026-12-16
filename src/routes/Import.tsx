@@ -3,7 +3,7 @@ import { useLocation, useNavigate, useParams } from "react-router";
 import { Link } from "react-router";
 import { ClipboardPaste, FileUp, Check, LifeBuoy, ChevronRight } from "lucide-react";
 import { decodePlanFragment, exampleIdFrom, parsePastedPlan } from "../plan/transport.ts";
-import { EXAMPLES, loadExample } from "../plan/examples.ts";
+import { EXAMPLES, exampleByPlanId, loadExample } from "../plan/examples.ts";
 import { parsePlan, type Plan } from "../plan/schema.ts";
 import { usePlan } from "../lib/plan-context.tsx";
 import { Screen, Heading, PrimaryButton, BackBar } from "../components/ui.tsx";
@@ -38,6 +38,7 @@ export function ImportScreen() {
   const fileRef = useRef<HTMLInputElement>(null);
   const { search } = useLocation();
   const { id: exampleId } = useParams();
+  const onSample = !!current && !!exampleByPlanId(current.planId);
 
   const accept = async (r: Result | null) => {
     if (!r) return;
@@ -49,8 +50,8 @@ export function ImportScreen() {
         : { message: r.errors });
     }
     setError(null);
-    // Replacing a different plan? Ask first. Same plan (an update)? Just do it.
-    if (current && current.planId !== r.plan.planId) return setPending(r.plan);
+    // Replacing a different plan of your own? Ask first. A sample, or the same plan (an update)? Just do it.
+    if (current && current.planId !== r.plan.planId && !exampleByPlanId(current.planId)) return setPending(r.plan);
     await install(r.plan);
     nav("/", { replace: true });
   };
@@ -119,7 +120,7 @@ export function ImportScreen() {
         <ClipboardPaste aria-hidden /> Paste plan
       </PrimaryButton>
 
-      {!current && (
+      {(!current || onSample) && (
         <Link to="/guide" className="mt-4 flex items-center gap-3 rounded-2xl border border-rule bg-surface p-4">
           <LifeBuoy size={26} aria-hidden className="shrink-0 text-accent" />
           <span className="flex-1">

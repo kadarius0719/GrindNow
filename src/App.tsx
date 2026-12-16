@@ -1,5 +1,7 @@
 import { HashRouter, Navigate, Outlet, Route, Routes, useLocation } from "react-router";
-import { useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
+import { DEFAULT_EXAMPLE, loadExample } from "./plan/examples.ts";
+import { parsePlan } from "./plan/schema.ts";
 import { PlanProvider, usePlan } from "./lib/plan-context.tsx";
 import { TabBar } from "./components/TabBar.tsx";
 import { ImportScreen } from "./routes/Import.tsx";
@@ -14,13 +16,29 @@ import { PlanScreen } from "./routes/PlanInfo.tsx";
 import { NotFound } from "./routes/NotFound.tsx";
 import { GuideScreen } from "./routes/Guide.tsx";
 
-/** Screens that need a plan. With no plan yet, everything leads to Import. */
+/**
+ * Screens that need a plan. A first-time visitor gets the default sample plan,
+ * so the app opens on something real; loading their own plan replaces it.
+ * If the sample can't load, everything leads to Import.
+ */
 function WithPlan() {
-  const { ready, plan } = usePlan();
+  const { ready, plan, install } = usePlan();
   const { pathname } = useLocation();
+  const [sampleFailed, setSampleFailed] = useState(false);
+  const started = useRef(false);
   useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
+  useEffect(() => {
+    if (!ready || plan || started.current) return;
+    started.current = true;
+    void loadExample(DEFAULT_EXAMPLE)
+      .then((json) => {
+        const r = parsePlan(json);
+        return r.ok ? install(r.plan) : setSampleFailed(true);
+      })
+      .catch(() => setSampleFailed(true));
+  }, [ready, plan, install]);
   if (!ready) return null;
-  if (!plan) return <Navigate to="/import" replace />;
+  if (!plan) return sampleFailed ? <Navigate to="/import" replace /> : null;
   return (
     <div className="md:pl-56">
       <Outlet />

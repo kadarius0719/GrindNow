@@ -15,6 +15,9 @@ export type ExampleInfo = { id: string; title: string; planId: string };
 
 export const EXAMPLES: ExampleInfo[] = [...(index as ExampleInfo[])].sort((a, b) => a.title.localeCompare(b.title));
 
+/** The sample a first-time visitor sees, so the app opens on a real plan instead of an empty screen. */
+export const DEFAULT_EXAMPLE = "youth-soccer-age11";
+
 export const exampleById = (id: string) => EXAMPLES.find((e) => e.id === id);
 export const exampleByPlanId = (planId: string) => EXAMPLES.find((e) => e.planId === planId);
 

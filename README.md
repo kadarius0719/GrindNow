@@ -127,8 +127,10 @@ Open **[kadarius0719.github.io/GrindNow](https://kadarius0719.github.io/GrindNow
 
 ### Step 4. Load your plan
 
-Open GrindNow from its home-screen icon and tap **Paste plan**. If your iPhone
-asks, tap **Allow Paste**. Your plan opens right away.
+Open GrindNow from its home-screen icon. The first time, it shows a sample
+plan (a youth soccer program) so you can look around. Tap **Load yours**, then
+**Paste plan**. If your iPhone asks, tap **Allow Paste**. Your plan replaces
+the sample right away.
 
 <p align="center"><img src="docs/images/load-plan.png" alt="GrindNow with the Paste plan button circled, and the iPhone Allow Paste message" width="600" /></p>
 
