@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
-import { Play, Footprints, X, Share, CheckCircle2 } from "lucide-react";
+import { Play, Footprints, X, Share, CheckCircle2, ClipboardPaste } from "lucide-react";
+import { exampleByPlanId } from "../plan/examples.ts";
 import { useLoadedPlan } from "../lib/plan-context.tsx";
 import { DAY_NAME, WEEKDAYS, isoDate, programWeek, todayWeekday } from "../lib/format.ts";
 import { buildSteps } from "../lib/steps.ts";
@@ -25,6 +26,7 @@ export function TodayScreen() {
   return (
     <Screen>
       <InstallHint />
+      {exampleByPlanId(plan.planId) && <SampleBanner />}
       <p className="pt-6 text-[15px] font-medium text-muted">
         {DAY_NAME[day]}
         {week ? (week > 0 ? `, week ${week} of ${plan.schedule.lengthWeeks}` : `, starts ${plan.schedule.startDate}`) : ""}
@@ -173,4 +175,19 @@ function inWeeks(spec: string, n: number) {
   if (/\+/.test(spec) && nums.length === 1) return n >= nums[0];
   if (nums.length >= 2) return n >= nums[0] && n <= nums[1];
   return nums.length === 1 && nums[0] === n;
+}
+
+/** Shown while a built-in sample is loaded, so a visitor knows how to get their own plan in. */
+function SampleBanner() {
+  return (
+    <div className="mt-4 flex items-center gap-3 rounded-2xl border border-rule bg-surface p-4 md:max-w-xl">
+      <div className="flex-1">
+        <p className="font-semibold">This is a sample plan</p>
+        <p className="text-[15px] text-muted">Look around, then bring in the plan your coach made for you. Or <Link to="/guide" className="underline">see how to get one</Link>.</p>
+      </div>
+      <Link to="/import" className="flex shrink-0 items-center gap-1.5 rounded-xl bg-accent px-3.5 py-2.5 font-semibold text-accent-ink">
+        <ClipboardPaste size={18} aria-hidden /> Load yours
+      </Link>
+    </div>
+  );
 }

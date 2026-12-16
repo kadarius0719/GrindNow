@@ -142,7 +142,7 @@ export function GuideScreen() {
 
         <Step id="load" n={4} title="Load your plan" time="30 seconds" open={open} setOpen={setOpen} done={done} onDone={finish}>
           <p>
-            Copy the plan in the chat (step 2). Then open GrindNow <strong>from its home-screen icon</strong> and tap <strong>Paste plan</strong>.
+            Copy the plan in the chat (step 2). Then open GrindNow <strong>from its home-screen icon</strong>. It starts on a sample plan: tap <strong>Load yours</strong>, then <strong>Paste plan</strong>.
           </p>
           <TapThrough
             frames={[
