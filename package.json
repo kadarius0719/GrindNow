@@ -10,7 +10,7 @@
     "typecheck": "tsc -b",
     "fetch-library": "node scripts/fetch-exercise-library.mjs",
     "schema:json": "tsx scripts/gen-json-schema.ts",
-    "validate": "tsx scripts/validate.ts examples/*.plan.json",
+    "validate": "tsx scripts/validate.ts examples/*.plan.json && tsx scripts/check-links.ts examples/*.plan.json",
     "make-link": "tsx scripts/make-link.ts"
   },
   "dependencies": {

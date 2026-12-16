@@ -2,6 +2,7 @@ import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { VitePWA } from "vite-plugin-pwa";
+import { readdirSync, readFileSync } from "node:fs";
 
 // Set by the Pages workflow to "/<repo>/". Locally it's "/".
 const base = process.env.GRINDNOW_BASE ?? "/";
@@ -20,12 +21,37 @@ const csp = (): Plugin => ({
     ),
 });
 
+/**
+ * `virtual:examples-index`: id, title and planId of each built-in example, so
+ * the app can list them without bundling every plan into the main chunk.
+ */
+const examplesIndex = (): Plugin => {
+  const ID = "virtual:examples-index";
+  return {
+    name: "grindnow-examples-index",
+    resolveId: (id) => (id === ID ? `\0${ID}` : undefined),
+    load(id) {
+      if (id !== `\0${ID}`) return;
+      const dir = new URL("./examples/", import.meta.url);
+      const list = readdirSync(dir)
+        .filter((f) => f.endsWith(".plan.json"))
+        .map((f) => {
+          this.addWatchFile(new URL(f, dir).pathname);
+          const plan = JSON.parse(readFileSync(new URL(f, dir), "utf8"));
+          return { id: f.replace(/\.plan\.json$/, ""), title: plan.title, planId: plan.planId };
+        });
+      return `export default ${JSON.stringify(list)};`;
+    },
+  };
+};
+
 export default defineConfig({
   base,
   plugins: [
     react(),
     tailwindcss(),
     csp(),
+    examplesIndex(),
     VitePWA({
       registerType: "autoUpdate",
       injectRegister: "script-defer",

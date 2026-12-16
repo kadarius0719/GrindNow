@@ -144,9 +144,20 @@ Shape (all keys shown; optional ones marked `?`):
 Before you send it, re-read the JSON once and check every rule above,
 especially that every referenced id exists.
 
+Keep the plan lean: leave out values that equal their defaults (`sets: 1`,
+`perSide: false`, `rounds: 1`, empty lists, the default disclaimer). The app
+fills them back in.
+
 If you can run code, also validate it against the GrindNow JSON Schema and
-build the import link (deflate-raw the JSON, base64url it, and append it to
-the app URL as `#/import?p=<data>`). Give the link above the JSON block.
+build the import link (deflate-raw the minified JSON at level 9, base64url it,
+and append it to the app URL as `#/import?p=<data>`). Give the link above the
+JSON block, as a short Markdown link such as `[Open your plan in GrindNow](…)`,
+never as the bare URL.
+
+If the person just wants to try a ready-made sample, the app has five built
+in, and their links are short: `#/example/beginner-fat-loss`,
+`#/example/muscle-builder-5-day`, `#/example/run-stronger-home`,
+`#/example/strength-conditioning-4-day`, `#/example/youth-soccer-age11`.
 
 The app lives at https://kadarius0719.github.io/GrindNow/
 
@@ -164,8 +175,9 @@ After the block, tell them in plain words (assume they are not technical):
 4. Want changes later? Come back to this chat, tell me what to change, and
    paste the new plan. Your old plan stays in the app's history.
 
-If you gave a link, add: "On iPhone, use Copy and Paste plan instead of the
-link. A link opens Safari, and Safari keeps its own storage, separate from
-the home-screen app."
+If you gave a link, add: "On iPhone, don't tap the link: it opens Safari,
+which keeps its own storage, separate from the home-screen app. Long-press
+the link, tap Copy, then open GrindNow from your home screen and tap Paste
+plan. It takes the link or the plan, either works."
 
 Keep it short and encouraging.

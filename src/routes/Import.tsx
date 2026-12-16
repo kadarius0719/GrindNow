@@ -1,13 +1,32 @@
 import { useEffect, useRef, useState } from "react";
-import { useLocation, useNavigate } from "react-router";
+import { useLocation, useNavigate, useParams } from "react-router";
 import { Link } from "react-router";
-import { ClipboardPaste, FileUp, Check, LifeBuoy } from "lucide-react";
-import { decodePlanFragment, parsePastedPlan } from "../plan/transport.ts";
+import { ClipboardPaste, FileUp, Check, LifeBuoy, ChevronRight } from "lucide-react";
+import { decodePlanFragment, exampleIdFrom, parsePastedPlan } from "../plan/transport.ts";
+import { EXAMPLES, loadExample } from "../plan/examples.ts";
 import { parsePlan, type Plan } from "../plan/schema.ts";
 import { usePlan } from "../lib/plan-context.tsx";
 import { Screen, Heading, PrimaryButton, BackBar } from "../components/ui.tsx";
 
 type Result = { ok: true; plan: Plan } | { ok: false; errors: string };
+
+const BROKEN_LINK = "This plan link is incomplete. Ask the coach for the link again, or paste the plan instead.";
+
+async function fromExample(id: string): Promise<Result> {
+  const json = await loadExample(id);
+  return json ? parsePlan(json) : { ok: false, errors: "GrindNow doesn't have a sample plan by that name. Pick one from the list below." };
+}
+
+/** Pasted text may be the plan itself, or a plan link (on iPhone that's how a link reaches the home-screen app). */
+async function fromPastedText(text: string): Promise<Result> {
+  const example = exampleIdFrom(text);
+  if (example) return fromExample(example);
+  if (/[#?&][pz]=[A-Za-z0-9_-]{20,}/.test(text)) {
+    try { return (await decodePlanFragment(text.trim())) ?? { ok: false, errors: BROKEN_LINK }; }
+    catch { return { ok: false, errors: BROKEN_LINK }; }
+  }
+  return parsePastedPlan(text);
+}
 
 export function ImportScreen() {
   const { plan: current, install } = usePlan();
@@ -18,6 +37,7 @@ export function ImportScreen() {
   const [pending, setPending] = useState<Plan | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const { search } = useLocation();
+  const { id: exampleId } = useParams();
 
   const accept = async (r: Result | null) => {
     if (!r) return;
@@ -35,22 +55,28 @@ export function ImportScreen() {
     nav("/", { replace: true });
   };
 
-  // Plan link: #/import?p=…  (the fragment never leaves the phone).
+  // Plan link: #/import?z=… or #/import?p=…  (the fragment never leaves the phone).
   // Keyed on `search` so a link opened in an already-open app still loads.
   useEffect(() => {
-    if (!/[?&]p=/.test(search)) return;
+    if (!/[?&][pz]=/.test(search)) return;
     decodePlanFragment(window.location.hash)
-      .catch(() => ({ ok: false as const, errors: "This plan link is incomplete. Ask the coach for the link again, or paste the plan instead." }))
+      .catch(() => ({ ok: false as const, errors: BROKEN_LINK }))
       .then((r) => accept(r));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [search]);
+
+  // Example link: #/example/<id>. The app already holds these plans.
+  useEffect(() => {
+    if (exampleId) void fromExample(exampleId).then(accept);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [exampleId]);
 
   const pasteFromClipboard = async () => {
     try {
       const clip = await navigator.clipboard.readText();
       if (!clip.trim()) return setError({ message: "Your clipboard is empty. Go back to the chat, tap Copy on the plan, then try again." });
       setText(clip);
-      void accept(parsePastedPlan(clip));
+      void accept(await fromPastedText(clip));
     } catch {
       setError({ message: "GrindNow couldn't read your clipboard. Open Paste by hand below, long-press in the box and choose Paste." });
     }
@@ -126,7 +152,7 @@ export function ImportScreen() {
       <details className="mt-8 rounded-xl border border-rule bg-surface">
         <summary className="cursor-pointer px-4 py-3 font-medium">Paste by hand or choose a file</summary>
         <div className="space-y-3 px-4 pb-4">
-          <label className="block text-sm text-muted" htmlFor="plan-text">Plan text</label>
+          <label className="block text-sm text-muted" htmlFor="plan-text">Plan text or plan link</label>
           <textarea
             id="plan-text"
             value={text}
@@ -137,7 +163,7 @@ export function ImportScreen() {
             placeholder='{ "schemaVersion": "1.0", … }'
           />
           <div className="flex gap-2">
-            <button className="flex-1 rounded-xl bg-fg px-4 py-3 font-semibold text-[var(--bg)]" onClick={() => accept(parsePastedPlan(text))}>
+            <button className="flex-1 rounded-xl bg-fg px-4 py-3 font-semibold text-[var(--bg)]" onClick={async () => accept(await fromPastedText(text))}>
               Load this text
             </button>
             <button className="flex items-center gap-2 rounded-xl border border-rule px-4 py-3 font-medium" onClick={() => fileRef.current?.click()}>
@@ -148,16 +174,20 @@ export function ImportScreen() {
         </div>
       </details>
 
-      {!current && (
-        <p className="mt-8 text-[16px] text-muted">
-          No plan yet?{" "}
-          <button className="font-semibold text-fg underline decoration-accent underline-offset-4" onClick={async () => {
-            const sample = await import("../../examples/beginner-fat-loss.plan.json");
-            void accept(parsePlan(sample.default));
-          }}>Try a sample plan</button>{" "}
-          to look around. You can load your own any time from the Plan tab.
-        </p>
-      )}
+      <section className="mt-10">
+        <h2 className="font-display text-[22px] font-bold">{current ? "Or try a sample plan" : "No plan yet? Try a sample"}</h2>
+        <p className="mt-1 text-[15px] text-muted">Look around with a ready-made plan. You can load your own any time from the Plan tab.</p>
+        <ul className="mt-3 rounded-2xl border border-rule bg-surface">
+          {EXAMPLES.map((e) => (
+            <li key={e.id} className="border-b border-rule last:border-b-0">
+              <Link to={`/example/${e.id}`} replace className="flex items-center gap-3 px-4 py-3.5 font-medium">
+                <span className="flex-1">{e.title}</span>
+                <ChevronRight size={18} aria-hidden className="text-muted" />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <p className="mt-10 text-[14px] text-muted">
         Your plan is saved only on this device. GrindNow never sends it anywhere.

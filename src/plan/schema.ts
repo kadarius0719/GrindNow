@@ -288,6 +288,9 @@ export const NutritionSchema = z.object({
 
 /* ---------- the plan ---------- */
 
+export const DEFAULT_DISCLAIMER =
+  "This plan is general guidance, not medical advice. Check with a professional before starting if you have any health conditions, and stop any exercise that causes pain.";
+
 export const PlanSchema = z
   .object({
     $schema: z.string().optional(),
@@ -313,9 +316,7 @@ export const PlanSchema = z
     recipes: z.array(RecipeSchema).default([]),
     tips: z.array(z.object({ title: Text(80), body: Md(1500) })).default([]),
     sources: z.array(SourceSchema).default([]),
-    disclaimer: Md(600).default(
-      "This plan is general guidance, not medical advice. Check with a professional before starting if you have any health conditions, and stop any exercise that causes pain.",
-    ),
+    disclaimer: Md(600).default(DEFAULT_DISCLAIMER),
   })
   .superRefine((plan, ctx) => {
     // Unique ids and resolvable cross-references.

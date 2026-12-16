@@ -1,6 +1,10 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router";
-import { Download, RefreshCw, History, LifeBuoy } from "lucide-react";
+import { renderSVG } from "uqr";
+import { Download, RefreshCw, History, LifeBuoy, Link2, Smartphone } from "lucide-react";
+import { appBase, exampleByPlanId, exampleLink } from "../plan/examples.ts";
+import { encodePlanFragment } from "../plan/transport.ts";
+import type { Plan } from "../plan/schema.ts";
 import { useLoadedPlan } from "../lib/plan-context.tsx";
 import { store, type SavedPlan } from "../lib/store.ts";
 import { GOAL_LABEL, height, weight } from "../lib/format.ts";
@@ -69,6 +73,8 @@ export function PlanScreen() {
         </Section>
       )}
 
+      <SendToPhone plan={plan} />
+
       <Section title="Change your plan">
         <p className="text-[16px] text-muted">Go back to your coach chat, say what you want changed, and load the new plan here.</p>
         <PrimaryButton className="mt-4" to="/import"><RefreshCw size={20} aria-hidden /> Load a new plan</PrimaryButton>
@@ -104,6 +110,50 @@ export function PlanScreen() {
       <Md text={plan.disclaimer} className="mt-10 text-[14px] text-muted" />
       <p className="mt-4 text-[13px] text-muted">Your plan and workout log are stored only on this device. <Link className="underline" to="/import">Load a different plan</Link></p>
     </Screen>
+  );
+}
+
+/** Longest link we'll draw as a QR code: past this the squares get too small for a phone camera. */
+const QR_MAX = 1200;
+
+/**
+ * Open this plan on another device. Sample plans get a short link by name;
+ * any other plan gets a link that carries the whole plan after the `#`.
+ */
+function SendToPhone({ plan }: { plan: Plan }) {
+  const example = exampleByPlanId(plan.planId);
+  const [link, setLink] = useState<string | null>(example ? exampleLink(example.id) : null);
+  const [copied, setCopied] = useState(false);
+  useEffect(() => {
+    if (example) return setLink(exampleLink(example.id));
+    let live = true;
+    void encodePlanFragment(plan).then((frag) => live && setLink(appBase() + frag));
+    return () => { live = false; };
+  }, [plan, example]);
+  const svg = useMemo(() => (link && link.length <= QR_MAX ? renderSVG(link, { border: 2 }) : null), [link]);
+  if (!link) return null;
+
+  const copy = async () => {
+    try { await navigator.clipboard.writeText(link); setCopied(true); setTimeout(() => setCopied(false), 2000); } catch { /* clipboard blocked */ }
+  };
+
+  return (
+    <Section title="Open on another device">
+      <div className="flex items-center gap-5 rounded-2xl bg-surface p-5">
+        {svg && <div className="w-[120px] shrink-0 rounded-lg bg-white p-1 [&_svg]:h-auto [&_svg]:w-full" dangerouslySetInnerHTML={{ __html: svg }} />}
+        <div className="min-w-0">
+          <p className="flex items-start gap-2 font-semibold"><Smartphone size={18} aria-hidden className="mt-1 shrink-0" /> {svg ? "Scan with your phone's camera" : "Send this plan to your phone"}</p>
+          <p className="mt-1 text-[15px] text-muted">
+            {svg ? "Or copy the link and send it to yourself." : "Copy the link and send it to yourself, for example in a note or a message."}{" "}
+            On iPhone, copy the link there, open GrindNow from your home screen and tap Paste plan.
+          </p>
+          <p className="mt-2 truncate font-mono text-[13px] text-muted" title={link}>{link.length > 80 ? `${link.slice(0, 60)}…` : link}</p>
+        </div>
+      </div>
+      <button onClick={copy} className="mt-3 flex w-full items-center justify-center gap-2 rounded-2xl border border-rule py-3 font-semibold">
+        <Link2 size={18} aria-hidden /> {copied ? "Link copied" : "Copy link"}
+      </button>
+    </Section>
   );
 }
 
